@@ -1,18 +1,22 @@
 import type { Metadata } from "next";
 
-import { CompanyIdentityStrip } from "@/components/public/company-identity-strip";
-import { CorporateHero } from "@/components/public/corporate-hero";
-import { HomePropertyPreview } from "@/components/public/home-property-preview";
-import { bookingContent } from "@/mocks/booking";
-import { companyContent } from "@/mocks/company";
-import { foundingProperty, propertyOptions } from "@/mocks/properties";
+import { ActivePropertySection } from "@/components/public/active-property-section";
+import { CollectionStrip } from "@/components/public/collection-strip";
+import { FeaturedRooms } from "@/components/public/featured-rooms";
+import { FinalBookingCTA } from "@/components/public/final-booking-cta";
+import { HomeHero } from "@/components/public/home-hero";
+import { LocalExperienceSection } from "@/components/public/local-experience-section";
+import { localExperienceContent } from "@/mocks/experience";
+import { homeContent } from "@/mocks/home";
+import { activePropertySummary, propertyOptions } from "@/mocks/properties";
+import { featuredRooms } from "@/mocks/rooms";
 
 /*
-THESIS: La estancia se presenta como un producto visual y reservable, no como una portada editorial.
-OWN-WORLD: Fotografía inmersiva, crema cálido, verde profundo, arcilla de acción y capas translúcidas precisas.
-STORY: Entender la colección, consultar una estancia y descubrir la primera sede sin contenido corporativo extenso.
-FIRST VIEWPORT: Header flotante, promesa breve sobre la casa y disponibilidad compacta anclada al borde inferior.
-FORM: Plataforma contemporánea de hospitalidad; la barra de estancia es la firma funcional de esta fase.
+THESIS: La colección comienza en una casa habitada y convierte interés en una consulta directa, sin simular inventario.
+OWN-WORLD: Warm Modernism de Stitch v4: fotografía social, marfil cálido, bosque, terracota y capas translúcidas funcionales.
+STORY: Comprender la colección, conocer la sede activa, comparar tres tipologías y consultar fechas por WhatsApp.
+FIRST VIEWPORT: Header flotante, escena común a sangre, promesa breve y barra de disponibilidad anclada al borde inferior.
+FORM: Composición aprobada de Stitch v4; la barra de estancia y el flujo dividido son su firma funcional.
 */
 
 export const metadata: Metadata = {
@@ -23,18 +27,13 @@ export const metadata: Metadata = {
 
 export default function CompanyHomePage() {
   return (
-    <main id="main-content">
-      <CorporateHero
-        availabilityContent={bookingContent.panel}
-        bookingLabel={companyContent.hero.primaryCtaLabel}
-        content={companyContent.hero}
-        properties={propertyOptions}
-      />
-      <CompanyIdentityStrip content={companyContent.identity} />
-      <HomePropertyPreview
-        content={companyContent.homeProperties}
-        property={foundingProperty}
-      />
+    <main className="public-home" id="main-content">
+      <HomeHero content={homeContent.hero} properties={propertyOptions} />
+      <CollectionStrip content={homeContent.collection} />
+      <ActivePropertySection property={activePropertySummary} />
+      <FeaturedRooms propertySlug={activePropertySummary.slug} rooms={featuredRooms} />
+      <LocalExperienceSection content={localExperienceContent} />
+      <FinalBookingCTA content={homeContent.finalBooking} />
     </main>
   );
 }

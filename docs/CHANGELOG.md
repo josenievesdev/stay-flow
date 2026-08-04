@@ -6,6 +6,14 @@ Todos los cambios relevantes del proyecto se documentarán aquí. El formato sig
 
 ### Added
 
+- Dirección visual Stitch v4 implementada en `/` con header flotante, hero social, disponibilidad, franja de colección, sede activa, habitaciones, experiencia local, CTA final y footer.
+- Composición responsive específica: tarjetas de habitaciones en escritorio, carrusel scroll-snap en móvil y CTA fijo móvil con supresión sobre hero, menú, reserva, cierre y footer.
+- Flujo reutilizable de consulta en dos pasos con panel fotográfico de escritorio, bottom sheet móvil y acceso directo mediante `/reservar`.
+- Campos de fecha visibles en `dd/mm/aaaa`, normalización interna a ISO y validación accesible por paso.
+- Mocks separados para medios de Stitch, habitaciones destacadas, experiencia local y configuración provisional de WhatsApp.
+- Capturas Playwright de página completa en cinco viewports y de ambos pasos del formulario en escritorio y móvil.
+- Cobertura E2E para menú, apertura y cierre, pasos, validación, volver, WhatsApp, carrusel, CTA fijo, navegación, footer, geometría y límites con `/admin`.
+
 - Proyecto Next.js con App Router, React, TypeScript estricto y Tailwind CSS.
 - Variables CSS semánticas para paleta, tipografías, sombras y superficies.
 - Fraunces y Manrope cargadas con `next/font`.
@@ -26,10 +34,12 @@ Todos los cambios relevantes del proyecto se documentarán aquí. El formato sig
 
 - No se incorporaron datos reales, autenticación, secretos ni clientes de base de datos.
 - `.env*`, resultados de pruebas y artefactos de build quedan fuera del control de versiones.
+- El handoff de WhatsApp continúa sin persistencia y rechaza explícitamente el número provisional en producción.
 
 ### Known issues
 
-- Las imágenes dependen temporalmente de Unsplash.
+- Las imágenes dependen temporalmente de Unsplash y del host de medios usado por Stitch v4.
 - Nombre, contenido, ubicación, moneda, tarifas y operación son provisionales.
+- Las fotografías de Stitch v4 son referencias demostrativas sin procedencia o licencia documentada en el export y deben sustituirse antes del lanzamiento.
 - `npm audit` reporta tres vulnerabilidades altas en `postcss` y `sharp` transitivos de Next.js 16.2.12; la corrección automática propone una degradación incompatible y queda pendiente de una actualización segura de Next.js.
 - **Pendiente de confirmar con la cliente:** todas las reglas señaladas en la documentación de producto y negocio.

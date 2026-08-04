@@ -12,8 +12,12 @@ interface HomePropertyPreviewProps {
 }
 
 export function HomePropertyPreview({ content, property }: HomePropertyPreviewProps) {
-  const startingPrice = Math.min(...property.rooms.map((room) => room.priceFrom));
-  const price = formatCurrency(startingPrice, property.pricing);
+  const confirmedPrices = property.rooms.flatMap((room) =>
+    room.priceFrom === null ? [] : [room.priceFrom],
+  );
+  const startingPrice = confirmedPrices.length > 0 ? Math.min(...confirmedPrices) : null;
+  const price =
+    startingPrice === null ? null : formatCurrency(startingPrice, property.pricing);
 
   return (
     <section className="bg-surface pb-20 pt-16 sm:pb-24 sm:pt-20 lg:pb-28 lg:pt-24" id="sedes">
@@ -49,15 +53,19 @@ export function HomePropertyPreview({ content, property }: HomePropertyPreviewPr
 
             <div className="mt-6 rounded-surface bg-surface/94 p-4 text-foreground shadow-floating backdrop-blur-xl sm:flex sm:items-center sm:justify-between sm:gap-6 lg:mt-0 lg:block lg:w-72 lg:p-5">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.1em] text-muted">
-                  {property.pricing.fromLabel}
-                </p>
-                <p className="mt-1 font-display text-3xl font-semibold text-primary-strong">
-                  {price}
-                  <span className="ml-1 font-sans text-xs font-bold text-muted">
-                    {property.pricing.perNightLabel}
-                  </span>
-                </p>
+                {price ? (
+                  <>
+                    <p className="text-xs font-bold uppercase tracking-[0.1em] text-muted">
+                      {property.pricing.fromLabel}
+                    </p>
+                    <p className="mt-1 font-display text-3xl font-semibold text-primary-strong">
+                      {price}
+                      <span className="ml-1 font-sans text-xs font-bold text-muted">
+                        {property.pricing.perNightLabel}
+                      </span>
+                    </p>
+                  </>
+                ) : null}
                 <p className="mt-1 text-xs leading-4 text-muted">
                   {content.provisionalLabel}
                 </p>

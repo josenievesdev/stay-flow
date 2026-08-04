@@ -6,6 +6,59 @@ export interface CompanyBrand {
   readonly provisionalLabel: string;
 }
 
+export interface HomeContent {
+  readonly hero: {
+    readonly kicker: string;
+    readonly title: string;
+    readonly description: string;
+    readonly image: ImageAsset;
+    readonly primaryCtaLabel: string;
+    readonly secondaryCtaLabel: string;
+  };
+  readonly collection: {
+    readonly statement: string;
+    readonly indicators: readonly {
+      readonly id: string;
+      readonly icon: IconName;
+      readonly label: string;
+    }[];
+  };
+  readonly finalBooking: {
+    readonly title: string;
+    readonly description: string;
+    readonly primaryLabel: string;
+    readonly secondaryLabel: string;
+  };
+}
+
+export interface ActivePropertySummary {
+  readonly name: string;
+  readonly slug: string;
+  readonly statusLabel: string;
+  readonly locationLabel: string;
+  readonly description: string;
+  readonly tariffLabel: string;
+  readonly featuresLabel: string;
+  readonly image: ImageAsset;
+}
+
+export interface FeaturedRoomContent {
+  readonly id: string;
+  readonly name: string;
+  readonly tariffLabel: string;
+  readonly featuresLabel: string;
+  readonly desktopImage: ImageAsset;
+  readonly mobileImage: ImageAsset;
+}
+
+export interface LocalExperienceContent {
+  readonly label: string;
+  readonly title: string;
+  readonly description: string;
+  readonly linkLabel: string;
+  readonly image: ImageAsset;
+}
+
 export interface CompanyContent {
   readonly brand: CompanyBrand;
   readonly navigation: readonly LinkItem[];
@@ -105,7 +158,7 @@ export interface RoomContent {
   readonly image: ImageAsset;
   readonly capacity: string;
   readonly bedType: string;
-  readonly priceFrom: number;
+  readonly priceFrom: number | null;
   readonly features: readonly string[];
 }
 
@@ -191,7 +244,11 @@ export interface PropertyOption {
 }
 
 export interface BookingPanelDefaults {
+  readonly checkIn?: string;
+  readonly checkOut?: string;
+  readonly guests?: string;
   readonly property?: string;
+  readonly roomType?: string;
 }
 
 export interface InquiryData {

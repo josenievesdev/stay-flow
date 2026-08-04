@@ -1,4 +1,6 @@
 import type { PropertyContent } from "@/types/public";
+import type { ActivePropertySummary } from "@/types/public";
+import { stitchMedia } from "@/mocks/media";
 
 export const properties = [
   {
@@ -8,19 +10,19 @@ export const properties = [
     status: "active",
     statusLabel: "Sede activa · datos provisionales",
     name: "Casa Raíz Centro",
-    locationLabel: "Barrio y ciudad por confirmar",
-    signature: "Una casa abierta al barrio",
+    locationLabel: "Ubicación por confirmar",
+    signature: "Primera sede de la colección",
     summary:
-      "La sede fundadora combina habitaciones compartidas y privadas con espacios para conversar, descansar y descubrir el destino de cerca.",
+      "Esta será la primera sede de la colección. Su ubicación, servicios y características están pendientes de confirmación.",
     cardImage: {
       src: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1600&q=86",
       alt: "Sala cálida con textiles naturales y una butaca roja junto a la ventana",
     },
     hero: {
-      kicker: "Sede 01 · Capítulo fundador",
-      title: "Una casa para llegar. Un barrio para descubrir.",
+      kicker: "Sede activa · información provisional",
+      title: "Casa Raíz Centro",
       description:
-        "Habitaciones serenas, espacios compartidos y una manera cercana de entrar en la vida local.",
+        "Esta será la primera sede de la colección. Su ubicación, servicios y características están pendientes de confirmación.",
       image: {
         src: "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=2200&q=88",
         alt: "Interior de hostal con estructura oscura, madera y camas compartidas",
@@ -28,76 +30,73 @@ export const properties = [
       backLabel: "Volver a todas las sedes",
     },
     introduction: {
-      label: "La casa",
-      title: "Un refugio local para quienes todavía quieren dejarse sorprender.",
+      label: "Información provisional",
+      title: "Los detalles de la primera sede están por confirmar.",
       description:
-        "Hospitalidad sencilla, diseño con intención y una forma más cercana de conocer el lugar.",
+        "La ubicación, los servicios y las características se publicarán cuando hayan sido confirmados.",
       paragraphs: [
-        "Casa Raíz Centro recupera el espíritu de las casas compartidas: puertas abiertas, desayunos sin prisa y recomendaciones que no aparecen en las guías.",
-        "Esta sede es el punto de partida de una colección de hostales con personalidad propia y una misma manera de recibir.",
+        "Casa Raíz Centro es el nombre provisional de la primera sede de la colección.",
+        "Las fotografías actuales son referencias visuales y no representan todavía una propiedad definitiva.",
       ],
       image: {
         src: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1500&q=86",
         alt: "Sala luminosa con plantas, sillones y materiales naturales",
       },
-      imageCaption: "Espacios para estar, conversar y bajar el ritmo.",
+      imageCaption: "Fotografía provisional de referencia.",
       facts: [
-        { value: "01", label: "Sede de la colección" },
-        { value: "Mixta", label: "Habitaciones" },
-        { value: "Local", label: "Mirada del destino" },
+        { value: "Por confirmar", label: "Ubicación" },
+        { value: "Por confirmar", label: "Servicios" },
+        { value: "Por confirmar", label: "Características" },
       ],
     },
     roomsSection: {
-      label: "Dormir bien",
-      title: "Habitaciones para distintas maneras de viajar.",
+      label: "Tipos previstos",
+      title: "Habitaciones compartidas y privadas.",
       description:
-        "Compartidas o privadas, todas priorizan el descanso y los pequeños detalles. Tipologías y capacidades pendientes de confirmación.",
+        "Las capacidades, camas, baños, servicios y características están pendientes de confirmación.",
     },
     rooms: [
       {
         id: "shared-room",
-        name: "La Compartida",
-        category: "Cama en habitación compartida",
-        description:
-          "Una opción social y tranquila, con cortina individual, luz de lectura y casillero personal.",
+        name: "Compartida",
+        category: "Compartida",
+        description: "Características por confirmar.",
         image: {
           src: "https://images.unsplash.com/photo-1520277739336-7bf67edfa768?auto=format&fit=crop&w=1200&q=84",
           alt: "Habitación compartida con literas de madera y cortinas individuales",
         },
-        capacity: "Hasta 6 personas",
-        bedType: "Cama individual",
-        priceFrom: 24,
-        features: ["Casillero", "Luz individual", "Baño compartido"],
+        capacity: "Capacidad por confirmar",
+        bedType: "Camas por confirmar",
+        priceFrom: null,
+        features: ["Características por confirmar"],
       },
       {
         id: "private-room",
-        name: "La Serena",
-        category: "Habitación privada",
-        description:
-          "Un cuarto silencioso para dos, con baño propio y una atmósfera serena al final del día.",
+        name: "Privada",
+        category: "Privada",
+        description: "Características por confirmar.",
         image: {
           src: "https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=1200&q=84",
           alt: "Habitación privada luminosa con textiles blancos y acentos cálidos",
         },
-        capacity: "Hasta 2 personas",
-        bedType: "Cama doble",
-        priceFrom: 68,
-        features: ["Baño privado", "Escritorio", "Ventilación natural"],
+        capacity: "Capacidad por confirmar",
+        bedType: "Camas por confirmar",
+        priceFrom: null,
+        features: ["Características por confirmar"],
       },
       {
         id: "large-room",
-        name: "La Amplia",
+        name: "Privada superior",
         category: "Privada superior",
-        description:
-          "Más espacio, una zona de estar y el lugar perfecto para empezar la mañana sin apuros.",
+        description: "Características por confirmar.",
         image: {
           src: "https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=1200&q=84",
           alt: "Habitación superior con cama doble, escritorio y zona de estar",
         },
-        capacity: "Hasta 2 personas",
-        bedType: "Cama queen",
-        priceFrom: 86,
-        features: ["Zona de estar", "Baño privado", "Desayuno incluido"],
+        capacity: "Capacidad por confirmar",
+        bedType: "Camas por confirmar",
+        priceFrom: null,
+        features: ["Características por confirmar"],
       },
     ],
     pricing: {
@@ -105,68 +104,29 @@ export const properties = [
       locale: "es-US",
       fromLabel: "Desde",
       perNightLabel: "/ noche",
-      provisionalLabel: "Tarifa demostrativa",
+      provisionalLabel: "Tarifa por confirmar",
     },
     amenitiesSection: {
-      label: "Servicios de la casa",
-      title: "Lo esencial acompaña; la experiencia ocurre alrededor.",
-      description:
-        "Servicios provisionales pensados para que la estancia fluya, sin convertirlos en la historia principal.",
+      label: "Servicios",
+      title: "Servicios por confirmar.",
+      description: "La lista de servicios se publicará cuando haya sido validada.",
     },
-    amenities: [
-      {
-        id: "wifi",
-        name: "Wi-Fi rápido",
-        description: "Conexión estable en habitaciones y zonas comunes.",
-        icon: "wifi",
-      },
-      {
-        id: "breakfast",
-        name: "Desayuno de la casa",
-        description: "Ingredientes sencillos y sabores de productores cercanos.",
-        icon: "coffee",
-      },
-      {
-        id: "kitchen",
-        name: "Cocina compartida",
-        description: "Equipada para preparar algo rápido o cocinar en grupo.",
-        icon: "utensils",
-      },
-      {
-        id: "reception",
-        name: "Recepción cercana",
-        description: "Orientación y apoyo para resolver lo que surja.",
-        icon: "message",
-      },
-      {
-        id: "lockers",
-        name: "Casilleros seguros",
-        description: "Espacio individual para guardar pertenencias.",
-        icon: "lock",
-      },
-      {
-        id: "showers",
-        name: "Duchas con agua caliente",
-        description: "Baños cómodos y cuidados durante todo el día.",
-        icon: "shower",
-      },
-    ],
+    amenities: [],
     experience: {
-      label: "Vivir el lugar",
-      title: "No vienes solo a dormir. Vienes a encontrarte con algo nuevo.",
+      label: "Experiencia local",
+      title: "Experiencias por confirmar.",
       description:
-        "La casa conecta a viajeros, anfitriones y proyectos locales a través de recorridos, sobremesas y encuentros pequeños.",
-      quote:
-        "Cada recomendación debería sentirse como la que te daría alguien que vive aquí.",
+        "La programación y las recomendaciones locales se confirmarán junto con la ubicación de la sede.",
+      quote: "La información se publicará cuando haya sido confirmada.",
       image: {
         src: "https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1500&q=86",
         alt: "Grupo de personas compartiendo comida alrededor de una mesa",
       },
-      highlights: ["Caminatas de barrio", "Cocina local", "Agenda cultural"],
+      highlights: [],
     },
     gallery: {
       label: "Atmósfera provisional",
-      title: "Una casa que se siente habitada.",
+      title: "Referencias fotográficas provisionales.",
       description:
         "Referencias visuales de luz, materiales y encuentros. No representan todavía la propiedad definitiva.",
       images: [
@@ -198,15 +158,14 @@ export const properties = [
       ],
     },
     location: {
-      label: "Desde aquí",
-      title: "Cerca de la vida cotidiana del destino.",
-      description:
-        "La sede se proyecta en un sector caminable y conectado. Los datos concretos se publicarán cuando estén confirmados.",
-      address: "Barrio y ciudad pendientes de confirmar",
+      label: "Ubicación",
+      title: "Ubicación por confirmar.",
+      description: "La dirección y la información de llegada todavía no están disponibles.",
+      address: "Ubicación por confirmar",
       details: [
-        { label: "A pie", value: "Comercio y vida local cercanos" },
-        { label: "Transporte", value: "Conexiones por definir" },
-        { label: "Llegada", value: "Indicaciones por confirmar" },
+        { label: "Entorno", value: "Por confirmar" },
+        { label: "Transporte", value: "Por confirmar" },
+        { label: "Llegada", value: "Por confirmar" },
       ],
       mapLabel: "Ubicación de la sede 01",
       mapNote: "Mapa ilustrativo · dirección por definir",
@@ -224,3 +183,15 @@ export const propertyOptions = properties.map((property) => ({
   value: property.slug,
   label: property.name,
 }));
+
+export const activePropertySummary = {
+  name: "Casa Raíz Centro",
+  slug: "casa-raiz-centro",
+  statusLabel: "Sede activa",
+  locationLabel: "Ubicación por confirmar",
+  description:
+    "Esta será la primera sede de la colección. Su ubicación, servicios y características están pendientes de confirmación.",
+  tariffLabel: "Tarifa por confirmar",
+  featuresLabel: "Características por confirmar",
+  image: stitchMedia.propertyCourtyard,
+} as const satisfies ActivePropertySummary;

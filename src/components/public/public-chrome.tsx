@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import {
   createContext,
@@ -11,19 +11,23 @@ import {
   type ReactNode,
 } from "react";
 
-import { BookingPanel } from "@/components/booking/booking-panel";
-import { BrandMark } from "@/components/public/brand-mark";
+import { MobileBookingTrigger } from "@/components/public/mobile-booking-trigger";
+import { MobileMenu } from "@/components/public/mobile-menu";
 import { PublicHeader } from "@/components/public/public-header";
-import { BookingCTA, CircularAction } from "@/components/ui/button";
-import { Icon } from "@/components/ui/icon";
-import { isPublicNavigationCurrent } from "@/lib/navigation/is-public-navigation-current";
 import { useHydrated } from "@/lib/react/use-hydrated";
 import type {
   BookingContent,
   BookingPanelDefaults,
-  CompanyContent,
+  CompanyBrand,
+  ContactContent,
   PropertyOption,
 } from "@/types/public";
+import type { LinkItem } from "@/types/content";
+
+const OverlayBookingDialog = dynamic(
+  () => import("@/components/booking/booking-dialog").then((module) => module.BookingDialog),
+  { ssr: false },
+);
 
 interface PublicOverlayContextValue {
   readonly closePanel: () => void;
@@ -45,26 +49,34 @@ export function usePublicOverlay(): PublicOverlayContextValue {
 
 interface PublicChromeProps {
   readonly booking: BookingContent;
+  readonly bookingCta: LinkItem;
+  readonly brand: CompanyBrand;
   readonly children: ReactNode;
-  readonly company: CompanyContent;
+  readonly contact: ContactContent;
   readonly footer: ReactNode;
+  readonly navigation: readonly LinkItem[];
   readonly properties: readonly PropertyOption[];
 }
 
 export function PublicChrome({
   booking,
+  bookingCta,
+  brand,
   children,
-  company,
+  contact,
   footer,
+  navigation,
   properties,
 }: PublicChromeProps) {
   const pathname = usePathname();
   const isHydrated = useHydrated();
   const [bookingDefaults, setBookingDefaults] = useState<BookingPanelDefaults>({});
   const [bookingOpen, setBookingOpen] = useState(false);
+  const [bookingSession, setBookingSession] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const bookingDialogRef = useRef<HTMLDialogElement>(null);
   const menuDialogRef = useRef<HTMLDialogElement>(null);
+  const isBookingRoute = pathname === "/reservar";
 
   const closePanel = () => {
     setBookingOpen(false);
@@ -74,6 +86,7 @@ export function PublicChrome({
   const openBooking = (defaults: BookingPanelDefaults = {}) => {
     setMenuOpen(false);
     setBookingDefaults(defaults);
+    setBookingSession((current) => current + 1);
     setBookingOpen(true);
   };
 
@@ -100,7 +113,6 @@ export function PublicChrome({
     if (menuDialogRef.current?.open) {
       menuDialogRef.current.close();
     }
-
     if (bookingDialogRef.current?.open) {
       bookingDialogRef.current.close();
     }
@@ -108,106 +120,78 @@ export function PublicChrome({
 
   return (
     <PublicOverlayContext.Provider value={{ closePanel, isHydrated, openBooking }}>
-      <a
-        className="fixed left-4 top-4 z-[100] -translate-y-24 rounded-md bg-surface px-4 py-3 text-sm font-bold text-foreground transition-transform focus:translate-y-0"
-        href="#main-content"
-      >
-        Saltar al contenido
-      </a>
-      <PublicHeader
-        bookingCta={company.bookingCta}
-        brand={company.brand}
-        navigation={company.navigation}
-        interactionsReady={isHydrated}
-        onOpenBooking={() => openBooking()}
-        onOpenMenu={() => setMenuOpen(true)}
-      />
-      {children}
-      {footer}
+      <div className="public-shell">
+        <a className="skip-link" href="#main-content">
+          Saltar al contenido
+        </a>
 
-      <dialog
-        aria-labelledby="mobile-menu-title"
-        className="public-dialog public-dialog-menu"
-        onCancel={() => setMenuOpen(false)}
-        onClose={() => setMenuOpen(false)}
-        ref={menuDialogRef}
-      >
-        <div className="safe-inline flex min-h-dvh flex-col bg-primary-strong pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-[calc(1.25rem+env(safe-area-inset-top))] text-surface">
-          <div className="flex items-center justify-between">
-            <h2 id="mobile-menu-title">
-              <BrandMark
-                descriptor={company.brand.descriptor}
-                inverse
-                name={company.brand.name}
-              />
-            </h2>
-            <CircularAction
-              aria-label="Cerrar menú"
-              icon="close"
-              inverse
-              onClick={() => setMenuOpen(false)}
-            />
-          </div>
-          <nav aria-label="Navegación móvil" className="my-auto py-10">
-            <ul className="grid gap-2">
-              {company.navigation.map((item) => {
-                const isCurrent = isPublicNavigationCurrent(pathname, item.href);
-
-                return (
-                  <li key={item.href}>
-                    <Link
-                      aria-current={isCurrent ? "page" : undefined}
-                      className="group flex min-h-16 items-center justify-between gap-4 rounded-surface px-4 py-3 text-[clamp(1.75rem,8vw,2.75rem)] font-semibold leading-tight text-surface/82 transition-[background-color,color] duration-200 hover:bg-surface/8 hover:text-surface aria-[current=page]:bg-surface/10 aria-[current=page]:text-sand"
-                      href={item.href}
-                      onClick={() => setMenuOpen(false)}
-                    >
-                      <span>{item.label}</span>
-                      <span className="text-sand transition-transform duration-200 group-hover:translate-x-1">
-                        <Icon name="arrow-right" size={18} />
-                      </span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
-          <div className="border-t border-surface/18 pt-5">
-            <BookingCTA fullWidth onClick={() => openBooking()} size="large">
-              {company.bookingCta.label}
-            </BookingCTA>
-          </div>
-        </div>
-      </dialog>
-
-      <dialog
-        aria-labelledby="booking-panel-title"
-        className="public-dialog public-dialog-sheet"
-        onCancel={() => setBookingOpen(false)}
-        onClick={(event) => {
-          if (event.currentTarget === event.target) {
-            setBookingOpen(false);
-          }
-        }}
-        onClose={() => setBookingOpen(false)}
-        ref={bookingDialogRef}
-      >
-        <div className="bg-background">
-          <div className="flex justify-end px-5 pt-4 sm:px-8">
-            <CircularAction
-              aria-label="Cerrar disponibilidad"
-              icon="close"
-              onClick={() => setBookingOpen(false)}
-            />
-          </div>
-          <BookingPanel
-            content={booking.panel}
-            defaults={bookingDefaults}
-            key={bookingDefaults.property ?? "general"}
-            onContinue={() => setBookingOpen(false)}
-            properties={properties}
+        {isBookingRoute ? null : (
+          <PublicHeader
+            bookingCta={bookingCta}
+            brand={brand}
+            interactionsReady={isHydrated}
+            navigation={navigation}
+            onOpenBooking={() => openBooking()}
+            onOpenMenu={() => setMenuOpen(true)}
           />
-        </div>
-      </dialog>
+        )}
+
+        {children}
+        {isBookingRoute ? null : footer}
+
+        {pathname === "/" ? (
+          <>
+            <div aria-hidden="true" className="mobile-booking-spacer" />
+            <MobileBookingTrigger
+              interactionsReady={isHydrated}
+              onOpen={() => openBooking()}
+              overlayOpen={bookingOpen || menuOpen}
+            />
+          </>
+        ) : null}
+
+        {isBookingRoute ? null : (
+          <>
+            <dialog
+              aria-labelledby="mobile-menu-title"
+              className="public-dialog public-dialog-menu"
+              onCancel={() => setMenuOpen(false)}
+              onClose={() => setMenuOpen(false)}
+              ref={menuDialogRef}
+            >
+              <MobileMenu
+                bookingLabel={bookingCta.label}
+                brand={brand}
+                navigation={navigation}
+                onClose={() => setMenuOpen(false)}
+                onOpenBooking={() => openBooking()}
+                pathname={pathname}
+              />
+            </dialog>
+
+            <dialog
+              aria-labelledby="booking-overlay-title"
+              className="public-dialog booking-overlay-dialog"
+              onCancel={() => setBookingOpen(false)}
+              onClose={() => setBookingOpen(false)}
+              ref={bookingDialogRef}
+            >
+              {bookingOpen ? (
+                <OverlayBookingDialog
+                  content={booking}
+                  defaults={bookingDefaults}
+                  idPrefix="booking-overlay"
+                  key={bookingSession}
+                  onClose={() => setBookingOpen(false)}
+                  privacyHref={contact.privacyHref}
+                  properties={properties}
+                  whatsapp={contact.whatsapp}
+                />
+              ) : null}
+            </dialog>
+          </>
+        )}
+      </div>
     </PublicOverlayContext.Provider>
   );
 }

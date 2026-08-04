@@ -39,6 +39,8 @@ export type StatusTone =
 export interface ImageAsset {
   readonly src: string;
   readonly alt: string;
+  readonly height?: number;
+  readonly width?: number;
 }
 
 export interface LinkItem {

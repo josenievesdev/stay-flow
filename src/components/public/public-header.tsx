@@ -4,8 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSyncExternalStore } from "react";
 
-import { BrandMark } from "@/components/public/brand-mark";
-import { BookingCTA, CircularAction, buttonStyles } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
 import { isPublicNavigationCurrent } from "@/lib/navigation/is-public-navigation-current";
 import type { CompanyBrand } from "@/types/public";
 import type { LinkItem } from "@/types/content";
@@ -49,25 +48,22 @@ export function PublicHeader({
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 pt-[env(safe-area-inset-top)] text-surface transition-[background-color,box-shadow,backdrop-filter] duration-300 ${
-        isScrolled
-          ? "bg-primary-strong/88 shadow-[0_14px_42px_-28px_var(--shadow-color)] backdrop-blur-xl"
-          : "bg-transparent"
-      }`}
+      className="public-header"
       data-scrolled={isScrolled ? "true" : "false"}
     >
-      <div className="content-shell flex h-[4.5rem] items-center justify-between sm:h-20">
+      <div className="public-header-surface">
         <Link
           aria-label={`${brand.name}, inicio`}
-          className="inline-flex min-h-11 items-center rounded-sm"
+          className="public-header-brand"
           href="/"
+          translate="no"
         >
-          <BrandMark compactOnMobile descriptor={brand.descriptor} inverse name={brand.name} />
+          {brand.name}
         </Link>
 
-        <div className="hidden items-center gap-6 lg:flex xl:gap-8">
+        <div className="public-header-desktop">
           <nav aria-label="Navegación principal">
-            <ul className="flex items-center gap-5 xl:gap-7">
+            <ul>
               {navigation.map((item) => {
                 const isCurrent = isPublicNavigationCurrent(pathname, item.href);
 
@@ -75,45 +71,42 @@ export function PublicHeader({
                   <li key={item.href}>
                     <Link
                       aria-current={isCurrent ? "page" : undefined}
-                      className="group relative inline-flex min-h-11 items-center text-sm font-bold text-surface transition-colors hover:text-sand"
                       href={item.href}
                     >
                       {item.label}
-                      <span className="absolute inset-x-0 bottom-1 h-px origin-left scale-x-0 bg-surface transition-transform duration-200 group-hover:scale-x-100 group-aria-[current=page]:scale-x-100" />
                     </Link>
                   </li>
                 );
               })}
             </ul>
           </nav>
-          <Link
-            className={buttonStyles({
-              size: "small",
-              variant: "booking",
-            })}
-            href={bookingCta.href}
+          <form
+            action={bookingCta.href}
+            method="get"
+            onSubmit={(event) => {
+              if (!interactionsReady) {
+                return;
+              }
+              event.preventDefault();
+              onOpenBooking();
+            }}
           >
-            {bookingCta.label}
-          </Link>
+            <button className="public-header-booking" type="submit">
+              {bookingCta.label}
+            </button>
+          </form>
         </div>
 
-        <div className="flex items-center gap-2 lg:hidden">
-          <BookingCTA
-            className="px-3 text-xs min-[360px]:px-3.5"
-            disabled={!interactionsReady}
-            onClick={onOpenBooking}
-            size="small"
-          >
-            Reservar
-          </BookingCTA>
-          <CircularAction
+        <div className="public-header-mobile">
+          <button
             aria-label="Abrir menú"
-            className="size-11 border-surface/45 bg-foreground/18 backdrop-blur-md"
+            className="public-header-menu"
             disabled={!interactionsReady}
-            icon="menu"
-            inverse
             onClick={onOpenMenu}
-          />
+            type="button"
+          >
+            <Icon name="menu" size={20} />
+          </button>
         </div>
       </div>
     </header>

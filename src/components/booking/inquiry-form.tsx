@@ -11,7 +11,11 @@ import { BookingCTA } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { getTodayIso } from "@/lib/dates/iso-date";
+import {
+  displayDateToIso,
+  formatDateInput,
+  isoDateToDisplay,
+} from "@/lib/dates/display-date";
 import { useHydrated } from "@/lib/react/use-hydrated";
 import {
   parseInquiryFormData,
@@ -76,7 +80,6 @@ export function InquiryForm({
   const [isPending, startTransition] = useTransition();
   const isHydrated = useHydrated();
   const formRef = useRef<HTMLFormElement>(null);
-  const minimumCheckIn = getTodayIso();
 
   const clearError = (field: InquiryField) => {
     setErrors((current) => {
@@ -92,7 +95,10 @@ export function InquiryForm({
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const inquiry = parseInquiryFormData(new FormData(event.currentTarget));
+    const formData = new FormData(event.currentTarget);
+    formData.set("checkIn", displayDateToIso(String(formData.get("checkIn") ?? "")));
+    formData.set("checkOut", displayDateToIso(String(formData.get("checkOut") ?? "")));
+    const inquiry = parseInquiryFormData(formData);
     const nextErrors = validateInquiry(inquiry);
 
     if (Object.keys(nextErrors).length > 0) {
@@ -205,30 +211,40 @@ export function InquiryForm({
         />
         <Input
           autoComplete="off"
-          defaultValue={defaults.checkIn ?? ""}
+          defaultValue={isoDateToDisplay(defaults.checkIn ?? "")}
           error={errors.checkIn}
           id={`${idPrefix}-check-in`}
-          label={content.checkInLabel}
+          inputMode="numeric"
+          label={`${content.checkInLabel} (dd/mm/aaaa)`}
+          maxLength={10}
           name="checkIn"
-          min={minimumCheckIn}
-          onChange={() => {
+          onChange={(event) => {
+            event.currentTarget.value = formatDateInput(event.currentTarget.value);
             clearError("checkIn");
             clearError("checkOut");
           }}
+          pattern="[0-9]{2}/[0-9]{2}/[0-9]{4}"
+          placeholder="dd/mm/aaaa"
           required
-          type="date"
+          type="text"
         />
         <Input
           autoComplete="off"
-          defaultValue={defaults.checkOut ?? ""}
+          defaultValue={isoDateToDisplay(defaults.checkOut ?? "")}
           error={errors.checkOut}
           id={`${idPrefix}-check-out`}
-          label={content.checkOutLabel}
+          inputMode="numeric"
+          label={`${content.checkOutLabel} (dd/mm/aaaa)`}
+          maxLength={10}
           name="checkOut"
-          min={minimumCheckIn}
-          onChange={() => clearError("checkOut")}
+          onChange={(event) => {
+            event.currentTarget.value = formatDateInput(event.currentTarget.value);
+            clearError("checkOut");
+          }}
+          pattern="[0-9]{2}/[0-9]{2}/[0-9]{4}"
+          placeholder="dd/mm/aaaa"
           required
-          type="date"
+          type="text"
         />
         <Select
           autoComplete="off"
@@ -301,17 +317,17 @@ export function InquiryForm({
             type="checkbox"
           />
           <span>
-            {content.privacyLabel}{" "}
-            <a
-              className="font-bold text-primary underline underline-offset-4"
-              href={privacyHref}
-              rel="noreferrer"
-              target="_blank"
-            >
-              Leer aviso
-            </a>
+            {content.privacyLabel}
           </span>
         </label>
+        <a
+          className="ml-8 inline-flex min-h-11 items-center font-bold text-primary underline underline-offset-4"
+          href={privacyHref}
+          rel="noreferrer"
+          target="_blank"
+        >
+          Leer aviso
+        </a>
         {errors.acceptsPrivacy ? (
           <p className="mt-1.5 text-xs font-semibold text-danger" id={`${idPrefix}-privacy-error`}>
             {errors.acceptsPrivacy}

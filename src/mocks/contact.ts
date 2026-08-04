@@ -1,4 +1,5 @@
 import type { ContactContent } from "@/types/public";
+import { whatsappConfig } from "@/mocks/whatsapp";
 
 export const contactContent = {
   hero: {
@@ -36,10 +37,5 @@ export const contactContent = {
   responseNote:
     "Horario y tiempo de respuesta pendientes de confirmar con la cliente.",
   privacyHref: "/contacto#politica-datos",
-  whatsapp: {
-    phoneE164: "15550102345",
-    isProvisional: true,
-    productionWarning:
-      "El número de WhatsApp es provisional. Configura un número real antes de habilitar envíos en producción.",
-  },
+  whatsapp: whatsappConfig,
 } as const satisfies ContactContent;

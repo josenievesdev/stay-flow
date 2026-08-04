@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
 
-import { InquirySection } from "@/components/booking/inquiry-section";
-import { DirectBookingBenefits } from "@/components/public/direct-booking-benefits";
-import { PageHero } from "@/components/public/page-hero";
+import { BookingDialog } from "@/components/booking/booking-dialog";
 import { bookingContent } from "@/mocks/booking";
-import { companyContent } from "@/mocks/company";
 import { contactContent } from "@/mocks/contact";
 import { propertyOptions } from "@/mocks/properties";
 
@@ -36,10 +33,11 @@ export default async function BookingPage({ searchParams }: BookingPageProps) {
   const query = await searchParams;
 
   return (
-    <main id="main-content">
-      <PageHero {...bookingContent.hero} />
-      <InquirySection
-        content={bookingContent.form}
+    <main className="booking-page" id="main-content">
+      <h1 className="sr-only">Consultar una estancia</h1>
+      <BookingDialog
+        closeHref="/"
+        content={bookingContent}
         defaults={{
           checkIn: getQueryValue(query.entrada),
           checkOut: getQueryValue(query.salida),
@@ -52,7 +50,6 @@ export default async function BookingPage({ searchParams }: BookingPageProps) {
         properties={propertyOptions}
         whatsapp={contactContent.whatsapp}
       />
-      <DirectBookingBenefits content={companyContent.directBooking} />
     </main>
   );
 }

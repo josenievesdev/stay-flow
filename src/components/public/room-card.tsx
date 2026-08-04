@@ -13,10 +13,13 @@ interface RoomCardProps {
 }
 
 export function RoomCard({ index, pricing, propertySlug, room }: RoomCardProps) {
-  const price = formatCurrency(room.priceFrom, {
-    currency: pricing.currency,
-    locale: pricing.locale,
-  });
+  const price =
+    room.priceFrom === null
+      ? null
+      : formatCurrency(room.priceFrom, {
+          currency: pricing.currency,
+          locale: pricing.locale,
+        });
 
   return (
     <article className="group flex h-full flex-col bg-surface">
@@ -62,20 +65,25 @@ export function RoomCard({ index, pricing, propertySlug, room }: RoomCardProps) 
 
         <div className="mt-auto flex items-end justify-between gap-4 pt-6">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.12em] text-muted">
-              {pricing.fromLabel}
-            </p>
-            <p className="mt-1 font-display text-2xl font-semibold text-primary">
-              {price}
-              <span className="ml-1 font-sans text-xs font-medium text-muted">
-                {pricing.perNightLabel}
-              </span>
-            </p>
-            <p className="mt-1 text-xs text-muted">{pricing.provisionalLabel}</p>
+            {price ? (
+              <>
+                <p className="text-xs font-bold uppercase tracking-[0.12em] text-muted">
+                  {pricing.fromLabel}
+                </p>
+                <p className="mt-1 font-display text-2xl font-semibold text-primary">
+                  {price}
+                  <span className="ml-1 font-sans text-xs font-medium text-muted">
+                    {pricing.perNightLabel}
+                  </span>
+                </p>
+              </>
+            ) : (
+              <p className="text-sm font-semibold text-primary">{pricing.provisionalLabel}</p>
+            )}
           </div>
           <Link
             aria-label={`Consultar ${room.name}`}
-            className="grid size-12 shrink-0 place-items-center rounded-full border border-border text-primary transition hover:border-primary hover:bg-primary hover:text-surface focus-visible:outline-none"
+            className="grid size-12 shrink-0 place-items-center rounded-full border border-border text-primary transition-[background-color,border-color,color] hover:border-primary hover:bg-primary hover:text-surface"
             href={`/reservar?sede=${propertySlug}&habitacion=${room.id}`}
           >
             <Icon name="arrow-right" size={18} />

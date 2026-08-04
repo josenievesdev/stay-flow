@@ -8,17 +8,17 @@ export const bookingContent = {
       "Revisaremos la solicitud y continuaremos la conversación por WhatsApp. Este formulario todavía no reserva ni bloquea inventario.",
   },
   panel: {
-    title: "¿Cuándo quieres venir?",
-    description: "Completa lo esencial y continúa al formulario de consulta.",
+    title: "Detalles de la consulta",
+    description: "Completa los datos de la estancia y continúa por WhatsApp.",
     propertyLabel: "Sede",
     checkInLabel: "Entrada",
     checkOutLabel: "Salida",
     guestsLabel: "Huéspedes",
-    submitLabel: "Abrir disponibilidad",
-    continueLabel: "Continuar consulta",
+    submitLabel: "Consultar fechas",
+    continueLabel: "Continuar",
   },
   form: {
-    title: "Solicitud de estancia",
+    title: "Detalles de la consulta",
     description:
       "Comparte los datos del viaje. La casa confirmará disponibilidad y condiciones antes de cualquier reserva.",
     propertyLabel: "Sede",
@@ -32,19 +32,17 @@ export const bookingContent = {
     messageLabel: "Mensaje (opcional)",
     privacyLabel:
       "Acepto que mis datos se usen para responder esta consulta. Política provisional pendiente de validación.",
-    submitLabel: "Enviar consulta por WhatsApp",
+    submitLabel: "Continuar por WhatsApp",
     loadingLabel: "Preparando consulta…",
     requiredNote: "Los campos marcados son obligatorios.",
     demoNotice:
-      "Demostración: no se guarda información y el número de WhatsApp debe reemplazarse antes de producción.",
+      "Esta consulta no confirma una reserva. El equipo verificará la disponibilidad y continuará la conversación por WhatsApp. No se guarda información en la base de datos.",
     errorSummary: "Revisa los campos señalados para continuar.",
     roomTypeOptions: [
       { value: "", label: "Selecciona una opción" },
-      { value: "flexible", label: "Quiero una recomendación" },
-      { value: "shared-room", label: "Habitación compartida" },
-      { value: "private-room", label: "Habitación privada" },
-      { value: "large-room", label: "Habitación privada superior" },
-      { value: "group", label: "Viaje en grupo" },
+      { value: "shared-room", label: "Compartida" },
+      { value: "private-room", label: "Privada" },
+      { value: "large-room", label: "Privada superior" },
     ],
     guestOptions: [
       { value: "", label: "Selecciona" },

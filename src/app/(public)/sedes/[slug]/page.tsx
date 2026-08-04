@@ -62,10 +62,12 @@ export default async function PropertyPage({ params }: PropertyPageProps) {
         rooms={property.rooms}
         section={property.roomsSection}
       />
-      <AmenitiesSection
-        amenities={property.amenities}
-        section={property.amenitiesSection}
-      />
+      {property.amenities.length > 0 ? (
+        <AmenitiesSection
+          amenities={property.amenities}
+          section={property.amenitiesSection}
+        />
+      ) : null}
       <ExperienceSection content={property.experience} propertySlug={property.slug} />
       <EditorialGallery content={property.gallery} />
       <LocationSection content={property.location} />

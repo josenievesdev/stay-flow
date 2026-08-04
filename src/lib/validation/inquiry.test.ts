@@ -39,6 +39,15 @@ describe("validateInquiry", () => {
     expect(validateInquiry(validInquiry, "2026-08-01")).toEqual({});
   });
 
+  it("rejects a name made only of whitespace", () => {
+    const errors = validateInquiry(
+      { ...validInquiry, name: "  " },
+      "2026-08-01",
+    );
+
+    expect(errors.name).toBe("Escribe tu nombre completo.");
+  });
+
   it("rejects impossible, past and reversed dates", () => {
     expect(
       validateInquiry(

@@ -16,8 +16,12 @@ export function PropertyCollection({
   preloadImage = false,
   property,
 }: PropertyCollectionProps) {
-  const startingPrice = Math.min(...property.rooms.map((room) => room.priceFrom));
-  const price = formatCurrency(startingPrice, property.pricing);
+  const confirmedPrices = property.rooms.flatMap((room) =>
+    room.priceFrom === null ? [] : [room.priceFrom],
+  );
+  const startingPrice = confirmedPrices.length > 0 ? Math.min(...confirmedPrices) : null;
+  const price =
+    startingPrice === null ? null : formatCurrency(startingPrice, property.pricing);
 
   return (
     <section className="public-section bg-surface" id="coleccion">
@@ -67,18 +71,22 @@ export function PropertyCollection({
             </div>
 
             <div className="mt-12">
-              <div className="flex items-end justify-between gap-4 border-y border-border py-5">
-                <p className="text-xs font-bold uppercase tracking-[0.1em] text-muted">
-                  {property.pricing.fromLabel}
-                </p>
-                <p className="font-display text-3xl text-primary">
-                  {price}
-                  <span className="ml-1 font-sans text-xs text-muted">
-                    {property.pricing.perNightLabel}
-                  </span>
-                </p>
-              </div>
-              <p className="mt-2 text-xs text-muted">{property.pricing.provisionalLabel}</p>
+              {price ? (
+                <div className="flex items-end justify-between gap-4 border-y border-border py-5">
+                  <p className="text-xs font-bold uppercase tracking-[0.1em] text-muted">
+                    {property.pricing.fromLabel}
+                  </p>
+                  <p className="font-display text-3xl text-primary">
+                    {price}
+                    <span className="ml-1 font-sans text-xs text-muted">
+                      {property.pricing.perNightLabel}
+                    </span>
+                  </p>
+                </div>
+              ) : null}
+              <p className="text-sm font-semibold text-primary">
+                {property.pricing.provisionalLabel}
+              </p>
               <div className="mt-7 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
                 <Link
                   className={buttonStyles({ variant: "primary" })}

@@ -18,6 +18,8 @@
 | ADR-009 | npm y dependencias mínimas | Aceptada |
 | ADR-010 | Vitest y Playwright por capas | Aceptada |
 | ADR-011 | Consulta provisional mediante WhatsApp | Temporal |
+| ADR-012 | Stitch v4 como dirección visual pública | Aceptada |
+| ADR-013 | Flujo de consulta responsive reutilizable | Aceptada |
 
 ## ADR-001 · Next.js App Router
 
@@ -79,9 +81,9 @@
 
 **Contexto:** No se entregaron activos fotográficos.
 
-**Decisión:** Usar URLs específicas de `images.unsplash.com`, permitidas en `next.config.ts` y centralizadas en mocks.
+**Decisión:** Usar temporalmente las imágenes de Stitch v4 para las superficies aprobadas y conservar las referencias anteriores fuera de ese alcance. Las URLs están permitidas en `next.config.ts` y centralizadas en mocks.
 
-**Consecuencia:** Existe dependencia de red durante la demostración. Deben reemplazarse antes de producción.
+**Consecuencia:** Existe dependencia de red respecto a Unsplash y `lh3.googleusercontent.com` durante la demostración. Toda fotografía debe reemplazarse por material real con licencia y permisos antes de producción.
 
 ## ADR-009 · npm y dependencias mínimas
 
@@ -103,9 +105,25 @@
 
 **Contexto:** Esta fase necesita iniciar una conversación directa sin almacenar solicitudes ni presentar disponibilidad como confirmada.
 
-**Decisión:** Validar la consulta en cliente, construir un mensaje estructurado y abrir `wa.me`. El número y canales viven en mocks; un número marcado como provisional falla de forma explícita en producción.
+**Decisión:** Validar una consulta de dos pasos en cliente, construir un mensaje estructurado y abrir `wa.me`. El número vive en `src/mocks/whatsapp.ts`; un número marcado como provisional falla de forma explícita en producción.
 
 **Consecuencia:** La demostración puede probarse sin backend, pero no constituye un canal productivo. Antes de habilitarlo deben confirmarse contacto, privacidad, antiabuso y un límite de servidor para futuras persistencias.
+
+## ADR-012 · Stitch v4 como dirección visual pública
+
+**Contexto:** Se aprobó una dirección visual concreta para inicio desktop, inicio móvil, panel de consulta desktop y consulta móvil.
+
+**Decisión:** Adoptar Stitch v4 para `/`, el overlay de consulta y `/reservar`. La autoridad se resuelve en este orden: capturas, `DESIGN.md` extraído y HTML auxiliar. El HTML exportado no se incorpora como arquitectura, script, CDN o documento monolítico.
+
+**Consecuencia:** La experiencia pública usa Warm Modernism, Noto Serif como acento, Manrope funcional, fotografía de Stitch y composiciones responsive específicas. Los tokens se aíslan con `.public-shell`; `/admin` queda fuera del cambio.
+
+## ADR-013 · Flujo de consulta responsive reutilizable
+
+**Contexto:** El flujo anterior dividía disponibilidad y datos personales entre un diálogo de un paso y una página extensa. Stitch v4 requiere dos pasos reales con panel dividido en escritorio y bottom sheet en móvil.
+
+**Decisión:** `BookingDialog` y `BookingFlow` sirven el mismo estado, validación y handoff tanto en overlays como en `/reservar`. El primer paso recopila estancia y el segundo contacto. Las fechas se muestran en `dd/mm/aaaa` y se normalizan a ISO internamente.
+
+**Consecuencia:** Los CTA pueden abrir el overlay y `/reservar` permanece como acceso directo. No se añade persistencia, inventario ni Supabase. El botón final explica que la consulta no confirma una reserva.
 
 ## Decisiones abiertas
 
@@ -115,3 +133,5 @@
 - **Pendiente de confirmar con la cliente:** roles, permisos y flujos de aprobación.
 - **Pendiente de confirmar con la cliente:** estrategia de CMS, medios e internacionalización.
 - **Pendiente de confirmar con la cliente:** proveedor de despliegue, dominios y ambientes.
+- **Pendiente de confirmar con la cliente:** fotografías definitivas, licencias, créditos y permisos de imagen.
+- **Pendiente de confirmar con la cliente:** número real de WhatsApp, teléfono, correo y textos legales.

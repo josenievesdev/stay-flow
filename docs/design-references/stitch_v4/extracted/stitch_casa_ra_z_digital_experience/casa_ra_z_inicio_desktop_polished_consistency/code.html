@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Casa Raíz - Quédate cerca de lo que viniste a vivir.</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Noto+Serif:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "surface-variant": "#e9e1dc",
+                "surface-container-lowest": "#ffffff",
+                "on-tertiary": "#ffffff",
+                "on-primary-fixed": "#002113",
+                "secondary-fixed-dim": "#ffb59c",
+                "surface": "#fff8f5",
+                "on-error-container": "#93000a",
+                "inverse-on-surface": "#f8efea",
+                "surface-container-low": "#fbf2ed",
+                "on-secondary": "#ffffff",
+                "on-surface": "#1e1b18",
+                "error": "#ba1a1a",
+                "surface-container-highest": "#e9e1dc",
+                "on-tertiary-fixed": "#1c1c16",
+                "on-tertiary-container": "#b4b1a9",
+                "tertiary-fixed": "#e6e2d9",
+                "surface-bright": "#fff8f5",
+                "surface-dim": "#e1d8d4",
+                "tertiary": "#2f2e28",
+                "inverse-primary": "#a9cfb9",
+                "on-error": "#ffffff",
+                "on-primary-container": "#95baa4",
+                "tertiary-container": "#45443e",
+                "primary-fixed-dim": "#a9cfb9",
+                "on-primary": "#ffffff",
+                "secondary": "#984628",
+                "on-secondary-fixed": "#380c00",
+                "on-background": "#1e1b18",
+                "surface-tint": "#436653",
+                "surface-container-high": "#efe6e2",
+                "background": "#fff8f5",
+                "primary-container": "#294b3a",
+                "primary": "#113425",
+                "on-tertiary-fixed-variant": "#484740",
+                "inverse-surface": "#34302c",
+                "secondary-fixed": "#ffdbcf",
+                "primary-fixed": "#c5ebd4",
+                "on-secondary-container": "#752d10",
+                "error-container": "#ffdad6",
+                "on-primary-fixed-variant": "#2c4e3c",
+                "on-secondary-fixed-variant": "#793013",
+                "surface-container": "#f5ece7",
+                "tertiary-fixed-dim": "#cac6be",
+                "outline-variant": "#c1c8c2",
+                "on-surface-variant": "#414844",
+                "secondary-container": "#fd9571",
+                "outline": "#727973"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "margin-mobile": "16px",
+                "unit": "4px",
+                "stack-md": "16px",
+                "stack-sm": "8px",
+                "margin-desktop": "64px",
+                "stack-lg": "32px",
+                "gutter": "24px"
+        },
+        "fontFamily": {
+                "display-accent": [
+                        "Noto Serif"
+                ],
+                "label-bold": [
+                        "Manrope"
+                ],
+                "headline-md": [
+                        "Manrope"
+                ],
+                "headline-lg-mobile": [
+                        "Manrope"
+                ],
+                "body-lg": [
+                        "Manrope"
+                ],
+                "body-md": [
+                        "Manrope"
+                ],
+                "headline-lg": [
+                        "Manrope"
+                ],
+                "label-sm": [
+                        "Manrope"
+                ]
+        },
+        "fontSize": {
+                "display-accent": [
+                        "48px",
+                        {
+                                "lineHeight": "1.1",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "label-bold": [
+                        "14px",
+                        {
+                                "lineHeight": "1.0",
+                                "letterSpacing": "0.05em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "headline-md": [
+                        "24px",
+                        {
+                                "lineHeight": "1.3",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-lg-mobile": [
+                        "28px",
+                        {
+                                "lineHeight": "1.2",
+                                "fontWeight": "700"
+                        }
+                ],
+                "body-lg": [
+                        "18px",
+                        {
+                                "lineHeight": "1.6",
+                                "fontWeight": "400"
+                        }
+                ],
+                "body-md": [
+                        "16px",
+                        {
+                                "lineHeight": "1.6",
+                                "fontWeight": "400"
+                        }
+                ],
+                "headline-lg": [
+                        "32px",
+                        {
+                                "lineHeight": "1.2",
+                                "letterSpacing": "-0.01em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "label-sm": [
+                        "12px",
+                        {
+                                "lineHeight": "1.0",
+                                "fontWeight": "500"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+        body { font-family: 'Manrope', sans-serif; background-color: theme('colors.background'); color: theme('colors.on-background'); }
+        h1, h2, h3, .font-display, .font-display-accent { font-family: 'Noto Serif', serif; }
+        .glass-panel { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.2); }
+        .glass-dark { background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .shadow-ambient { box-shadow: 0px 4px 30px rgba(30, 36, 31, 0.06); }
+        .transition-expo { transition: all 400ms cubic-bezier(0.19, 1, 0.22, 1); }
+        .hover-scale:hover { transform: scale(1.02); }
+    </style>
+</head>
+<body class="antialiased w-full relative">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 py-unit px-margin-mobile md:px-margin-desktop transition-expo">
+<div class="glass-panel flex justify-between items-center px-6 h-20 w-full max-w-7xl mx-auto rounded-full shadow-ambient">
+<a class="font-headline-lg text-headline-lg text-primary tracking-tight font-display-accent" href="#">Casa Raíz</a>
+<nav class="hidden md:flex space-x-8">
+<a class="font-label-sm text-label-sm text-secondary border-b-2 border-secondary pb-1" href="#">Sedes</a>
+<a class="font-label-sm text-label-sm text-on-surface hover:text-secondary transition-colors duration-300" href="#">Habitaciones</a>
+<a class="font-label-sm text-label-sm text-on-surface hover:text-secondary transition-colors duration-300" href="#">Experiencias</a>
+<a class="font-label-sm text-label-sm text-on-surface hover:text-secondary transition-colors duration-300" href="#">Contacto</a>
+</nav>
+<a class="hidden md:flex items-center justify-center px-6 py-3 bg-primary text-on-primary font-label-sm text-label-sm rounded-full hover-scale transition-expo shadow-ambient" href="#">
+                Consultar estancia
+            </a>
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<!-- Hero Section -->
+<section class="relative h-[90vh] min-h-[600px] w-full flex items-center justify-center px-margin-mobile md:px-margin-desktop overflow-hidden">
+<img class="absolute inset-0 w-full h-full object-cover z-0" data-alt="A bright, lively common area in a modern boutique hostel." src="https://lh3.googleusercontent.com/aida/AP1WRLvrSTSYL1i8P2ueH08vl5bNFOVouoRd-j02cdG869QW8_Kd2zGlfkz-wWYf6IcWYmWWAEjJLkAl6_cNADYXosnhOdHzzT5FLUtef3hH7lf1oauv2RDxiOYzF4c0POfjyQImTa548vMrcjyJy63L5c7Z4MMTbbNEAGY4P-r4Et2v1hZ8SY9lUXV60JidMhX3D1-EM5PG5MKNVUrrBy90wWNs_lB7q4bVHfS3JR-UWa4EbvKumJlhbJHY6w"/>
+<div class="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/60 z-0"></div>
+<div class="relative z-10 max-w-7xl w-full flex flex-col items-start justify-end h-full pb-stack-lg">
+<div class="max-w-2xl">
+<span class="font-label-sm text-label-sm text-surface-container-high tracking-widest uppercase mb-4 block">HOSTALES CON IDENTIDAD LOCAL</span>
+<h1 class="font-display-accent text-display-accent text-on-tertiary mb-6">Quédate cerca de lo que viniste a vivir.</h1>
+<p class="font-body-lg text-body-lg text-surface-container mb-stack-md max-w-xl">Habitaciones, espacios compartidos y experiencias para descubrir cada destino a tu ritmo.</p>
+<div class="flex flex-col sm:flex-row gap-4">
+<a class="flex items-center justify-center px-8 py-4 bg-secondary text-on-secondary font-label-sm text-label-sm rounded-full hover-scale transition-expo shadow-ambient" href="#">
+                        Consultar fechas
+                    </a>
+<a class="flex items-center justify-center px-8 py-4 glass-dark text-on-tertiary font-label-sm text-label-sm rounded-full hover-scale transition-expo" href="#">
+                        Conocer la sede
+                    </a>
+</div>
+</div>
+</div>
+<!-- Availability Bar (Floating) -->
+<div class="absolute bottom-6 left-1/2 -translate-x-1/2 w-full max-w-5xl px-margin-mobile z-20 hidden md:block">
+<div class="glass-panel rounded-full shadow-ambient p-2 flex items-center justify-between">
+<div class="flex-1 px-4 py-2 border-r border-outline-variant/30">
+<label class="block font-label-sm text-[10px] text-on-surface-variant uppercase tracking-wider">Sede</label>
+<input class="w-full bg-transparent border-none p-0 text-body-md text-on-surface focus:ring-0 placeholder:text-on-surface/50" placeholder="¿A dónde vas?" type="text"/>
+</div>
+<div class="flex-1 px-4 py-2 border-r border-outline-variant/30">
+<label class="block font-label-sm text-[10px] text-on-surface-variant uppercase tracking-wider">Entrada - Salida</label>
+<input class="w-full bg-transparent border-none p-0 text-body-md text-on-surface focus:ring-0 placeholder:text-on-surface/50" placeholder="dd/mm/aaaa" type="text"/>
+</div>
+<div class="flex-1 px-4 py-2">
+<label class="block font-label-sm text-[10px] text-on-surface-variant uppercase tracking-wider">Huéspedes</label>
+<input class="w-full bg-transparent border-none p-0 text-body-md text-on-surface focus:ring-0 placeholder:text-on-surface/50" placeholder="¿Cuántos?" type="text"/>
+</div>
+<button class="bg-primary text-on-primary w-12 h-12 rounded-full flex items-center justify-center hover-scale transition-expo shadow-md flex-shrink-0">
+<span class="material-symbols-outlined">search</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Company Strip -->
+<section class="bg-surface-container-low py-stack-md px-margin-mobile md:px-margin-desktop border-b border-surface-variant">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+<h2 class="font-headline-md text-headline-md text-primary max-w-md">Una colección que comienza con una casa y está preparada para crecer.</h2>
+<div class="flex flex-wrap gap-8 justify-center md:justify-end">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">location_on</span>
+<span class="font-body-md text-body-md text-on-surface-variant">01 sede activa</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline">construction</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Nuevas sedes en desarrollo</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">bed</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Habitaciones privadas y compartidas</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">support_agent</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Atención directa</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Active Property: Casa Raíz Centro -->
+<section class="py-stack-lg px-margin-mobile md:px-margin-desktop">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row items-end justify-between mb-stack-md">
+<div>
+<span class="inline-block px-3 py-1 bg-primary-container text-on-primary-container font-label-sm text-label-sm rounded-full mb-4">Sede activa</span>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary font-display-accent">Casa Raíz Centro</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-outline">pin_drop</span> Ubicación por confirmar
+                    </p><p class="font-body-md text-body-md text-on-surface-variant mt-4">Esta será la primera sede de la colección. Su ubicación, servicios y características están pendientes de confirmación.</p>
+</div>
+<div class="mt-4 md:mt-0 text-right">
+<p class="font-body-md text-body-md text-on-surface-variant">Tarifa por confirmar</p>
+<a class="inline-flex items-center justify-center px-6 py-3 mt-2 border border-primary text-primary font-label-sm text-label-sm rounded-full hover:bg-primary hover:text-on-primary transition-expo" href="#">
+                        Ver detalles de la sede
+                    </a>
+</div>
+</div>
+<!-- Bento Grid Rooms -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Room 1 -->
+<div class="group relative rounded-2xl overflow-hidden shadow-ambient bg-surface aspect-[4/5] md:aspect-auto md:h-[500px]">
+<img class="absolute inset-0 w-full h-full object-cover transition-expo group-hover:scale-105" data-alt="Compartida" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwXU-3v8DNElgHrBQ7KGFxWhSzOTEjsffI-PWnwmsHSBGUEfm1n8OymNswvInErOeqn3Bqtz7dKoXEi2mWZ0aUSjWYb5FkQvAEJlp7NC5R_bmEeFVs9US_lKXACcS1upa57vdMt-QYhUqa3avtJCUr8UtlToC4f6Muus5dFU2h20In1svTg2auu5tDdT2FwNlw_3i2dYAQOQaK8cc29mal3i4d_pYnt_7tWqmdgmuLb6Kj6sOlNYjg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+<div class="absolute inset-x-0 bottom-0 p-6 flex flex-col justify-end h-full">
+<h3 class="font-headline-md text-headline-md text-on-tertiary mb-1">Compartida</h3>
+<p class="font-body-md text-body-md text-surface-container mb-1">Tarifa por confirmar</p>
+<p class="font-label-sm text-label-sm text-surface-container/80 mb-4">Características por confirmar</p>
+<button class="w-full py-3 glass-dark text-on-tertiary font-label-sm text-label-sm rounded-full hover:bg-white/20 transition-colors">Ver opciones</button>
+</div>
+</div>
+<!-- Room 2 -->
+<div class="group relative rounded-2xl overflow-hidden shadow-ambient bg-surface aspect-[4/5] md:aspect-auto md:h-[500px]">
+<img class="absolute inset-0 w-full h-full object-cover transition-expo group-hover:scale-105" data-alt="Privada" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCL78Tky7YlM8uWWJcRfyAiYMM8r-6GQR9p3ZgwvZ1NL-esQEngW1EWK2v7BPJZfhwU0wOpm7-NEgk_iW0hhOo0nC7a4BcWf9ezvaTaGslV3nAFZ0Xqm78loVS-hD6ZSmeopyzLao2Mf-0bjA_rk8IJg2na2f6lYdqea4J3DW9dGQ6RxpI375AIbAs_56zKCV-5kwW7gdI8qo1mT9vyq_qBLsF00Xbu2hTAOJWFdumCAaTxjEJigDGx"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+<div class="absolute inset-x-0 bottom-0 p-6 flex flex-col justify-end h-full">
+<h3 class="font-headline-md text-headline-md text-on-tertiary mb-1">Privada</h3>
+<p class="font-body-md text-body-md text-surface-container mb-1">Tarifa por confirmar</p>
+<p class="font-label-sm text-label-sm text-surface-container/80 mb-4">Características por confirmar</p>
+<button class="w-full py-3 glass-dark text-on-tertiary font-label-sm text-label-sm rounded-full hover:bg-white/20 transition-colors">Ver opciones</button>
+</div>
+</div>
+<!-- Room 3 -->
+<div class="group relative rounded-2xl overflow-hidden shadow-ambient bg-surface aspect-[4/5] md:aspect-auto md:h-[500px]">
+<img class="absolute inset-0 w-full h-full object-cover transition-expo group-hover:scale-105" data-alt="Privada superior" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnIWIhCLyyhRTHhl4W2QH07yjWzN1e2M3Kpo2W_C5W-y6V9PaG_c9-IlVfX8_8l5c2KnP0vEZrqaRk4w03cTLXdL_XIuUjUfdKRwQBfgXZ_FZOjTn5SPBa90yBOWCYpA7oVpbRkKD7TVphWo5jw5tpVgGTSIuUz8hrSJ26gIDvaqwbZJ1wHEMGOli2bLX7dfTVp9kVOhJ2RrTUdfiiIFA-szLplltLIAZRnclCWbON4mex8oyVYfbu"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+<div class="absolute inset-x-0 bottom-0 p-6 flex flex-col justify-end h-full">
+<h3 class="font-headline-md text-headline-md text-on-tertiary mb-1">Privada superior</h3>
+<p class="font-body-md text-body-md text-surface-container mb-1">Tarifa por confirmar</p>
+<p class="font-label-sm text-label-sm text-surface-container/80 mb-4">Características por confirmar</p>
+<button class="w-full py-3 glass-dark text-on-tertiary font-label-sm text-label-sm rounded-full hover:bg-white/20 transition-colors">Ver opciones</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Local Experience -->
+<section class="py-stack-lg px-margin-mobile md:px-margin-desktop bg-surface-container-low overflow-hidden">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-12">
+<div class="w-full md:w-1/2 relative rounded-3xl overflow-hidden shadow-ambient aspect-[4/3]">
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="Authentic local neighborhood scene" src="https://lh3.googleusercontent.com/aida/AP1WRLs9Cr4Ji2ULUnbNErqrd_7pGqHo7kB_8rUW6pAPr4d4rmIVJT-7hJSjJf5N9YTAR8LtkBUUohIMSmxPd81NXDpiUMH_7fvwJiX-flA2KieCwnXQI47pshO3GpakfIF5q7fi6WlYiuUASLSUW_x1b7mKWRdYlcI2DWJ1CRGzyy-1bLfZhgDzOlsVvvU7WgTirOL_WtZiH7dEWa4WsJVK7I2tSIzWR5dH1k2vjpzunqUMKz07KwwOwwDlRWw"/>
+</div>
+<div class="w-full md:w-1/2 space-y-6">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">El Barrio</span>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary font-display-accent">Conecta con la cultura local desde tu puerta.</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg">Nuestras sedes están diseñadas para ser parte del entorno, no para aislarte de él. Sal a caminar y descubre el verdadero ritmo de la ciudad.</p>
+<div class="pt-4">
+<a class="inline-flex items-center text-primary font-label-sm text-label-sm hover:text-secondary transition-colors group" href="#">
+                        Explorar experiencias <span class="material-symbols-outlined ml-2 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="py-stack-lg px-margin-mobile md:px-margin-desktop bg-primary text-on-primary text-center">
+<div class="max-w-3xl mx-auto space-y-8">
+<h2 class="font-display-accent text-display-accent">¿Ya tienes fechas?</h2>
+<p class="font-body-lg text-body-lg text-primary-fixed-dim">Planifica tu próxima estancia y asegura tu lugar en Casa Raíz.</p>
+<div class="flex flex-col sm:flex-row justify-center gap-4 pt-4">
+<a class="flex items-center justify-center px-8 py-4 bg-secondary text-on-secondary font-label-sm text-label-sm rounded-full hover-scale transition-expo shadow-ambient" href="#">
+                    Consultar disponibilidad
+                </a>
+<a class="flex items-center justify-center px-8 py-4 border border-outline-variant/30 text-on-primary font-label-sm text-label-sm rounded-full hover:bg-white/10 transition-expo bg-white/10" href="#">
+<span class="material-symbols-outlined mr-2 text-[20px]">chat</span> Hablar por WhatsApp
+                </a>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-surface-container-lowest border-t border-outline-variant/30 w-full py-stack-lg">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop max-w-7xl mx-auto">
+<div class="col-span-1 md:col-span-1">
+<a class="font-headline-md text-headline-md text-primary dark:text-primary-fixed-dim block mb-4 font-display-accent" href="#">Casa Raíz</a>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm mb-6">Una colección de hostales boutique con identidad local. Hospedaje, comunidad y experiencias.</p>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-outline opacity-80">© 2026 Casa Raíz. Todos los derechos reservados.</p>
+</div>
+<div class="col-span-1 flex flex-col space-y-3">
+<h4 class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-2">Explorar</h4>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300 opacity-80 hover:opacity-100" href="#">Sedes</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300 opacity-80 hover:opacity-100" href="#">Habitaciones</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300 opacity-80 hover:opacity-100" href="#">Experiencias</a>
+</div>
+<div class="col-span-1 flex flex-col space-y-3">
+<h4 class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-2">Contacto</h4>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300 opacity-80 hover:opacity-100" href="#">Contacto</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300 opacity-80 hover:opacity-100" href="#">Atención por WhatsApp</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300 opacity-80 hover:opacity-100" href="#">Teléfono</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300 opacity-80 hover:opacity-100" href="#">Correo</a>
+</div>
+<div class="col-span-1 flex flex-col space-y-3"><h4 class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-2">Legal</h4><a class="font-body-md text-body-md text-on-surface-variant dark:text-outline hover:text-primary transition-colors duration-300 opacity-80 hover:opacity-100" href="#">Política de privacidad</a><a class="font-body-md text-body-md text-on-surface-variant dark:text-outline hover:text-primary transition-colors duration-300 opacity-80 hover:opacity-100" href="#">Términos y condiciones</a></div>
+</div>
+</footer>
+</body></html>

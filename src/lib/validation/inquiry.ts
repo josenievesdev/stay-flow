@@ -64,7 +64,7 @@ export function validateInquiry(
     errors.roomType = "Selecciona un tipo de habitación.";
   }
 
-  if (data.name.length < 2) {
+  if (data.name.trim().length < 2) {
     errors.name = "Escribe tu nombre completo.";
   }
 

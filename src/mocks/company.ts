@@ -1,4 +1,5 @@
 import type { CompanyContent } from "@/types/public";
+import { stitchMedia } from "@/mocks/media";
 
 export const companyContent = {
   brand: {
@@ -7,36 +8,34 @@ export const companyContent = {
     provisionalLabel: "Identidad provisional",
   },
   navigation: [
-    { label: "Sedes", href: "/sedes" },
+    { label: "Sedes", href: "/#sedes" },
     {
       label: "Habitaciones",
-      href: "/sedes/casa-raiz-centro#habitaciones",
+      href: "/#habitaciones",
     },
     {
       label: "Experiencias",
-      href: "/sedes/casa-raiz-centro#experiencia",
+      href: "/#experiencias",
     },
     { label: "Contacto", href: "/contacto" },
   ],
-  bookingCta: { label: "Reservar", href: "/reservar" },
+  bookingCta: { label: "Consultar fechas", href: "/reservar" },
   hero: {
-    kicker: "Una colección contemporánea de hostales",
-    title: "Hostales que conectan con cada destino.",
+    kicker: "Hostales con identidad local",
+    title: "Quédate cerca de lo que viniste a vivir.",
     description:
-      "Espacios con identidad local, creados para quedarse, explorar y sentirse parte del lugar.",
-    image: {
-      src: "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=2200&q=88",
-      alt: "Interior cálido de un hostal contemporáneo con madera y camas compartidas",
-    },
-    imageLabel: "Arquitectura, barrio y hospitalidad",
-    primaryCtaLabel: "Consultar estancia",
-    exploreLabel: "Descubrir la primera sede",
+      "Habitaciones, espacios compartidos y experiencias para descubrir cada destino a tu ritmo.",
+    image: stitchMedia.communalHero,
+    imageLabel: "Hospitalidad local contemporánea",
+    primaryCtaLabel: "Consultar fechas",
+    exploreLabel: "Conocer la sede",
   },
   identity: {
-    title: "Una colección de hostales con identidad propia.",
+    title: "Una colección que comienza con una casa y está preparada para crecer.",
     indicators: [
       { id: "active", label: "01 sede activa" },
-      { id: "growth", label: "Nuevas propiedades en desarrollo" },
+      { id: "growth", label: "Nuevas sedes en desarrollo" },
+      { id: "rooms", label: "Habitaciones privadas y compartidas" },
       { id: "direct", label: "Reserva directa" },
     ],
   },
@@ -152,17 +151,17 @@ export const companyContent = {
     cta: { label: "Iniciar una consulta", href: "/reservar" },
   },
   footer: {
-    statement: "Casas con identidad. Hospitalidad que acerca cada ciudad.",
-    contactLabel: "Hablar con la colección",
+    statement: "Colección de hostales",
+    contactLabel: "Contacto",
     groups: [
       {
         id: "explore",
         title: "Explorar",
         links: [
-          { label: "Inicio", href: "/" },
-          { label: "Sedes", href: "/sedes" },
-          { label: "Sede fundadora", href: "/sedes/casa-raiz-centro" },
-          { label: "Consultar estancia", href: "/reservar" },
+          { label: "Sedes", href: "/#sedes" },
+          { label: "Habitaciones", href: "/#habitaciones" },
+          { label: "Experiencias", href: "/#experiencias" },
+          { label: "Contacto", href: "/contacto" },
         ],
       },
       {
@@ -172,13 +171,21 @@ export const companyContent = {
           { label: "WhatsApp", href: "/contacto#canales" },
           { label: "Teléfono", href: "/contacto#canales" },
           { label: "Correo", href: "/contacto#canales" },
-          { label: "Formulario", href: "/contacto#consulta" },
+        ],
+      },
+      {
+        id: "legal",
+        title: "Legal",
+        links: [
+          { label: "Política de privacidad", href: "/contacto#politica-datos" },
+          { label: "Términos y condiciones", href: "/contacto" },
+          { label: "Administración", href: "/admin" },
         ],
       },
     ],
-    legal: "© 2026 Casa Raíz. Identidad provisional.",
+    legal: "© 2026 Casa Raíz. Todos los derechos reservados.",
     demoNotice:
-      "Nombre, fotografías, ubicación, inventario, contacto y tarifas son demostrativos.",
+      "Fotografías, ubicación, contacto y tarifas son provisionales.",
   },
   photographyNotice:
     "Fotografía provisional de referencia. Sustituir por producción propia antes del lanzamiento.",
