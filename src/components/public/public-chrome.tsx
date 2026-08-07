@@ -11,7 +11,6 @@ import {
   type ReactNode,
 } from "react";
 
-import { MobileBookingTrigger } from "@/components/public/mobile-booking-trigger";
 import { MobileMenu } from "@/components/public/mobile-menu";
 import { PublicHeader } from "@/components/public/public-header";
 import { useHydrated } from "@/lib/react/use-hydrated";
@@ -77,6 +76,8 @@ export function PublicChrome({
   const bookingDialogRef = useRef<HTMLDialogElement>(null);
   const menuDialogRef = useRef<HTMLDialogElement>(null);
   const isBookingRoute = pathname === "/reservar";
+  const isUmbralHome = pathname === "/";
+  const usesSharedChrome = !isBookingRoute && !isUmbralHome;
 
   const closePanel = () => {
     setBookingOpen(false);
@@ -125,7 +126,7 @@ export function PublicChrome({
           Saltar al contenido
         </a>
 
-        {isBookingRoute ? null : (
+        {usesSharedChrome ? (
           <PublicHeader
             bookingCta={bookingCta}
             brand={brand}
@@ -134,23 +135,12 @@ export function PublicChrome({
             onOpenBooking={() => openBooking()}
             onOpenMenu={() => setMenuOpen(true)}
           />
-        )}
-
-        {children}
-        {isBookingRoute ? null : footer}
-
-        {pathname === "/" ? (
-          <>
-            <div aria-hidden="true" className="mobile-booking-spacer" />
-            <MobileBookingTrigger
-              interactionsReady={isHydrated}
-              onOpen={() => openBooking()}
-              overlayOpen={bookingOpen || menuOpen}
-            />
-          </>
         ) : null}
 
-        {isBookingRoute ? null : (
+        {children}
+        {usesSharedChrome ? footer : null}
+
+        {usesSharedChrome ? (
           <>
             <dialog
               aria-labelledby="mobile-menu-title"
@@ -190,7 +180,7 @@ export function PublicChrome({
               ) : null}
             </dialog>
           </>
-        )}
+        ) : null}
       </div>
     </PublicOverlayContext.Provider>
   );

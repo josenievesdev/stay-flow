@@ -1,7 +1,7 @@
 # Decisions
 
 **Formato:** Registro ligero de decisiones de arquitectura  
-**Última actualización:** 2026-08-02
+**Última actualización:** 2026-08-05
 
 ## Índice
 
@@ -18,8 +18,9 @@
 | ADR-009 | npm y dependencias mínimas | Aceptada |
 | ADR-010 | Vitest y Playwright por capas | Aceptada |
 | ADR-011 | Consulta provisional mediante WhatsApp | Temporal |
-| ADR-012 | Stitch v4 como dirección visual pública | Aceptada |
+| ADR-012 | Stitch v4 como dirección visual pública | Sustituida en `/` |
 | ADR-013 | Flujo de consulta responsive reutilizable | Aceptada |
+| ADR-014 | Umbral como dirección exclusiva de la home | Aceptada |
 
 ## ADR-001 · Next.js App Router
 
@@ -115,7 +116,7 @@
 
 **Decisión:** Adoptar Stitch v4 para `/`, el overlay de consulta y `/reservar`. La autoridad se resuelve en este orden: capturas, `DESIGN.md` extraído y HTML auxiliar. El HTML exportado no se incorpora como arquitectura, script, CDN o documento monolítico.
 
-**Consecuencia:** La experiencia pública usa Warm Modernism, Noto Serif como acento, Manrope funcional, fotografía de Stitch y composiciones responsive específicas. Los tokens se aíslan con `.public-shell`; `/admin` queda fuera del cambio.
+**Consecuencia:** Stitch conserva valor histórico y continúa temporalmente en rutas internas y `/reservar`, pero deja de ser autoridad para `/`. Los tokens heredados permanecen aislados con `.public-shell`; `/admin` queda fuera del cambio.
 
 ## ADR-013 · Flujo de consulta responsive reutilizable
 
@@ -124,6 +125,14 @@
 **Decisión:** `BookingDialog` y `BookingFlow` sirven el mismo estado, validación y handoff tanto en overlays como en `/reservar`. El primer paso recopila estancia y el segundo contacto. Las fechas se muestran en `dd/mm/aaaa` y se normalizan a ISO internamente.
 
 **Consecuencia:** Los CTA pueden abrir el overlay y `/reservar` permanece como acceso directo. No se añade persistencia, inventario ni Supabase. El botón final explica que la consulta no confirma una reserva.
+
+## ADR-014 · Umbral como dirección exclusiva de la home
+
+**Contexto:** Se aprobó el artefacto de Claude Design “Umbral - Página principal” para reemplazar la dirección anterior únicamente en `/`. El artefacto define composición, paleta, tipografía, narrativa, estados y movimiento, pero su HTML monolítico y `support.js` no son arquitectura de producción.
+
+**Decisión:** Traducir Umbral a componentes React mantenibles bajo `src/components/public/umbral`, datos tipados en `src/mocks/umbral-home.ts` y estilos aislados en `src/styles/umbral.css`. La autoridad visual es `Umbral - Página principal.dc.html`; `Umbral - export.dc.html` y `support.js` son auxiliares. El índice, la consulta desktop y el bottom sheet móvil son estados de `/`, no rutas. Las animaciones aprobadas son parte obligatoria del sistema y disponen de variante `prefers-reduced-motion`.
+
+**Consecuencia:** `PublicChrome` omite su header, footer y overlays heredados solo en `/`; las rutas internas y `/admin` permanecen intactas y diferidas. La home usa anclas `/#sede`, `/#habitaciones`, `/#coleccion` y `/#contacto`. Fotografías, marca, ubicación, tarifas, disponibilidad y WhatsApp continúan provisionales. La traducción mejora semántica, foco, trapping, Escape, scroll lock, targets, safe areas y estabilidad sin cambiar la intención visual.
 
 ## Decisiones abiertas
 

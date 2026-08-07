@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  body { margin:0; background:#100D0A; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  a:hover { color:#D08A50; }
+  ::selection { background:#C4713D; color:#100D0A; }
+</style>
+</helmet>
+
+<div style="background:#100D0A; color:#E8E1D4; font-family:'Instrument Sans', sans-serif; min-height:100vh; padding:0 0 120px">
+
+  <div style="display:flex; gap:40px; align-items:flex-start; padding:28px 40px; border-bottom:1px solid #2A241D">
+    <div style="font:500 11px/1.4 'Instrument Sans', sans-serif; letter-spacing:.16em; text-transform:uppercase; color:#C4713D; white-space:nowrap; padding-top:6px">Dirección 02</div>
+    <div style="display:flex; flex-direction:column; gap:8px; max-width:760px">
+      <div style="font:300 30px/1 Newsreader, serif; letter-spacing:-.01em">Umbral</div>
+      <p style="margin:0; font:400 14px/1.6 'Instrument Sans', sans-serif; color:#8D8375; text-wrap:pretty">La página es una entrada, no un catálogo. Oscuridad cálida, fotografía a sangre y muy poco texto: primero se siente el lugar, después aparecen los datos. La navegación se esconde tras un índice a pantalla completa y la consulta vive en una barra fija que se despliega hacia arriba.</p>
+    </div>
+    <div style="margin-left:auto; font:400 11px/1.6 'Instrument Sans', sans-serif; letter-spacing:.06em; color:#5C544A; text-align:right; white-space:nowrap">Escritorio 1440<br />Móvil 390 × 844</div>
+  </div>
+
+  <div style="padding:56px 40px 0; font:500 11px/1 'Instrument Sans', sans-serif; letter-spacing:.16em; text-transform:uppercase; color:#5C544A">Escritorio · 1440</div>
+
+  <div style="padding:16px 40px 0">
+  <div style="width:1440px; background:#15110D; border:1px solid #2A241D; position:relative; overflow:hidden">
+
+    <section style="height:900px; position:relative; display:flex; flex-direction:column; background:linear-gradient(180deg, rgba(16,13,10,.72) 0%, rgba(16,13,10,.18) 38%, rgba(16,13,10,.92) 100%), repeating-linear-gradient(112deg, #221C16 0 1px, #1A1611 1px 9px)">
+      <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); font:400 11px/1.6 'Instrument Sans', sans-serif; letter-spacing:.18em; text-transform:uppercase; color:#4A423A; text-align:center">Fotografía a sangre · 1440 × 900<br />interior de la sede, luz natural</div>
+
+      <header style="position:relative; display:flex; align-items:center; justify-content:space-between; padding:34px 48px">
+        <div style="display:flex; align-items:baseline; gap:16px">
+          <span style="font:300 24px/1 Newsreader, serif; letter-spacing:.01em">Casa Raíz</span>
+          <span style="font:400 10px/1 'Instrument Sans', sans-serif; letter-spacing:.2em; text-transform:uppercase; color:#8D8375">Colección de hostales</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:14px">
+          <a href="#" style="display:flex; align-items:center; gap:9px; padding:12px 18px; border:1px solid rgba(232,225,212,.28); font:500 12px/1 'Instrument Sans', sans-serif; letter-spacing:.03em; backdrop-filter:blur(6px)" style-hover="background:#E8E1D4; color:#100D0A; border-color:#E8E1D4"><span style="width:6px; height:6px; background:#5FBF7F; display:inline-block"></span>WhatsApp</a>
+          <button onClick="{{ abrirIndice }}" style="display:flex; align-items:center; gap:12px; padding:12px 18px; border:1px solid rgba(232,225,212,.28); background:transparent; color:#E8E1D4; cursor:pointer; font:500 12px/1 'Instrument Sans', sans-serif; letter-spacing:.03em" style-hover="background:#E8E1D4; color:#100D0A; border-color:#E8E1D4">Índice
+            <span style="display:flex; flex-direction:column; gap:4px"><span style="width:16px; height:1px; background:currentColor; display:block"></span><span style="width:16px; height:1px; background:currentColor; display:block"></span></span>
+          </button>
+        </div>
+      </header>
+
+      <div style="position:relative; margin-top:auto; padding:0 48px 40px; display:flex; align-items:flex-end; justify-content:space-between; gap:60px">
+        <div style="max-width:760px">
+          <div style="font:400 10px/1 'Instrument Sans', sans-serif; letter-spacing:.2em; text-transform:uppercase; color:#C4713D">Sede 01 · Casa Raíz Centro</div>
+          <h1 style="margin:22px 0 0; font:300 86px/1.02 Newsreader, serif; letter-spacing:-.02em; text-wrap:pretty">Entrar es la mitad del viaje.</h1>
+        </div>
+        <p style="margin:0 0 12px; max-width:30ch; font:400 15px/1.7 'Instrument Sans', sans-serif; color:#A79C8C; text-wrap:pretty">Una colección de hostales que empieza por una casa. Hoy abierta; mañana, unas cuantas más.</p>
+      </div>
+
+      <div style="position:relative; border-top:1px solid rgba(232,225,212,.18); background:rgba(16,13,10,.72); backdrop-filter:blur(10px)">
+        <div style="display:flex; align-items:stretch; height:78px">
+          <div style="display:flex; align-items:center; padding:0 32px; border-right:1px solid rgba(232,225,212,.14); font:400 11px/1 'Instrument Sans', sans-serif; letter-spacing:.16em; text-transform:uppercase; color:#8D8375">Consultar fechas</div>
+          <button onClick="{{ toggleDock }}" style="flex:1; display:flex; align-items:center; gap:14px; padding:0 32px; background:transparent; border:0; border-right:1px solid rgba(232,225,212,.14); color:#E8E1D4; cursor:pointer; font:400 17px/1 Newsreader, serif; text-align:left" style-hover="background:rgba(232,225,212,.06)">{{ fechasLabel }}</button>
+          <button onClick="{{ toggleDock }}" style="width:230px; display:flex; align-items:center; padding:0 32px; background:transparent; border:0; border-right:1px solid rgba(232,225,212,.14); color:#E8E1D4; cursor:pointer; font:400 17px/1 Newsreader, serif; text-align:left" style-hover="background:rgba(232,225,212,.06)">{{ tipo }}</button>
+          <button onClick="{{ toggleDock }}" style="width:230px; background:#C4713D; border:0; color:#15110D; cursor:pointer; font:500 13px/1 'Instrument Sans', sans-serif; letter-spacing:.04em; display:flex; align-items:center; justify-content:center; gap:10px" style-hover="background:#E8E1D4">{{ dockCta }}</button>
+        </div>
+
+        <div style="overflow:hidden; transition:max-height .5s cubic-bezier(.2,.8,.2,1); max-height: {{ dockH }}">
+          <div style="border-top:1px solid rgba(232,225,212,.14); padding:34px 32px 36px; display:grid; grid-template-columns:1fr 300px; gap:56px">
+            <div>
+              <div style="font:400 10px/1 'Instrument Sans', sans-serif; letter-spacing:.2em; text-transform:uppercase; color:#8D8375; margin-bottom:18px">Elige un tramo</div>
+              <div style="display:grid; grid-template-columns:repeat(14,1fr); gap:2px">{{ dias }}</div>
+              <div style="margin-top:20px; display:flex; gap:10px">{{ tipos }}</div>
+            </div>
+            <div style="display:flex; flex-direction:column; justify-content:space-between; border-left:1px solid rgba(232,225,212,.14); padding-left:32px">
+              <div style="display:flex; flex-direction:column; gap:14px">
+                <div style="display:flex; justify-content:space-between; font:400 13px/1 'Instrument Sans', sans-serif"><span style="color:#8D8375">Sede</span><span>Casa Raíz Centro</span></div>
+                <div style="display:flex; justify-content:space-between; font:400 13px/1 'Instrument Sans', sans-serif"><span style="color:#8D8375">Fechas</span><span>{{ fechasCorto }}</span></div>
+                <div style="display:flex; justify-content:space-between; font:400 13px/1 'Instrument Sans', sans-serif"><span style="color:#8D8375">Tarifa</span><span>Por confirmar</span></div>
+              </div>
+              <a href="#" style="display:flex; align-items:center; justify-content:space-between; padding:16px 20px; background:#E8E1D4; color:#15110D; font:500 13px/1 'Instrument Sans', sans-serif">Seguir por WhatsApp <span style="font:400 13px/1 'Instrument Sans', sans-serif">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding:120px 48px 110px; display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; border-top:1px solid #2A241D">
+      <div>
+        <div style="font:400 10px/1 'Instrument Sans', sans-serif; letter-spacing:.2em; text-transform:uppercase; color:#C4713D">La sede activa</div>
+        <h2 style="margin:24px 0 0; font:300 60px/1.05 Newsreader, serif; letter-spacing:-.02em">Casa Raíz Centro</h2>
+        <p style="margin:26px 0 0; max-width:44ch; font:400 16px/1.75 'Instrument Sans', sans-serif; color:#A79C8C; text-wrap:pretty">La primera casa de la colección. Habitaciones compartidas y privadas bajo el mismo techo.</p>
+        <div style="margin-top:40px; display:flex; flex-direction:column; gap:0; border-top:1px solid #2A241D">
+          <div style="display:flex; justify-content:space-between; padding:16px 0; border-bottom:1px solid #2A241D; font:400 14px/1 'Instrument Sans', sans-serif"><span style="color:#8D8375">Ubicación</span><span>Ubicación por confirmar</span></div>
+          <div style="display:flex; justify-content:space-between; padding:16px 0; border-bottom:1px solid #2A241D; font:400 14px/1 'Instrument Sans', sans-serif"><span style="color:#8D8375">Tarifa</span><span>Tarifa por confirmar</span></div>
+        </div>
+        <div style="margin-top:36px; display:flex; gap:12px">
+          <a href="#" style="padding:15px 24px; background:#E8E1D4; color:#15110D; font:500 13px/1 'Instrument Sans', sans-serif" style-hover="background:#C4713D">Conocer la sede</a>
+          <a href="#" style="padding:15px 24px; border:1px solid rgba(232,225,212,.3); font:500 13px/1 'Instrument Sans', sans-serif" style-hover="border-color:#E8E1D4">Ver habitaciones</a>
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:200px 260px; gap:14px">
+        <div style="grid-column:1 / -1; background:repeating-linear-gradient(112deg, #241E17 0 1px, #1A1611 1px 9px); display:flex; align-items:flex-end; padding:16px"><span style="font:400 9px/1.4 'Instrument Sans', sans-serif; letter-spacing:.16em; text-transform:uppercase; color:#5C544A">Foto horizontal · zona común</span></div>
+        <div style="background:repeating-linear-gradient(112deg, #241E17 0 1px, #1A1611 1px 9px); display:flex; align-items:flex-end; padding:16px"><span style="font:400 9px/1.4 'Instrument Sans', sans-serif; letter-spacing:.16em; text-transform:uppercase; color:#5C544A">Detalle</span></div>
+        <div style="background:repeating-linear-gradient(112deg, #241E17 0 1px, #1A1611 1px 9px); display:flex; align-items:flex-end; padding:16px"><span style="font:400 9px/1.4 'Instrument Sans', sans-serif; letter-spacing:.16em; text-transform:uppercase; color:#5C544A">Habitación</span></div>
+      </div>
+    </section>
+
+    <section style="border-top:1px solid #2A241D">
+      <div style="display:flex; align-items:baseline; justify-content:space-between; padding:34px 48px">
+        <span style="font:400 10px/1 'Instrument Sans', sans-serif; letter-spacing:.2em; text-transform:uppercase; color:#8D8375">Habitaciones</span>
+        <span style="font:400 12px/1 'Instrument Sans', sans-serif; color:#5C544A">Tres formas de quedarse</span>
+      </div>
+      <div style="display:flex; height:520px; border-top:1px solid #2A241D">
+        <div onMouseEnter="{{ enterA }}" onMouseLeave="{{ leave }}" style="flex: {{ fA }}; transition:flex .55s cubic-bezier(.2,.8,.2,1); border-right:1px solid #2A241D; position:relative; background:repeating-linear-gradient(112deg, #241E17 0 1px, #1A1611 1px 9px); display:flex; flex-direction:column; justify-content:flex-end; padding:32px; cursor:pointer; overflow:hidden">
+          <div style="position:absolute; inset:0; background:linear-gradient(180deg, transparent 40%, rgba(16,13,10,.85) 100%)"></div>
+          <div style="position:relative"><div style="font:400 10px/1 'Instrument Sans', sans-serif; letter-spacing:.2em; text-transform:uppercase; color:#C4713D">A</div><div style="margin-top:14px; font:300 38px/1 Newsreader, serif">Compartida</div><div style="margin-top:12px; font:400 13px/1 'Instrument Sans', sans-serif; color:#8D8375; opacity: {{ oA }}; transition:opacity .4s">Tarifa por confirmar · Consultar fechas →</div></div>
+        </div>
+        <div onMouseEnter="{{ enterB }}" onMouseLeave="{{ leave }}" style="flex: {{ fB }}; transition:flex .55s cubic-bezier(.2,.8,.2,1); border-right:1px solid #2A241D; position:relative; background:repeating-linear-gradient(112deg, #241E17 0 1px, #1A1611 1px 9px); display:flex; flex-direction:column; justify-content:flex-end; padding:32px; cursor:pointer; overflow:hidden">
+          <div style="position:absolute; inset:0; background:linear-gradient(180deg, transparent 40%, rgba(16,13,10,.85) 100%)"></div>
+          <div style="position:relative"><div style="font:400 10px/1 'Instrument Sans', sans-serif; letter-spacing:.2em; text-transform:uppercase; color:#C4713D">B</div><div style="margin-top:14px; font:300 38px/1 Newsreader, serif">Privada</div><div style="margin-top:12px; font:400 13px/1 'Instrument Sans', sans-serif; color:#8D8375; opacity: {{ oB }}; transition:opacity .4s">Tarifa por confirmar · Consultar fechas →</div></div>
+        </div>
+        <div onMouseEnter="{{ enterC }}" onMouseLeave="{{ leave }}" style="flex: {{ fC }}; transition:flex .55s cubic-bezier(.2,.8,.2,1); position:relative; background:repeating-linear-gradient(112deg, #241E17 0 1px, #1A1611 1px 9px); display:flex; flex-direction:column; justify-content:flex-end; padding:32px; cursor:pointer; overflow:hidden">
+          <div style="position:absolute; inset:0; background:linear-gradient(180deg, transparent 40%, rgba(16,13,10,.85) 100%)"></div>
+          <div style="position:relative"><div style="font:400 10px/1 'Instrument Sans', sans-serif; letter-spacing:.2em; text-transform:uppercase; color:#C4713D">C</div><div style="margin-top:14px; font:300 38px/1 Newsreader, serif">Privada superior</div><div style="margin-top:12px; font:400 13px/1 'Instrument Sans', sans-serif; color:#8D8375; opacity: {{ oC }}; transition:opacity .4s">Tarifa por confirmar · Consultar fechas →</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section style="border-top:1px solid #2A241D; padding:110px 48px 120px">
+      <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:60px">
+        <h2 style="margin:0; max-width:16ch; font:300 52px/1.1 Newsreader, serif; letter-spacing:-.02em">Una casa hoy. La colección se escribe despacio.</h2>
+        <p style="margin:0 0 8px; max-width:32ch; font:400 15px/1.7 'Instrument Sans', sans-serif; color:#8D8375; text-wrap:pretty">Cada nueva sede entra en el mapa cuando abre. Sin anuncios anticipados.</p>
+      </div>
+      <div style="margin-top:72px; position:relative; height:1px; background:#2A241D">
+        <div style="position:absolute; left:12%; top:-6px; width:11px; height:11px; background:#C4713D"></div>
+        <div style="position:absolute; left:12%; top:26px; transform:translateX(-6px); display:flex; flex-direction:column; gap:6px"><span style="font:400 10px/1 'Instrument Sans', sans-serif; letter-spacing:.18em; text-transform:uppercase; color:#C4713D">01 · Abierta</span><span style="font:300 24px/1 Newsreader, serif">Casa Raíz Centro</span><span style="font:400 12px/1 'Instrument Sans', sans-serif; color:#8D8375">Ubicación por confirmar</span></div>
+        <div style="position:absolute; left:52%; top:-4px; width:7px; height:7px; border:1px solid #4A423A"></div>
+        <div style="position:absolute; left:52%; top:26px; transform:translateX(-4px); display:flex; flex-direction:column; gap:6px"><span style="font:400 10px/1 'Instrument Sans', sans-serif; letter-spacing:.18em; text-transform:uppercase; color:#5C544A">02 · En preparación</span><span style="font:300 24px/1 Newsreader, serif; color:#4A423A">Por anunciar</span></div>
+        <div style="position:absolute; left:84%; top:-4px; width:7px; height:7px; border:1px solid #3A342C"></div>
+        <div style="position:absolute; left:84%; top:26px; transform:translateX(-4px); display:flex; flex-direction:column; gap:6px"><span style="font:400 10px/1 'Instrument Sans', sans-serif; letter-spacing:.18em; text-transform:uppercase; color:#3F3931">03</span><span style="font:300 24px/1 Newsreader, serif; color:#3A342C">—</span></div>
+      </div>
+      <div style="height:120px"></div>
+    </section>
+
+    <div style="position:absolute; inset:0; background:#100D0A; display: {{ indiceWrap }}; flex-direction:column; padding:34px 48px 48px">
+      <div style="display:flex; align-items:center; justify-content:space-between">
+        <span style="font:300 24px/1 Newsreader, serif">Casa Raíz</span>
+        <button onClick="{{ cerrarIndice }}" style="padding:12px 18px; border:1px solid rgba(232,225,212,.28); background:transparent; color:#E8E1D4; cursor:pointer; font:500 12px/1 'Instrument Sans', sans-serif; letter-spacing:.03em" style-hover="background:#E8E1D4; color:#100D0A">Cerrar ✕</button>
+      </div>
+      <div style="margin-top:auto; margin-bottom:auto; display:grid; grid-template-columns:1fr 420px; gap:80px; align-items:center">
+        <nav style="display:flex; flex-direction:column; gap:6px">
+          <a href="#" style="font:300 64px/1.1 Newsreader, serif; letter-spacing:-.02em" style-hover="color:#C4713D">La sede</a>
+          <a href="#" style="font:300 64px/1.1 Newsreader, serif; letter-spacing:-.02em" style-hover="color:#C4713D">Habitaciones</a>
+          <a href="#" style="font:300 64px/1.1 Newsreader, serif; letter-spacing:-.02em" style-hover="color:#C4713D">La colección</a>
+          <a href="#" style="font:300 64px/1.1 Newsreader, serif; letter-spacing:-.02em" style-hover="color:#C4713D">Consultar fechas</a>
+        </nav>
+        <div style="display:flex; flex-direction:column; gap:20px">
+          <div style="height:280px; background:repeating-linear-gradient(112deg, #241E17 0 1px, #1A1611 1px 9px); display:flex; align-items:flex-end; padding:16px"><span style="font:400 9px/1.4 'Instrument Sans', sans-serif; letter-spacing:.16em; text-transform:uppercase; color:#5C544A">Foto de apoyo en el índice</span></div>
+          <a href="#" style="display:flex; align-items:center; justify-content:space-between; padding:18px 22px; border:1px solid rgba(232,225,212,.28); font:500 13px/1 'Instrument Sans', sans-serif"><span style="display:flex; align-items:center; gap:10px"><span style="width:6px; height:6px; background:#5FBF7F; display:inline-block"></span>Hablar por WhatsApp</span><span>↗</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <div style="display:flex; gap:64px; align-items:flex-start; padding:88px 40px 0">
+    <div>
+      <div style="font:500 11px/1 'Instrument Sans', sans-serif; letter-spacing:.16em; text-transform:uppercase; color:#5C544A; margin-bottom:16px">Móvil · 390 × 844</div>
+      <div style="width:390px; height:844px; background:#15110D; border:1px solid #2A241D; overflow:hidden; position:relative; display:flex; flex-direction:column">
+        <div style="flex:1; overflow:auto">
+          <div style="height:520px; position:relative; background:linear-gradient(180deg, rgba(16,13,10,.7) 0%, rgba(16,13,10,.1) 40%, rgba(16,13,10,.95) 100%), repeating-linear-gradient(112deg, #241E17 0 1px, #1A1611 1px 9px); display:flex; flex-direction:column; padding:18px 20px 24px">
+            <div style="display:flex; align-items:center; justify-content:space-between">
+              <span style="font:300 19px/1 Newsreader, serif">Casa Raíz</span>
+              <button onClick="{{ toggleMenu }}" style="width:48px; height:48px; border:1px solid rgba(232,225,212,.28); background:transparent; color:#E8E1D4; cursor:pointer; display:flex; flex-direction:column; gap:5px; align-items:center; justify-content:center"><span style="width:16px; height:1px; background:currentColor; display:block"></span><span style="width:16px; height:1px; background:currentColor; display:block"></span></button>
+            </div>
+            <div style="margin-top:auto">
+              <div style="font:400 9px/1 'Instrument Sans', sans-serif; letter-spacing:.2em; text-transform:uppercase; color:#C4713D">Sede 01 · Casa Raíz Centro</div>
+              <h2 style="margin:14px 0 0; font:300 44px/1.03 Newsreader, serif; letter-spacing:-.02em">Entrar es la mitad del viaje.</h2>
+            </div>
+          </div>
+          <div style="padding:36px 20px 0">
+            <p style="margin:0; font:400 15px/1.7 'Instrument Sans', sans-serif; color:#A79C8C">Una colección de hostales que empieza por una casa.</p>
+            <div style="margin-top:28px; display:flex; flex-direction:column; gap:12px">
+              <div style="height:230px; background:repeating-linear-gradient(112deg, #241E17 0 1px, #1A1611 1px 9px); display:flex; align-items:flex-end; padding:14px"><span style="font:400 9px/1.4 'Instrument Sans', sans-serif; letter-spacing:.16em; text-transform:uppercase; color:#5C544A">Foto · zona común</span></div>
+              <div style="display:flex; justify-content:space-between; padding:14px 0; border-bottom:1px solid #2A241D; font:400 13px/1 'Instrument Sans', sans-serif"><span style="color:#8D8375">Ubicación</span><span>Por confirmar</span></div>
+              <div style="display:flex; justify-content:space-between; padding:0 0 14px; border-bottom:1px solid #2A241D; font:400 13px/1 'Instrument Sans', sans-serif"><span style="color:#8D8375">Tarifa</span><span>Por confirmar</span></div>
+            </div>
+            <div style="height:160px"></div>
+          </div>
+        </div>
+
+        <div style="border-top:1px solid rgba(232,225,212,.18); background:rgba(16,13,10,.92); backdrop-filter:blur(10px); display:flex; height:72px">
+          <button onClick="{{ toggleHoja }}" style="flex:1; background:transparent; border:0; border-right:1px solid rgba(232,225,212,.14); color:#E8E1D4; font:400 16px/1 Newsreader, serif; cursor:pointer">Consultar fechas</button>
+          <a href="#" style="width:72px; display:flex; align-items:center; justify-content:center; background:#C4713D; color:#15110D; font:500 12px/1 'Instrument Sans', sans-serif">WA</a>
+        </div>
+
+        <div style="position:absolute; left:0; right:0; bottom:0; background:#15110D; border-top:1px solid rgba(232,225,212,.28); padding:24px 20px 28px; transition:transform .45s cubic-bezier(.2,.8,.2,1); transform: {{ hojaT }}">
+          <div style="display:flex; align-items:center; justify-content:space-between"><span style="font:400 10px/1 'Instrument Sans', sans-serif; letter-spacing:.2em; text-transform:uppercase; color:#8D8375">Consulta</span><button onClick="{{ toggleHoja }}" style="width:44px; height:44px; border:1px solid rgba(232,225,212,.28); background:transparent; color:#E8E1D4; cursor:pointer">✕</button></div>
+          <div style="margin-top:20px; display:grid; grid-template-columns:repeat(7,1fr); gap:3px">{{ diasM }}</div>
+          <div style="margin-top:16px; display:flex; gap:8px; flex-wrap:wrap">{{ tiposM }}</div>
+          <a href="#" style="margin-top:22px; display:flex; align-items:center; justify-content:center; gap:10px; height:56px; background:#E8E1D4; color:#15110D; font:500 14px/1 'Instrument Sans', sans-serif">Seguir por WhatsApp ↗</a>
+        </div>
+
+        <div style="position:absolute; inset:0; background:#100D0A; padding:18px 20px 28px; display: {{ menuWrap }}; flex-direction:column">
+          <div style="display:flex; align-items:center; justify-content:space-between"><span style="font:300 19px/1 Newsreader, serif">Casa Raíz</span><button onClick="{{ toggleMenu }}" style="width:48px; height:48px; border:1px solid rgba(232,225,212,.28); background:transparent; color:#E8E1D4; cursor:pointer">✕</button></div>
+          <nav style="margin-top:52px; display:flex; flex-direction:column; gap:4px">
+            <a href="#" style="font:300 40px/1.25 Newsreader, serif">La sede</a>
+            <a href="#" style="font:300 40px/1.25 Newsreader, serif">Habitaciones</a>
+            <a href="#" style="font:300 40px/1.25 Newsreader, serif">La colección</a>
+            <a href="#" style="font:300 40px/1.25 Newsreader, serif">Consultar fechas</a>
+          </nav>
+          <a href="#" style="margin-top:auto; display:flex; align-items:center; justify-content:center; height:56px; border:1px solid rgba(232,225,212,.28); font:500 14px/1 'Instrument Sans', sans-serif">Hablar por WhatsApp ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div style="flex:1; max-width:620px">
+      <div style="font:500 11px/1 'Instrument Sans', sans-serif; letter-spacing:.16em; text-transform:uppercase; color:#5C544A; margin-bottom:16px">Controles</div>
+      <div style="border:1px solid #2A241D; background:#15110D; padding:32px; display:flex; flex-direction:column; gap:28px">
+        <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center">
+          <button style="padding:15px 24px; border:0; background:#C4713D; color:#15110D; font:500 13px/1 'Instrument Sans', sans-serif; cursor:pointer" style-hover="background:#E8E1D4">Consultar fechas</button>
+          <button style="padding:15px 24px; border:1px solid rgba(232,225,212,.3); background:transparent; color:#E8E1D4; font:500 13px/1 'Instrument Sans', sans-serif; cursor:pointer" style-hover="border-color:#E8E1D4; background:rgba(232,225,212,.06)">Conocer la sede</button>
+          <button style="padding:15px 24px; border:1px solid rgba(232,225,212,.28); background:rgba(232,225,212,.04); color:#E8E1D4; font:500 13px/1 'Instrument Sans', sans-serif; cursor:pointer; backdrop-filter:blur(6px); display:flex; align-items:center; gap:9px"><span style="width:6px; height:6px; background:#5FBF7F; display:inline-block"></span>WhatsApp</button>
+          <a href="#" style="font:400 15px/1 Newsreader, serif; border-bottom:1px solid #C4713D; padding-bottom:4px">Ver habitaciones →</a>
+        </div>
+        <div style="display:flex; gap:2px">
+          <button style="padding:12px 18px; border:0; background:#E8E1D4; color:#15110D; font:500 12px/1 'Instrument Sans', sans-serif; cursor:pointer">Compartida</button>
+          <button style="padding:12px 18px; border:0; background:rgba(232,225,212,.08); color:#A79C8C; font:500 12px/1 'Instrument Sans', sans-serif; cursor:pointer" style-hover="background:rgba(232,225,212,.16)">Privada</button>
+          <button style="padding:12px 18px; border:0; background:rgba(232,225,212,.08); color:#A79C8C; font:500 12px/1 'Instrument Sans', sans-serif; cursor:pointer" style-hover="background:rgba(232,225,212,.16)">Privada superior</button>
+        </div>
+        <div style="border-top:1px solid #2A241D; padding-top:22px; display:flex; flex-direction:column; gap:10px">
+          <div style="font:400 10px/1 'Instrument Sans', sans-serif; letter-spacing:.2em; text-transform:uppercase; color:#8D8375">Sistema</div>
+          <div style="font:400 13px/1.7 'Instrument Sans', sans-serif; color:#A79C8C">Fondo cálido oscuro y fotografía a sangre. Newsreader en pesos ligeros para la voz de marca; Instrument Sans para datos y controles. Rectángulos netos, un solo acento cobre. El movimiento es de apertura: el dock sube, el índice cubre, los paneles respiran.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { dock:false, indice:false, menu:false, hoja:false, hover:null, tipo:'Compartida', d1:null, d2:null };
+
+  fmt(d){ return d ? String(d).padStart(2,'0') + ' sep' : null; }
+
+  cal(cols, size){
+    const s = this.state;
+    const pick = (n) => {
+      if (s.d1 === null || (s.d1 !== null && s.d2 !== null)) this.setState({ d1:n, d2:null });
+      else if (n > s.d1) this.setState({ d2:n });
+      else this.setState({ d1:n, d2:null });
+    };
+    const out = [];
+    for (let n = 1; n <= cols * 2; n++) {
+      const activo = n === s.d1 || n === s.d2;
+      const entre = s.d1 && s.d2 && n > s.d1 && n < s.d2;
+      out.push(React.createElement('button', {
+        key:n, onClick:() => pick(n),
+        style:{ height:size, border:0, cursor:'pointer', fontFamily:"'Instrument Sans', sans-serif", fontSize:12,
+          background: activo ? '#C4713D' : entre ? 'rgba(196,113,61,.22)' : 'rgba(232,225,212,.07)',
+          color: activo ? '#15110D' : '#E8E1D4', transition:'background .2s' }
+      }, n));
+    }
+    return out;
+  }
+
+  chips(size){
+    const s = this.state;
+    return ['Compartida','Privada','Privada superior'].map(t =>
+      React.createElement('button', {
+        key:t, onClick:() => this.setState({ tipo:t }),
+        style:{ padding: size === 'sm' ? '11px 14px' : '13px 20px', border:0, cursor:'pointer',
+          fontFamily:"'Instrument Sans', sans-serif", fontSize:12, fontWeight:500,
+          background: s.tipo === t ? '#E8E1D4' : 'rgba(232,225,212,.08)',
+          color: s.tipo === t ? '#15110D' : '#A79C8C', transition:'background .2s' }
+      }, t));
+  }
+
+  renderVals(){
+    const s = this.state;
+    const rango = (s.d1 && s.d2) ? this.fmt(s.d1) + ' — ' + this.fmt(s.d2) : (s.d1 ? this.fmt(s.d1) + ' — …' : null);
+    return {
+      dockH: s.dock ? '420px' : '0px',
+      dockCta: s.dock ? 'Seguir por WhatsApp ↗' : 'Consultar →',
+      toggleDock: () => this.setState({ dock:!s.dock }),
+      abrirIndice: () => this.setState({ indice:true }),
+      cerrarIndice: () => this.setState({ indice:false }),
+      indiceWrap: s.indice ? 'flex' : 'none',
+      menuWrap: s.menu ? 'flex' : 'none',
+      toggleMenu: () => this.setState({ menu:!s.menu }),
+      toggleHoja: () => this.setState({ hoja:!s.hoja }),
+      hojaT: s.hoja ? 'translateY(0)' : 'translateY(110%)',
+      enterA: () => this.setState({ hover:'A' }), enterB: () => this.setState({ hover:'B' }), enterC: () => this.setState({ hover:'C' }),
+      leave: () => this.setState({ hover:null }),
+      fA: s.hover === 'A' ? 1.9 : 1, fB: s.hover === 'B' ? 1.9 : 1, fC: s.hover === 'C' ? 1.9 : 1,
+      oA: s.hover === 'A' ? 1 : 0, oB: s.hover === 'B' ? 1 : 0, oC: s.hover === 'C' ? 1 : 0,
+      fechasLabel: rango || 'Elegir llegada y salida',
+      fechasCorto: rango || 'Por definir',
+      tipo: s.tipo,
+      dias: this.cal(14, 38), diasM: this.cal(7, 40),
+      tipos: this.chips('lg'), tiposM: this.chips('sm')
+    };
+  }
+}
+</script>
+</body>
+</html>

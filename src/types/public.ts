@@ -31,6 +31,96 @@ export interface HomeContent {
   };
 }
 
+export type UmbralRoomId = "shared-room" | "private-room" | "superior-room";
+
+export interface UmbralImageAsset extends ImageAsset {
+  readonly blurDataURL?: string;
+  readonly objectPosition?: string;
+}
+
+export interface UmbralRoomContent {
+  readonly code: string;
+  readonly id: UmbralRoomId;
+  readonly image: UmbralImageAsset;
+  readonly name: string;
+  readonly tariffLabel: string;
+}
+
+export interface UmbralHomeContent {
+  readonly brand: CompanyBrand;
+  readonly navigation: readonly LinkItem[];
+  readonly footerNavigation: readonly LinkItem[];
+  readonly hero: {
+    readonly status: string;
+    readonly titleLines: readonly [string, string];
+    readonly description: string;
+    readonly image: UmbralImageAsset;
+  };
+  readonly introduction: {
+    readonly label: string;
+    readonly statement: string;
+    readonly facts: readonly {
+      readonly label: string;
+      readonly value: string;
+    }[];
+  };
+  readonly property: {
+    readonly label: string;
+    readonly status: string;
+    readonly name: string;
+    readonly description: string;
+    readonly href: string;
+    readonly facts: readonly {
+      readonly label: string;
+      readonly value: string;
+    }[];
+    readonly images: readonly [UmbralImageAsset, UmbralImageAsset, UmbralImageAsset];
+  };
+  readonly rooms: readonly [UmbralRoomContent, UmbralRoomContent, UmbralRoomContent];
+  readonly experience: {
+    readonly statement: string;
+    readonly image: UmbralImageAsset;
+  };
+  readonly collection: {
+    readonly label: string;
+    readonly title: string;
+    readonly description: string;
+    readonly active: {
+      readonly sequence: string;
+      readonly status: string;
+      readonly name: string;
+      readonly location: string;
+      readonly href: string;
+      readonly image: UmbralImageAsset;
+    };
+    readonly future: readonly {
+      readonly sequence: string;
+      readonly status: string;
+      readonly name: string;
+      readonly location: string;
+    }[];
+  };
+  readonly closing: {
+    readonly title: string;
+    readonly bookingLabel: string;
+    readonly whatsappLabel: string;
+  };
+  readonly booking: {
+    readonly monthLabel: string;
+    readonly days: readonly number[];
+    readonly defaultGuests: number;
+    readonly minimumGuests: number;
+    readonly maximumGuests: number;
+    readonly propertyLabel: string;
+    readonly tariffLabel: string;
+  };
+  readonly footer: {
+    readonly disclaimer: string;
+  };
+  readonly menuImage: UmbralImageAsset;
+  readonly whatsappMessage: string;
+}
+
 export interface ActivePropertySummary {
   readonly name: string;
   readonly slug: string;

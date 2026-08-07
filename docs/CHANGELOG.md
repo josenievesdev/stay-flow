@@ -6,6 +6,24 @@ Todos los cambios relevantes del proyecto se documentarán aquí. El formato sig
 
 ### Added
 
+- Dirección aprobada “Umbral - Página principal” implementada exclusivamente en `/`, sin mezclar la gramática visual de Stitch.
+- Sistema Umbral aislado con Newsreader, Instrument Sans, negro cálido, crema, terracota, hairlines, radios de 2 px y fotografía provisional centralizada.
+- Header responsive, hero a sangre, consulta desktop expansible, introducción, sede activa, habitaciones interactivas, experiencia, crecimiento de colección, CTA final y footer propios de la home.
+- Índice modal desktop/móvil y consulta móvil como estados internos con trapping, Escape, restauración de foco, fondo `inert` y bloqueo de scroll.
+- Secuencia de entrada del hero, progreso, transición de header, parallax, máscaras fotográficas, revelaciones escalonadas, expansión de habitaciones y pulso de WhatsApp.
+- Variante completa para `prefers-reduced-motion` que conserva estados finales visibles.
+- Capturas Playwright Umbral en 390 × 844, 768 × 1024, 1366 × 768 y 1440 × 900, más índice, consulta, habitación activa y final móvil.
+- Cobertura E2E de anclas, menú, consulta, pasos de fechas, habitación, teclado, WhatsApp, trapping, Escape, scroll lock, CTA fijo, footer y movimiento reducido.
+- Planos locales de fotografía provisional en `public/images/umbral`, centralizados en `src/mocks/umbral-media.ts` con dimensiones y `blurDataURL` propios.
+
+### Changed
+
+- `PublicChrome` conserva el chrome heredado en rutas internas, pero permite que `/` componga el sistema Umbral sin afectar `/sedes`, `/reservar`, `/contacto` o `/admin`.
+- Stitch v4 pasa a ser antecedente histórico para la home; continúa temporalmente en páginas internas fuera del alcance actual.
+- La consulta de la home deja de abrir el flujo compartido de `/reservar` y adopta los estados inline y bottom sheet aprobados en Umbral, sin crear nuevas rutas ni disponibilidad real.
+- La home ya no depende de imágenes remotas (`lh3.googleusercontent.com`, Unsplash) que respondían 403: todas las fotografías se sirven desde `public/images/umbral` con `next/image`.
+- Abrir la consulta en escritorio desde el índice o el CTA final lleva la vista hasta el dock del hero; el reset tipográfico de Umbral usa `:where()` para que cada componente conserve su escala.
+
 - Dirección visual Stitch v4 implementada en `/` con header flotante, hero social, disponibilidad, franja de colección, sede activa, habitaciones, experiencia local, CTA final y footer.
 - Composición responsive específica: tarjetas de habitaciones en escritorio, carrusel scroll-snap en móvil y CTA fijo móvil con supresión sobre hero, menú, reserva, cierre y footer.
 - Flujo reutilizable de consulta en dos pasos con panel fotográfico de escritorio, bottom sheet móvil y acceso directo mediante `/reservar`.

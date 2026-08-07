@@ -1,149 +1,161 @@
 # Design System
 
-**Estado:** Stitch v4 aprobado para la experiencia pública
-**Última actualización:** 2026-08-02
+**Estado:** Umbral aprobado exclusivamente para la página principal
+
+**Última actualización:** 2026-08-05
 
 ## Dirección aprobada
 
-La experiencia pública de Casa Raíz adopta la dirección **Warm Modernism** de Stitch v4: fotografía social de gran escala, superficies marfil, verde bosque como ancla, terracota para conversión y capas translúcidas únicamente cuando cumplen una función de navegación o disponibilidad.
+La página `/` de Casa Raíz adopta **Umbral - Página principal** como dirección visual final: una experiencia oscura y cálida que presenta la primera casa como entrada a una colección, combina fotografía de profundidad contenida con tipografía editorial y convierte el interés en una consulta por conversación.
 
 La jerarquía de autoridad es:
 
-1. Los cuatro `screen.png` aprobados de Stitch v4.
-2. `docs/design-references/stitch_v4/extracted/stitch_casa_ra_z_digital_experience/casa_ra_z/DESIGN.md`.
-3. Los `code.html` exportados, solo como referencia auxiliar de medidas, imágenes y estructura.
-4. Este documento, que registra la traducción del diseño al producto y a sus requisitos técnicos.
+1. `docs/design-references/claude_umbral/extracted/Umbral - Página principal.dc.html`.
+2. `Umbral - export.dc.html`, solo como referencia auxiliar de estructura e interacción.
+3. `support.js`, solo para comprender estados y movimiento del artefacto.
+4. Este documento y `DESIGN.md`, que registran su traducción técnica.
 
-El alcance aprobado comprende `/`, el diálogo de consulta responsive y `/reservar`. Las rutas administrativas conservan su sistema anterior y no heredan estos tokens mediante el scope `.public-shell`.
+Las direcciones 01, 02, 03, Canvas y Stitch no son fuentes visuales para la home. Las rutas internas conservan temporalmente su implementación existente hasta que exista una dirección aprobada para ellas.
+
+## Alcance
+
+- Umbral aplica únicamente a `/`.
+- La home contiene header, hero, consulta de fechas, introducción, sede activa, habitaciones, experiencia, crecimiento de colección, CTA final y footer.
+- El índice, el dock desktop y el bottom sheet móvil son estados de la home, no rutas.
+- La navegación de la home usa `/#sede`, `/#habitaciones`, `/#coleccion` y `/#contacto`.
+- `/admin`, `/sedes`, `/sedes/[slug]`, `/reservar` y `/contacto` quedan fuera de este cambio.
+- No se incorpora disponibilidad, reserva, persistencia, Supabase, autenticación ni integración externa.
 
 ## Principios
 
-1. La captura aprobada se reproduce; no se genera una nueva propuesta visual.
-2. La fotografía muestra convivencia, habitaciones y vida local con luz natural.
-3. La interfaz comunica una consulta de disponibilidad, nunca una reserva confirmada.
-4. Los datos desconocidos se muestran como “por confirmar”; no se completan con ficción.
-5. Manrope domina navegación, cuerpo, botones, datos y formularios.
-6. Noto Serif funciona como acento en marca y títulos breves, nunca en controles.
-7. La versión móvil recompone la experiencia: header plano, CTA de hero, carrusel y bottom sheet.
-8. La profundidad procede de capas tonales, fotografía y blur funcional, no de sombras pesadas.
+1. La referencia aprobada se reproduce; no se mezcla con la dirección anterior.
+2. El hero actúa como umbral: fotografía a sangre, marca suspendida y titular en dos movimientos.
+3. La consulta comunica intención y prepara WhatsApp; nunca confirma disponibilidad o reserva.
+4. Las secciones alternan densidad, fotografía y silencio dentro de una misma gramática.
+5. Newsreader es editorial; Instrument Sans es funcional.
+6. Bordes de 1 px, radios de 2 px y rectángulos sustituyen cápsulas y tarjetas SaaS.
+7. La composición móvil es propia: header compacto, índice completo, carrusel y bottom sheet.
+8. Movimiento completo es el estado normal aprobado; reducción de movimiento es una variante accesible.
 
-## Tokens públicos
+## Tokens Umbral
 
-Los valores viven en `src/styles/globals.css`, dentro de `.public-shell`, para evitar cambios indirectos en `/admin`.
+Los valores viven en `src/styles/umbral.css`, bajo `.umbral-home`, para no propagarse a páginas internas ni administración.
 
 | Token CSS | Valor | Uso |
 | --- | --- | --- |
-| `--background` | `#FFF8F5` | Lienzo público y formulario |
-| `--surface` | `#FFFFFF` | Sede activa y tarjetas claras |
-| `--surface-low` | `#FBF2ED` | Franja local, habitaciones y footer |
-| `--surface-container` | `#F5ECE7` | Campos móviles y franja de indicadores |
-| `--surface-high` | `#EFE6E2` | Hover y separación tonal |
-| `--surface-highest` | `#E9E1DC` | Progreso y placeholders visuales |
-| `--foreground` | `#1E1B18` | Texto principal |
-| `--muted` | `#555C57` | Texto secundario con contraste reforzado |
-| `--primary` | `#113425` | Acción, panel y campo verde profundo |
-| `--primary-container` | `#294B3A` | CTA final móvil |
-| `--on-primary-container` | `#B9DDC8` | Texto secundario sobre verde |
-| `--accent` | `#984628` | Acción terracota y señal activa |
-| `--border` | `#C1C8C2` | Divisores y controles |
-| `--danger` | `#BA1A1A` | Validación |
-
-La implementación prioriza los valores renderizados de las capturas y el frontmatter de Stitch frente a los colores contradictorios descritos en su prosa.
+| `--umbral-bg` | `#0D0B08` | Fondo principal y hero |
+| `--umbral-surface` | `#100D09` | Sede, colección y sheet |
+| `--umbral-overlay` | `#0B0906` | Índice de pantalla completa |
+| `--umbral-text` | `#E8E1D4` | Texto y acciones claras |
+| `--umbral-text-soft` | `#A79C8C` | Cuerpo secundario |
+| `--umbral-text-muted` | `#8D8375` | Datos y metadatos |
+| `--umbral-text-deep` | `#6B6156` | Señales decorativas de baja prioridad |
+| `--umbral-accent` | `#C4713D` | Conversión, progreso y estado activo |
+| `--umbral-whatsapp` | `#1F7A45` | Pulso cuadrado de WhatsApp |
+| `--umbral-width` | `1180px` | Ancho máximo editorial |
+| `--umbral-ease` | `cubic-bezier(.16,.84,.24,1)` | Movimiento principal |
 
 ## Tipografía
 
-| Familia | Uso público | Carga |
+| Familia | Uso | Carga |
 | --- | --- | --- |
-| Manrope | Navegación, cuerpo, botones, etiquetas, precios, datos, ayudas, validación y formularios | `next/font/google` en el layout raíz |
-| Noto Serif | Marca, hero, experiencia y CTA final | `next/font/google` en el layout público |
-| Fraunces | Superficies heredadas fuera del alcance Stitch, incluida la base administrativa | `next/font/google` en el layout raíz |
+| Newsreader variable | Marca, hero, títulos, nombres de habitación y cifras | `next/font/google` en `/` |
+| Instrument Sans variable | Navegación, cuerpo, etiquetas, controles y datos | `next/font/google` en `/` |
 
 Escala orientativa:
 
-- Hero móvil: 32–36 px, máximo 4 líneas a 320 px.
-- Hero escritorio: 44–48 px, título controlado y sin escala monumental.
-- Títulos de sección: 28–32 px.
-- Cuerpo: 14–18 px según densidad y viewport.
-- Etiquetas funcionales: mínimo 11–12 px, con contraste AA.
+- Hero desktop: `clamp(64px, 6.4vw, 96px)`.
+- Hero móvil: `clamp(36px, 11.8vw, 56px)`, conservando las dos líneas aprobadas.
+- Títulos de sección: 30–66 px según jerarquía.
+- Cuerpo: 13–16 px con medidas de 31–44 caracteres.
+- Etiquetas: 8–11 px, mayúsculas y tracking de `0.14em–0.2em`.
 
 ## Layout
 
-- Contenedor principal de escritorio: 1280 px.
-- Contenido de sede, habitaciones y experiencia: 1152 px.
-- Margen móvil: 20 px.
-- Margen de escritorio: 64 px.
-- Ritmo base: 4 px, con agrupaciones de 8, 16, 24 y 32 px.
-- Breakpoint de composición de escritorio: 1024 px.
-- Hero: hasta 90 svh en escritorio; adaptación de altura en móviles bajos para mantener el CTA visible.
-- Reserva de escritorio: imagen y panel con objetivo 65/35; el panel conserva al menos 480 px en pantallas bajas.
-- Reserva móvil: fondo fotográfico y sheet de 85 dvh, con esquinas superiores de 32 px.
+- Envolvente máxima: 1180 px.
+- Gutter: `clamp(22px, 3.4vw, 52px)`.
+- Breakpoint de composición: 900 px.
+- Hero desktop: 100 svh y mínimo 600 px.
+- Hero móvil: viewport disponible bajo el header, con mínimo adaptado para 320 × 568.
+- Retículas de sede y colección colapsan sin `min-width` que provoque overflow.
+- Habitaciones: paneles flex expansibles en desktop; tarjetas de 262 px con scroll snap en móvil.
+- Sheet móvil: máximo del viewport dinámico, cuerpo con scroll interno y acción fuera del área desplazable.
+- Acciones móviles: 70 px más safe area; desaparecen al alcanzar el footer.
 
-## Componentes públicos
+## Componentes
 
 | Componente | Regla aprobada |
 | --- | --- |
-| `PublicHeader` | Barra marfil compacta en móvil; píldora translúcida flotante en escritorio |
-| `MobileMenu` | Diálogo de pantalla completa, cierre explícito y targets de 44 px |
-| `HomeHero` | Fotografía social a sangre, overlay de contraste y promesa breve |
-| `AvailabilityBar` | Barra horizontal translúcida solo en escritorio |
-| `CollectionStrip` | Mensaje e indicadores en escritorio; indicadores con scroll en móvil |
-| `ActivePropertySection` | Datos desconocidos explícitos y fotografía adicional solo en móvil |
-| `FeaturedRooms` | Tres tarjetas fotográficas en escritorio; carrusel scroll-snap en móvil |
-| `LocalExperienceSection` | Composición 50/50 en escritorio y texto sobre imagen en móvil |
-| `FinalBookingCTA` | Campo verde de ancho completo y acciones claras |
-| `PublicFooter` | Cuatro columnas en escritorio; retícula compacta en móvil; contenido en español |
-| `BookingDialog` | Misma experiencia reutilizada por overlay y `/reservar` |
-| `BookingStepOne` | Sede, entrada, salida, huéspedes y tipología |
-| `BookingStepTwo` | Contacto, mensaje, consentimiento, aviso y WhatsApp |
+| `UmbralHeader` | Sticky móvil; fijo y transparente a blur en desktop |
+| `UmbralMenuOverlay` | Índice modal completo, variantes desktop y móvil |
+| `UmbralHero` | Imagen a sangre, glow terracota, titular dividido y dock desktop |
+| `UmbralBookingDock` | Fila de 76 px con expansión vertical dentro del hero |
+| `UmbralBookingMobileSheet` | Consulta modal desde el borde inferior |
+| `UmbralCollectionIntro` | Manifiesto breve y tres datos de colección |
+| `UmbralActiveProperty` | Datos provisionales y mosaico fotográfico 1+2 |
+| `UmbralRooms` | Expansión hover/foco en desktop y carrusel en móvil |
+| `UmbralExperience` | Banda fotográfica a sangre con profundidad |
+| `UmbralCollection` | Una sede activa y dos posiciones futuras sobrias |
+| `UmbralFinalCta` | Consulta y WhatsApp en el ancla `#contacto` |
+| `UmbralFooter` | Marca, cuatro anclas y aviso de no confirmación |
 
-## Formularios y fechas
+## Movimiento
 
-- Todos los controles funcionales usan Manrope.
-- El formato visible es `dd/mm/aaaa` mediante un campo de texto numérico accesible.
-- El valor se convierte a ISO solo para validación y construcción del mensaje.
-- No se usa el placeholder de `input type="date"` para prometer un formato que depende del navegador.
-- El primer error recibe foco y cada error permanece asociado a su control.
-- El progreso anuncia “Paso 1 de 2” o “Paso 2 de 2”.
-- En móvil, el contenido del sheet es desplazable y la acción permanece fija dentro del panel.
-- En escritorio de poca altura, el cuerpo del panel se desplaza y la acción permanece visible.
+El movimiento forma parte obligatoria de Umbral:
 
-## CTA fijo móvil
+- velo inicial que descubre la página;
+- entrada escalonada de marca, navegación, estado, titular y dock;
+- revelación independiente de las dos líneas del hero;
+- progreso de lectura de 2 px;
+- header transparente que adquiere fondo, blur y hairline;
+- parallax moderado en hero y experiencia;
+- revelaciones verticales escalonadas y máscaras fotográficas de arriba hacia abajo;
+- apertura y cierre del índice;
+- expansión vertical del dock;
+- desplazamiento del bottom sheet;
+- expansión de habitación en hover y foco;
+- inversiones de fondo, línea y texto en controles;
+- pulso cuadrado de WhatsApp.
 
-- El único texto es “Consultar fechas”.
-- Respeta `env(safe-area-inset-bottom)`.
-- No aparece sobre el hero, porque el CTA principal ya está visible.
-- Se oculta al abrir menú o reserva.
-- Se oculta antes de entrar al CTA final y al footer.
-- El documento reserva espacio al final para evitar que la acción tape contenido.
+`prefers-reduced-motion` elimina parallax, duraciones y pulsos, mantiene todas las piezas visibles en su estado final y no deja un velo opaco sobre la página.
+
+## Botones y estados
+
+- Forma rectangular con radio de 2 px.
+- Altura táctil mínima de 44 px.
+- Bordes de 1 px o fondos sólidos según jerarquía.
+- Hover aumenta contraste mediante inversión o cambio de línea.
+- `focus-visible` usa contorno terracota de 2 px y offset de 3 px.
+- `active` conserva legibilidad y no depende solo de movimiento.
+- WhatsApp queda deshabilitado con explicación en producción mientras el número sea provisional.
 
 ## Accesibilidad
 
-- Objetivo: WCAG 2.2 AA.
-- Zoom del navegador sin restricciones.
-- HTML semántico, skip link y jerarquía de headings.
-- Foco visible global de 3 px.
-- Objetivos táctiles mínimos de 44 px.
-- Diálogos nativos con cierre por `Escape` y gestión de foco del navegador.
-- Labels explícitos, errores inline, resumen de errores y `aria-live` para el resultado.
-- Carrousel navegable con teclado y estado de posición anunciado.
-- `prefers-reduced-motion` elimina animaciones y scroll suave.
-- Selects con fondo y color explícitos para conservar legibilidad.
+- Objetivo WCAG 2.2 AA.
+- HTML semántico y skip link.
+- `<dialog>.showModal()` para índice y consulta móvil.
+- Trapping explícito, restauración de foco, cierre con Escape y fondo `inert`.
+- Bloqueo de scroll mientras existe un modal móvil.
+- Estado de pasos de fechas anunciado con `aria-live`.
+- Selecciones de fecha y habitación exponen `aria-pressed`.
+- Carrusel navegable con flechas.
+- Targets mínimos de 44 px y safe areas.
+- Anclas con compensación para el header.
 
 ## Fotografía
 
-Las imágenes actuales proceden del prototipo Stitch v4 y están centralizadas en `src/mocks/media.ts`. Son demostrativas, dependen temporalmente de `lh3.googleusercontent.com` y se sirven con `next/image` y `sizes` por composición.
+La referencia de Claude Design contiene placeholders y no aporta fotografías. Las imágenes actuales son provisionales, viven en `src/mocks/umbral-home.ts`, usan `next/image`, dimensiones o `fill`, `sizes`, blur placeholder y recorte centralizado.
 
-Antes de producción deben sustituirse por fotografías reales con licencia, crédito, permisos de las personas retratadas y recortes aprobados. La dirección definitiva debe conservar una historia coherente de espacios comunes, habitaciones, viajeros, entorno y luz natural.
+El tratamiento Umbral reduce saturación y luminosidad, aumenta contraste, calienta la imagen y añade overlays narrativos. Antes de producción debe sustituirse todo material por fotografías reales con licencia, créditos, permisos y recortes aprobados.
 
 ## Información provisional
 
-- Casa Raíz y su descriptor siguen siendo marca provisional.
-- La ubicación de Casa Raíz Centro está por confirmar.
-- Tarifas, características, servicios, inventario y políticas están por confirmar.
-- Las imágenes no representan una propiedad real confirmada.
-- Teléfono, correo y WhatsApp son demostrativos.
-- El número provisional de WhatsApp está bloqueado en producción.
-- El formulario no guarda datos ni confirma una reserva.
+- Casa Raíz y Colección de hostales siguen siendo provisionales.
+- Casa Raíz Centro y su ubicación están por confirmar.
+- Tarifas, características, disponibilidad e inventario están por confirmar.
+- No se publican ciudad, barrio, reseñas, calificaciones, servicios, camas, horarios ni historia arquitectónica inventados.
+- Las fotografías no representan una sede confirmada.
+- El número de WhatsApp es provisional y se bloquea en producción.
 
 ## Viewports de aceptación
 

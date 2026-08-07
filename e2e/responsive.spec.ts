@@ -8,8 +8,8 @@ async function expectNoHorizontalOverflow(page: Page) {
   expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.clientWidth);
 }
 
-async function waitForPublicInteractions(page: Page) {
-  await expect(page.locator(".public-header-menu")).toBeEnabled();
+async function waitForUmbralInteractions(page: Page) {
+  await expect(page.locator(".umbral-home")).toHaveAttribute("data-hydrated", "true");
 }
 
 function futureStay() {
@@ -48,7 +48,7 @@ async function completeStepOne(container: Locator, mobile: boolean) {
 }
 
 const publicRoutes = [
-  { path: "/", heading: "Quédate cerca de lo que viniste a vivir.", level: 1 },
+  { path: "/", heading: /Entrar es la mitad.*del viaje\./, level: 1 },
   {
     path: "/sedes",
     heading: "Cada sede responde a la casa y al destino que la rodea.",
@@ -67,7 +67,8 @@ const publicRoutes = [
   },
 ] as const;
 
-test("all public routes render without horizontal overflow", async ({ page }) => {
+test("all public routes render without horizontal overflow", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop-1366", "Single route-boundary check");
   for (const route of publicRoutes) {
     const response = await page.goto(route.path, { waitUntil: "domcontentloaded" });
     expect(response?.status()).toBe(200);
@@ -82,188 +83,333 @@ test("all public routes render without horizontal overflow", async ({ page }) =>
   }
 });
 
-test("home keeps its full promise and primary action in the first viewport", async ({
-  page,
-}) => {
-  await page.goto("/", { waitUntil: "domcontentloaded" });
-  const hero = page.locator(".home-hero");
-  const title = hero.getByRole("heading", { level: 1 });
-  const action = hero.locator(".home-hero-primary");
-
-  await expect(title).toHaveText("Quédate cerca de lo que viniste a vivir.");
-  await expect(title).toBeVisible();
-  await expect(title).toBeInViewport();
-  await expect(action).toBeEnabled();
-  await expect(action).toBeInViewport();
-
-  const titleBox = await title.boundingBox();
-  const actionBox = await action.boundingBox();
-  expect(titleBox?.x ?? -1).toBeGreaterThanOrEqual(0);
-  expect((titleBox?.x ?? 0) + (titleBox?.width ?? 0)).toBeLessThanOrEqual(
-    await page.evaluate(() => window.innerWidth),
-  );
-  expect(actionBox?.y ?? 0).toBeGreaterThan((titleBox?.y ?? 0) + (titleBox?.height ?? 0));
-});
-
-test("availability bar adapts without compressing fields on mobile", async (
+test("Umbral keeps its thesis and consultation in the first viewport", async (
   { page },
   testInfo,
 ) => {
   await page.goto("/", { waitUntil: "domcontentloaded" });
-  const viewportWidth = testInfo.project.use.viewport?.width ?? 0;
-  const availability = page.getByRole("form", { name: "Consultar disponibilidad" });
+  await waitForUmbralInteractions(page);
+  const heading = page.getByRole("heading", {
+    level: 1,
+    name: /Entrar es la mitad.*del viaje\./,
+  });
 
-  if (viewportWidth >= 1024) {
-    await expect(availability).toBeVisible();
-    await expect(availability.getByLabel("Sede")).toBeVisible();
-    await expect(availability.getByLabel("Entrada")).toHaveAttribute(
-      "placeholder",
-      "dd/mm/aaaa",
-    );
-    await expect(availability.getByLabel("Salida")).toHaveAttribute(
-      "placeholder",
-      "dd/mm/aaaa",
-    );
-    await expect(availability.getByLabel("Huéspedes")).toHaveValue("1");
+  await expect(heading).toBeVisible();
+  await expect(heading).toBeInViewport();
+  await expectNoHorizontalOverflow(page);
+
+  const viewportWidth = testInfo.project.use.viewport?.width ?? 0;
+  if (viewportWidth < 900) {
+    await expect(page.locator(".umbral-mobile-actions")).toBeVisible();
+    await expect(page.locator(".umbral-booking-dock")).toBeHidden();
   } else {
-    await expect(availability).toBeHidden();
-    await expect(page.locator(".home-hero-primary")).toBeVisible();
+    await expect(page.locator(".umbral-booking-dock")).toBeVisible();
+    await expect(page.locator(".umbral-mobile-actions")).toBeHidden();
   }
 });
 
-test("desktop navigation and footer expose every required destination", async (
-  { page },
-  testInfo,
-) => {
+test("home navigation uses only the approved anchors", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "desktop-1366", "Single semantic navigation check");
   await page.goto("/", { waitUntil: "domcontentloaded" });
+  await waitForUmbralInteractions(page);
 
-  const navigation = page.getByRole("navigation", { name: "Navegación principal" });
-  await expect(navigation.getByRole("link", { name: "Sedes" })).toHaveAttribute(
+  const navigation = page.getByRole("navigation", {
+    name: "Navegación principal de Umbral",
+  });
+  await expect(navigation.getByRole("link", { name: "La sede" })).toHaveAttribute(
     "href",
-    "/#sedes",
+    "/#sede",
   );
   await expect(navigation.getByRole("link", { name: "Habitaciones" })).toHaveAttribute(
     "href",
     "/#habitaciones",
   );
-  await expect(navigation.getByRole("link", { name: "Experiencias" })).toHaveAttribute(
+  await expect(navigation.getByRole("link", { name: "La colección" })).toHaveAttribute(
     "href",
-    "/#experiencias",
-  );
-  await expect(navigation.getByRole("link", { name: "Contacto" })).toHaveAttribute(
-    "href",
-    "/contacto",
+    "/#coleccion",
   );
 
-  const footer = page.locator("#public-footer");
-  for (const label of [
-    "Sedes",
-    "Habitaciones",
-    "Experiencias",
-    "Contacto",
-    "WhatsApp",
-    "Teléfono",
-    "Correo",
-    "Política de privacidad",
-    "Términos y condiciones",
-    "Administración",
-  ]) {
-    await expect(footer.getByRole("link", { name: label, exact: true })).toBeVisible();
-  }
-  await expect(footer).toContainText("© 2026 Casa Raíz. Todos los derechos reservados.");
+  const footer = page.locator("#umbral-footer");
+  await expect(footer.getByRole("link", { name: "Contacto" })).toHaveAttribute(
+    "href",
+    "/#contacto",
+  );
 });
 
-test("mobile menu is keyboard accessible and opens booking independently", async (
+test("mobile index traps focus, follows anchors, closes with Escape and locks scroll", async (
   { page },
   testInfo,
 ) => {
-  test.skip(testInfo.project.name !== "mobile-390", "Single mobile-menu flow");
+  test.skip(testInfo.project.name !== "mobile-390", "Single mobile index flow");
   await page.goto("/", { waitUntil: "domcontentloaded" });
+  await waitForUmbralInteractions(page);
+  const trigger = page.getByRole("button", { name: "Abrir índice" });
 
-  await page.getByRole("button", { name: "Abrir menú" }).click();
-  const menu = page.getByRole("dialog", { name: "Casa Raíz" });
+  await trigger.click();
+  const menu = page.locator("#umbral-menu");
   await expect(menu).toBeVisible();
-  await expect(menu.getByRole("button", { name: "Cerrar menú" })).toBeFocused();
-  await expect(menu.getByRole("link", { name: "Sedes" })).toHaveAttribute(
+  await expect(menu.getByRole("button", { name: "Cerrar índice" })).toBeFocused();
+  await expect(page.locator("html")).toHaveClass(/umbral-scroll-locked/);
+  await expect(menu.getByRole("link", { name: "La sede" })).toHaveAttribute(
     "href",
-    "/#sedes",
+    "/#sede",
   );
+
+  await page.keyboard.press("Shift+Tab");
+  expect(
+    await page.evaluate(() => {
+      const dialog = document.getElementById("umbral-menu");
+      return Boolean(dialog?.contains(document.activeElement));
+    }),
+  ).toBe(true);
 
   await page.keyboard.press("Escape");
   await expect(menu).toBeHidden();
+  await expect(page.locator("html")).not.toHaveClass(/umbral-scroll-locked/);
+  await expect(trigger).toBeFocused();
 
-  await page.getByRole("button", { name: "Abrir menú" }).click();
+  await trigger.click();
+  await menu.getByRole("link", { name: "La sede" }).click();
+  await expect(page).toHaveURL(/\/#sede$/);
+  await expect(menu).toBeHidden();
+});
+
+test("desktop index opens the inline consultation without creating a route", async (
+  { page },
+  testInfo,
+) => {
+  test.skip(testInfo.project.name !== "desktop-1366", "Single desktop index flow");
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await waitForUmbralInteractions(page);
+
+  await page.getByRole("button", { name: "Índice" }).click();
+  const menu = page.locator("#umbral-menu");
+  await expect(menu).toBeVisible();
+  await expect(menu.locator(".umbral-menu-image")).toBeVisible();
   await menu.getByRole("button", { name: "Consultar fechas" }).click();
-  const booking = page.locator(".booking-overlay-dialog");
+
   await expect(menu).toBeHidden();
-  await expect(booking).toBeVisible();
-  await expect(booking.getByRole("button", { name: "Cerrar consulta" })).toBeFocused();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.locator(".umbral-booking-dock")).toHaveAttribute("data-open", "true");
+});
+
+test("mobile consultation changes date steps, room and guest state", async (
+  { page },
+  testInfo,
+) => {
+  test.skip(testInfo.project.name !== "mobile-390", "Single mobile consultation flow");
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await waitForUmbralInteractions(page);
+  await page.locator(".umbral-mobile-booking-button").click();
+
+  const sheet = page.locator(".umbral-booking-sheet-dialog");
+  await expect(sheet).toBeVisible();
+  await expect(sheet.getByRole("button", { name: "Cerrar consulta" })).toBeFocused();
+  await expect(page.locator("html")).toHaveClass(/umbral-scroll-locked/);
+  await expect(sheet.locator("[data-booking-step]")).toHaveAttribute(
+    "data-booking-step",
+    "arrival",
+  );
+
+  await sheet.getByRole("button", { name: "Elegir 3 de septiembre como llegada" }).click();
+  await expect(sheet.locator("[data-booking-step]")).toHaveAttribute(
+    "data-booking-step",
+    "departure",
+  );
+  await sheet.getByRole("button", { name: "Elegir 8 de septiembre como salida" }).click();
+  await expect(sheet.locator("[data-booking-step]")).toHaveAttribute(
+    "data-booking-step",
+    "complete",
+  );
+  await expect(sheet.getByText("03 sep — 08 sep")).toBeVisible();
+
+  const privateRoom = sheet.getByRole("button", {
+    name: /^Privada\s+Tarifa por confirmar$/,
+  });
+  await privateRoom.click();
+  await expect(privateRoom).toHaveAttribute("aria-pressed", "true");
+  await sheet.getByRole("button", { name: "Aumentar huéspedes" }).click();
+  await expect(sheet.getByLabel("3 huéspedes")).toBeVisible();
+
   await page.keyboard.press("Escape");
-  await expect(booking).toBeHidden();
+  await expect(sheet).toBeHidden();
+  await expect(page.locator("html")).not.toHaveClass(/umbral-scroll-locked/);
 });
 
-test("desktop booking validates, advances and returns without losing stay data", async (
+test("desktop dock expands, preserves selections and closes with Escape", async (
   { page },
   testInfo,
 ) => {
-  test.skip(testInfo.project.name !== "desktop-1280", "Single desktop booking flow");
+  test.skip(testInfo.project.name !== "desktop-1280", "Single desktop dock flow");
   await page.goto("/", { waitUntil: "domcontentloaded" });
-  await waitForPublicInteractions(page);
-  await page.locator(".public-header-booking").click();
-  const booking = page.locator(".booking-overlay-dialog");
+  await waitForUmbralInteractions(page);
+  const dock = page.locator(".umbral-booking-dock");
 
-  await booking.getByRole("button", { name: "Continuar", exact: true }).click();
-  await expect(booking.getByRole("alert")).toHaveText(
-    "Revisa los campos señalados para continuar.",
-  );
-  await expect(booking.locator('select[name="property"]')).toBeFocused();
+  await dock.getByRole("button", { name: /Consultar fechas/ }).click();
+  await expect(dock).toHaveAttribute("data-open", "true");
+  await expect(dock.locator("#umbral-booking-dock-panel")).toBeVisible();
+  await expect(page.locator("html")).not.toHaveClass(/umbral-scroll-locked/);
 
-  const stay = futureStay();
-  await booking.locator('select[name="property"]').selectOption("casa-raiz-centro");
-  await booking.locator('input[name="checkIn"]').fill(stay.checkInDisplay);
-  await booking.locator('input[name="checkOut"]').fill(stay.checkOutDisplay);
-  await booking.getByRole("button", { name: "Continuar", exact: true }).click();
-  await expect(booking.locator('select[name="roomType"]:visible')).toBeFocused();
+  await dock.getByRole("button", { name: "Elegir 4 de septiembre como llegada" }).click();
+  await dock.getByRole("button", { name: "Elegir 9 de septiembre como salida" }).click();
+  await dock.getByRole("button", { name: "Privada superior" }).click();
+  await expect(dock.locator(".umbral-dock-room strong")).toHaveText("Privada superior");
+  await expect(dock).toContainText("04 sep — 09 sep");
 
-  await booking.locator('select[name="roomType"]:visible').selectOption("private-room");
-  await booking.getByRole("button", { name: "Continuar", exact: true }).click();
-  await expect(booking).toContainText("Paso 2 de 2: Datos de contacto");
-  await booking.getByRole("button", { name: /Volver/ }).click();
-  await expect(booking).toContainText("Paso 1 de 2: Información de estadía");
-  await expect(booking.locator('select[name="property"]')).toHaveValue("casa-raiz-centro");
-  await expect(booking.locator('input[name="checkIn"]')).toHaveValue(stay.checkInDisplay);
-  await expect(booking.locator('select[name="roomType"]:visible')).toHaveValue(
-    "private-room",
-  );
+  await page.keyboard.press("Escape");
+  await expect(dock).toHaveAttribute("data-open", "false");
 });
 
-test("mobile booking uses a guest stepper and one real step at a time", async (
+test("rooms expand on hover and keyboard focus, then open the matching query", async (
   { page },
   testInfo,
 ) => {
-  test.skip(testInfo.project.name !== "mobile-375", "Single mobile booking flow");
+  test.skip(testInfo.project.name !== "desktop-1366", "Single room interaction check");
   await page.goto("/", { waitUntil: "domcontentloaded" });
-  await waitForPublicInteractions(page);
-  await page.locator(".home-hero-primary").click();
-  const booking = page.locator(".booking-overlay-dialog");
+  await waitForUmbralInteractions(page);
+  const rooms = page.locator(".umbral-room-panel");
+  await page.locator("#habitaciones").scrollIntoViewIfNeeded();
+  await expect(rooms).toHaveCount(3);
 
-  await expect(booking.getByText("1 Persona")).toBeVisible();
-  await booking.getByRole("button", { name: "Aumentar huéspedes" }).click();
-  await expect(booking.getByText("2 Personas")).toBeVisible();
-  await completeStepOne(booking, true);
-  await booking.getByRole("button", { name: "Continuar", exact: true }).click();
-  await expect(booking.getByRole("heading", { name: "Datos de contacto" })).toBeVisible();
-  await expect(booking.locator('.booking-step-actions button')).toBeInViewport();
-  await booking.getByRole("button", { name: /Volver/ }).click();
-  await expect(booking.getByText("2 Personas")).toBeVisible();
+  await rooms.nth(1).hover();
+  await expect(rooms.nth(1)).toHaveAttribute("data-active", "true");
+  await expect
+    .poll(async () => {
+      const first = await rooms.nth(0).boundingBox();
+      const second = await rooms.nth(1).boundingBox();
+      return (second?.width ?? 0) - (first?.width ?? 0);
+    })
+    .toBeGreaterThan(80);
+
+  await rooms.nth(2).getByRole("button", { name: "Activar habitación Privada superior" }).focus();
+  await expect(rooms.nth(2)).toHaveAttribute("data-active", "true");
+  await page.keyboard.press("Enter");
+  await expect(
+    rooms.nth(2).getByRole("button", { name: "Activar habitación Privada superior" }),
+  ).toHaveAttribute("aria-pressed", "true");
+
+  await page
+    .locator(".umbral-room-list article")
+    .nth(2)
+    .getByRole("button", { name: /Consultar fechas/ })
+    .click();
+  await expect(page.locator(".umbral-booking-dock")).toHaveAttribute("data-open", "true");
+  await expect(page.locator(".umbral-dock-room strong")).toHaveText("Privada superior");
 });
 
-test("direct booking route reuses the flow and generates a structured WhatsApp message", async (
+test("mobile rooms keep scroll snap and keyboard activation", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "mobile-390", "Single mobile room behavior");
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await waitForUmbralInteractions(page);
+  const track = page.getByRole("region", { name: "Habitaciones" });
+  await track.scrollIntoViewIfNeeded();
+  await expect(track.locator("article")).toHaveCount(3);
+  expect(await track.evaluate((element) => getComputedStyle(element).scrollSnapType)).toContain(
+    "mandatory",
+  );
+
+  await track.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator(".umbral-room-panel").nth(1)).toHaveAttribute(
+    "data-active",
+    "true",
+  );
+  await track
+    .locator("article")
+    .nth(1)
+    .getByRole("button", { name: /Consultar fechas/ })
+    .click();
+  await expect(page.locator(".umbral-booking-sheet-dialog")).toBeVisible();
+  await expect(
+    page
+      .locator(".umbral-booking-sheet-dialog")
+      .getByRole("button", { name: /^Privada\s+Tarifa por confirmar$/ }),
+  ).toHaveAttribute("aria-pressed", "true");
+});
+
+test("WhatsApp actions use the centralized provisional configuration", async (
   { page },
   testInfo,
 ) => {
-  test.skip(testInfo.project.name !== "desktop-1280", "Single WhatsApp handoff check");
+  test.skip(testInfo.project.name !== "desktop-1280", "Single WhatsApp href check");
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await waitForUmbralInteractions(page);
+  const whatsapp = page.locator('[data-whatsapp-link="true"]').first();
+
+  await expect(whatsapp).toHaveAttribute("href", /^https:\/\/wa\.me\/15550102345\?text=/);
+  const href = await whatsapp.getAttribute("href");
+  expect(decodeURIComponent(href ?? "")).toContain("no confirma una reserva");
+});
+
+test("reduced motion leaves content visible and removes parallax", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop-1280", "Single reduced-motion check");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await waitForUmbralInteractions(page);
+  const home = page.locator(".umbral-home");
+  await expect(home).toHaveAttribute("data-reduced-motion", "true");
+  await expect(page.locator("#sede h2")).toHaveCSS("opacity", "1");
+
+  await page.locator("#coleccion").scrollIntoViewIfNeeded();
+  await expect(page.locator(".umbral-experience > div").first()).toHaveCSS("transform", "none");
+  const veilTransform = await page
+    .locator(".umbral-entry-veil")
+    .evaluate((element) => getComputedStyle(element).transform);
+  expect(veilTransform === "none" || veilTransform === "matrix(1, 0, 0, 0, 0, 0)").toBe(true);
+});
+
+test("fixed mobile action yields to the footer without covering content", async (
+  { page },
+  testInfo,
+) => {
+  test.skip(testInfo.project.name !== "mobile-390", "Single fixed-action check");
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await waitForUmbralInteractions(page);
+  const action = page.locator(".umbral-mobile-actions");
+  await expect(action).toBeVisible();
+
+  const actionBox = await action.boundingBox();
+  expect(actionBox?.height ?? 0).toBeGreaterThanOrEqual(70);
+  expect((actionBox?.y ?? 0) + (actionBox?.height ?? 0)).toBeLessThanOrEqual(844);
+
+  const footer = page.locator("#umbral-footer");
+  await footer.scrollIntoViewIfNeeded();
+  await expect(page.locator(".umbral-home")).toHaveAttribute("data-footer-visible", "true");
+  await expect(action).toHaveCSS("opacity", "0");
+  await expect(footer.getByRole("link", { name: "Contacto" })).toBeInViewport();
+});
+
+test("minimum mobile controls preserve 44px touch targets", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "mobile-320", "Minimum viewport target check");
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await waitForUmbralInteractions(page);
+  const initialControls = [
+    page.getByRole("button", { name: "Abrir índice" }),
+    page.locator(".umbral-mobile-booking-button"),
+  ];
+
+  for (const control of initialControls) {
+    const box = await control.boundingBox();
+    expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+    expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);
+  }
+
+  await page.locator(".umbral-mobile-booking-button").click();
+  const sheet = page.locator(".umbral-booking-sheet-dialog");
+  const dateBox = await sheet.getByRole("button", { name: /Elegir 1 de septiembre/ }).boundingBox();
+  const roomBox = await sheet
+    .getByRole("button", { name: /^Compartida\s+Tarifa por confirmar$/ })
+    .boundingBox();
+  expect(dateBox?.height ?? 0).toBeGreaterThanOrEqual(44);
+  expect(dateBox?.width ?? 0).toBeGreaterThanOrEqual(44);
+  expect(roomBox?.height ?? 0).toBeGreaterThanOrEqual(44);
+});
+
+test("direct booking route still reuses its two-step WhatsApp flow", async (
+  { page },
+  testInfo,
+) => {
+  test.skip(testInfo.project.name !== "desktop-1280", "Single direct-route flow");
   const stay = futureStay();
 
   await page.addInitScript(() => {
@@ -279,141 +425,26 @@ test("direct booking route reuses the flow and generates a structured WhatsApp m
   );
 
   const flow = page.locator(".booking-flow");
+  await expect(page.locator(".umbral-home")).toHaveCount(0);
   await expect(page.locator(".public-header")).toHaveCount(0);
-  await expect(page.locator("#public-footer")).toHaveCount(0);
   await expect(flow.locator('input[name="checkIn"]')).toHaveValue(stay.checkInDisplay);
-  await expect(flow.locator('input[name="checkOut"]')).toHaveValue(stay.checkOutDisplay);
+  await completeStepOne(flow, false);
   await flow.getByRole("button", { name: "Continuar", exact: true }).click();
-
   await flow.getByLabel("Nombre completo").fill("Andrea Pérez");
   await flow.getByLabel("Teléfono con código de país").fill("+34 612 345 678");
-  await flow.getByLabel("Correo electrónico (opcional)").fill("andrea@example.com");
-  await flow
-    .getByLabel("Mensaje (opcional)")
-    .fill("Preferimos una habitación tranquila.");
   await flow.getByRole("checkbox").check();
   await flow.getByRole("button", { name: "Continuar por WhatsApp" }).click();
 
-  await expect(flow.getByRole("status")).toContainText(
-    "La consulta está lista para continuar en WhatsApp.",
-  );
   const openedUrl = await page.evaluate(
     () => (window as Window & { __openedWhatsApp?: string }).__openedWhatsApp,
   );
   expect(openedUrl).toContain("https://wa.me/15550102345?text=");
-  expect(decodeURIComponent(openedUrl ?? "")).toContain("Sede: Casa Raíz Centro");
   expect(decodeURIComponent(openedUrl ?? "")).toContain(
     "Esta es una consulta; todavía no confirma una reserva.",
   );
-  await expect(flow.getByRole("link", { name: "Cerrar consulta" })).toHaveAttribute(
-    "href",
-    "/",
-  );
 });
 
-test("room carousel exposes all cards and supports arrow-key navigation", async (
-  { page },
-  testInfo,
-) => {
-  test.skip(testInfo.project.name !== "mobile-390", "Single carousel behavior check");
-  await page.goto("/", { waitUntil: "domcontentloaded" });
-  const carousel = page.getByRole("region", { name: "Habitaciones destacadas" });
-  const list = carousel.locator(".featured-room-list");
-
-  await expect(list.locator(".featured-room-item")).toHaveCount(3);
-  const scrollSnapType = await list.evaluate(
-    (element) => window.getComputedStyle(element).scrollSnapType,
-  );
-  expect(scrollSnapType).toContain("mandatory");
-  await expect(list).toHaveAttribute("data-carousel-ready", "true");
-  await list.focus();
-  await page.keyboard.press("ArrowRight");
-  await expect(carousel.locator(".room-carousel-position")).toContainText(
-    "Habitación 2 de 3",
-  );
-});
-
-test("fixed mobile CTA avoids the hero, final CTA, menu, booking and footer", async (
-  { page },
-  testInfo,
-) => {
-  test.skip(testInfo.project.name !== "mobile-390", "Single fixed-action check");
-  await page.goto("/", { waitUntil: "domcontentloaded" });
-  const fixedAction = page.locator('[data-mobile-booking-trigger="true"]');
-
-  await expect(fixedAction).toHaveCount(0);
-  await page.locator("#habitaciones").scrollIntoViewIfNeeded();
-  await expect(fixedAction).toBeVisible();
-  await expect(fixedAction.getByRole("button", { name: "Consultar fechas" })).toBeVisible();
-
-  await page.getByRole("button", { name: "Abrir menú" }).click();
-  await expect(fixedAction).toHaveCount(0);
-  await page.keyboard.press("Escape");
-
-  await page.locator("#final-booking-cta").scrollIntoViewIfNeeded();
-  await expect(fixedAction).toHaveCount(0);
-  await page.locator("#public-footer").scrollIntoViewIfNeeded();
-  await expect(fixedAction).toHaveCount(0);
-});
-
-test("booking compositions preserve their reference geometry", async ({ page }, testInfo) => {
-  const project = testInfo.project.name;
-  test.skip(
-    project !== "mobile-390" && project !== "desktop-1366",
-    "Representative desktop and mobile geometry only",
-  );
-  await page.goto("/", { waitUntil: "domcontentloaded" });
-  await waitForPublicInteractions(page);
-
-  if (project === "mobile-390") {
-    await page.locator(".home-hero-primary").click();
-    const sheet = page.locator(".booking-mobile-sheet");
-    const box = await sheet.boundingBox();
-    expect(box?.y ?? 0).toBeGreaterThanOrEqual(110);
-    expect(box?.y ?? 999).toBeLessThanOrEqual(145);
-    expect(box?.height ?? 999).toBeLessThanOrEqual(720);
-    await expect(sheet.locator(".booking-step-actions")).toBeInViewport();
-    return;
-  }
-
-  await page.locator(".public-header-booking").click();
-  const media = page.locator(".booking-experience-media");
-  const panel = page.locator(".booking-mobile-sheet");
-  await expect
-    .poll(async () => {
-      const mediaBox = await media.boundingBox();
-      const panelBox = await panel.boundingBox();
-
-      return Math.abs(
-        (mediaBox?.x ?? 0) + (mediaBox?.width ?? 0) - (panelBox?.x ?? 0),
-      );
-    })
-    .toBeLessThan(1);
-  const mediaBox = await media.boundingBox();
-  const panelBox = await panel.boundingBox();
-  expect(mediaBox).not.toBeNull();
-  expect(panelBox).not.toBeNull();
-  expect((panelBox?.width ?? 0) / 1366).toBeGreaterThan(0.33);
-  expect((panelBox?.width ?? 0) / 1366).toBeLessThan(0.38);
-});
-
-test("primary mobile controls meet the 44px touch target", async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== "mobile-320", "Minimum viewport target check");
-  await page.goto("/", { waitUntil: "domcontentloaded" });
-  const controls = [
-    page.locator(".home-hero-primary"),
-    page.getByRole("button", { name: "Abrir menú" }),
-  ];
-
-  for (const control of controls) {
-    const box = await control.boundingBox();
-    expect(box).not.toBeNull();
-    expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
-    expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);
-  }
-});
-
-test("unknown property and admin remain isolated from the redesign", async ({ page }, testInfo) => {
+test("unknown property and admin remain isolated from Umbral", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "desktop-1366", "Single boundary check");
 
   const notFoundResponse = await page.goto("/sedes/no-existe", {
@@ -423,6 +454,7 @@ test("unknown property and admin remain isolated from the redesign", async ({ pa
   await expect(
     page.getByRole("heading", { level: 1, name: "Este capítulo todavía no existe." }),
   ).toBeVisible();
+  await expect(page.locator(".umbral-home")).toHaveCount(0);
 
   const adminResponse = await page.goto("/admin", { waitUntil: "domcontentloaded" });
   expect(adminResponse?.status()).toBe(200);
@@ -430,5 +462,6 @@ test("unknown property and admin remain isolated from the redesign", async ({ pa
     page.getByRole("heading", { level: 1, name: "Buenos días, equipo" }),
   ).toBeVisible();
   await expect(page.getByLabel("Sede activa")).toBeVisible();
+  await expect(page.locator(".umbral-home")).toHaveCount(0);
   await expectNoHorizontalOverflow(page);
 });

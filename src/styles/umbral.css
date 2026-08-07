@@ -1,0 +1,2560 @@
+html.umbral-scroll-locked {
+  overflow: hidden;
+}
+
+.umbral-home {
+  --umbral-bg: #0d0b08;
+  --umbral-surface: #100d09;
+  --umbral-overlay: #0b0906;
+  --umbral-text: #e8e1d4;
+  --umbral-text-soft: #a79c8c;
+  --umbral-text-muted: #8d8375;
+  --umbral-text-deep: #6b6156;
+  --umbral-accent: #c4713d;
+  --umbral-accent-hover: #d08a50;
+  --umbral-whatsapp: #1f7a45;
+  --umbral-line: rgb(232 225 212 / 14%);
+  --umbral-gutter: clamp(1.375rem, 3.4vw, 3.25rem);
+  --umbral-width: 73.75rem;
+  --umbral-ease: cubic-bezier(0.16, 0.84, 0.24, 1);
+  --umbral-scroll-progress: 0%;
+  position: relative;
+  min-height: 100vh;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--umbral-bg);
+  color: var(--umbral-text);
+  color-scheme: dark;
+  font-family: var(--font-umbral-sans), Arial, sans-serif;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.umbral-home *,
+.umbral-home *::before,
+.umbral-home *::after {
+  border-color: var(--umbral-line);
+}
+
+/* `:where()` mantiene el reset en especificidad de una clase para que las
+   clases de cada componente puedan fijar su propia tipografía sin `!important`. */
+.umbral-home :where(button, a) {
+  border-radius: 2px;
+  font: inherit;
+}
+
+.umbral-home :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+
+.umbral-home button:disabled {
+  cursor: not-allowed;
+  opacity: 0.46;
+}
+
+.umbral-home :focus-visible {
+  outline: 2px solid var(--umbral-accent) !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 2px var(--umbral-bg);
+}
+
+.umbral-home ::selection {
+  background: var(--umbral-accent);
+  color: var(--umbral-bg);
+}
+
+.umbral-home ::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+.umbral-home ::-webkit-scrollbar-track {
+  background: var(--umbral-bg);
+}
+
+.umbral-home ::-webkit-scrollbar-thumb {
+  background: #2e271f;
+}
+
+.umbral-content-width {
+  width: min(100%, var(--umbral-width));
+  margin-inline: auto;
+}
+
+.umbral-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.umbral-progress {
+  position: fixed;
+  z-index: 90;
+  inset: 0 0 auto;
+  height: 2px;
+  pointer-events: none;
+  background: rgb(232 225 212 / 8%);
+}
+
+.umbral-progress span {
+  display: block;
+  width: var(--umbral-scroll-progress);
+  height: 100%;
+  background: var(--umbral-accent);
+}
+
+.umbral-entry-veil {
+  position: absolute;
+  z-index: 100;
+  inset: 0;
+  pointer-events: none;
+  transform: scaleY(0);
+  transform-origin: top;
+  background: var(--umbral-bg);
+  animation: umbral-veil 1.1s cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+
+@keyframes umbral-veil {
+  from {
+    transform: scaleY(1);
+  }
+  to {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes umbral-line-rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes umbral-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes umbral-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes umbral-wide {
+  from {
+    opacity: 0;
+    letter-spacing: 0.4em;
+  }
+  to {
+    opacity: 1;
+    letter-spacing: 0.2em;
+  }
+}
+
+@keyframes umbral-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+.umbral-header {
+  position: sticky;
+  z-index: 50;
+  top: 0;
+  display: flex;
+  min-height: calc(4.625rem + env(safe-area-inset-top));
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(0.875rem + env(safe-area-inset-top)) max(1.125rem, env(safe-area-inset-right)) 0.875rem max(1.125rem, env(safe-area-inset-left));
+  border-bottom: 1px solid rgb(232 225 212 / 12%);
+  background: rgb(13 11 8 / 86%);
+  backdrop-filter: blur(14px);
+}
+
+.umbral-brand {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.umbral-brand > span {
+  font-family: var(--font-umbral-display), Georgia, serif;
+  font-size: 1.1875rem;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.umbral-brand small {
+  color: var(--umbral-text-muted);
+  font-size: 0.5rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.umbral-header-desktop {
+  display: none;
+}
+
+.umbral-menu-button {
+  display: flex;
+  width: 2.875rem;
+  height: 2.875rem;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3125rem;
+  border: 1px solid rgb(232 225 212 / 24%);
+  background: transparent;
+  color: var(--umbral-text);
+  transition: background-color 350ms ease, border-color 350ms ease, color 350ms ease;
+}
+
+.umbral-menu-button > span {
+  width: 1rem;
+  height: 1px;
+  background: currentcolor;
+}
+
+.umbral-menu-button:hover,
+.umbral-menu-button:active {
+  border-color: var(--umbral-text);
+  background: var(--umbral-text);
+  color: var(--umbral-bg);
+}
+
+.umbral-hero {
+  position: relative;
+  display: flex;
+  height: calc(100svh - 4.625rem - env(safe-area-inset-top));
+  min-height: 31rem;
+  max-height: 48.75rem;
+  overflow: hidden;
+  flex-direction: column;
+  background: var(--umbral-bg);
+}
+
+.umbral-hero-media,
+.umbral-hero-scrim,
+.umbral-hero-glow {
+  position: absolute;
+  inset: 0;
+}
+
+.umbral-hero-media {
+  top: -8%;
+  height: 116%;
+  will-change: transform;
+}
+
+.umbral-hero-media img {
+  object-fit: cover;
+  filter: saturate(0.64) contrast(1.09) sepia(0.16) brightness(0.54);
+  transform: scale(1.015);
+}
+
+.umbral-hero-scrim {
+  background: linear-gradient(
+    180deg,
+    rgb(13 11 8 / 84%) 0%,
+    rgb(13 11 8 / 28%) 34%,
+    rgb(13 11 8 / 60%) 68%,
+    var(--umbral-bg) 100%
+  );
+}
+
+.umbral-hero-glow {
+  background: radial-gradient(
+    58% 50% at 22% 62%,
+    rgb(196 113 61 / 22%) 0%,
+    transparent 100%
+  );
+}
+
+.umbral-photo-note {
+  position: absolute;
+  top: 49%;
+  left: 50%;
+  width: max-content;
+  max-width: 70vw;
+  transform: translate(-50%, -50%);
+  color: rgb(232 225 212 / 24%);
+  font-size: 0.5625rem;
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: 0.2em;
+  text-align: center;
+  text-transform: uppercase;
+  animation: umbral-fade 1.4s ease both 1.2s;
+}
+
+.umbral-hero-editorial {
+  position: relative;
+  display: flex;
+  margin-top: auto;
+  flex-direction: column;
+  gap: 1.75rem;
+  padding: 0 max(1.375rem, env(safe-area-inset-right)) max(5.75rem, calc(1.5rem + env(safe-area-inset-bottom))) max(1.375rem, env(safe-area-inset-left));
+}
+
+.umbral-hero-status {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--umbral-accent);
+  font-size: 0.5625rem;
+  line-height: 1.35;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  animation: umbral-wide 1.1s var(--umbral-ease) both 800ms;
+}
+
+.umbral-hero-status span {
+  width: 0.4375rem;
+  height: 0.4375rem;
+  flex: none;
+  background: var(--umbral-accent);
+}
+
+.umbral-hero h1 {
+  max-width: none;
+  margin-top: clamp(0.875rem, 2vw, 1.625rem);
+  font-family: var(--font-umbral-display), Georgia, serif;
+  font-size: clamp(2.55rem, 11.8vw, 3.5rem);
+  font-weight: 200;
+  line-height: 1.03;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.umbral-title-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.umbral-title-line > span {
+  display: block;
+  white-space: nowrap;
+  animation: umbral-line-rise 1.15s var(--umbral-ease) both 450ms;
+}
+
+.umbral-title-line + .umbral-title-line > span {
+  animation-delay: 580ms;
+}
+
+.umbral-hero-description {
+  max-width: 31ch;
+  margin: 0;
+  color: var(--umbral-text-soft);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.7;
+  text-wrap: pretty;
+  animation: umbral-rise 1s var(--umbral-ease) both 850ms;
+}
+
+.umbral-booking-dock {
+  display: none;
+}
+
+.umbral-introduction {
+  padding: clamp(5rem, 9vw, 8.75rem) var(--umbral-gutter) clamp(4.375rem, 8vw, 7.5rem);
+  background: var(--umbral-bg);
+}
+
+.umbral-introduction .umbral-content-width > p,
+.umbral-collection-heading > div > p {
+  color: var(--umbral-accent);
+  font-size: 0.625rem;
+  line-height: 1;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.umbral-introduction h2 {
+  max-width: 24ch;
+  margin-top: clamp(1.25rem, 2.2vw, 2rem);
+  font-family: var(--font-umbral-display), Georgia, serif;
+  font-size: clamp(2rem, 8vw, 3.75rem);
+  font-weight: 200;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+
+.umbral-introduction dl {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: clamp(2.125rem, 4vw, 3.5rem);
+  border-top: 1px solid var(--umbral-line);
+  padding-top: 1.625rem;
+}
+
+.umbral-introduction dl > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.umbral-introduction dt {
+  color: var(--umbral-text-muted);
+  font-size: 0.625rem;
+  line-height: 1;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.umbral-introduction dd {
+  font-family: var(--font-umbral-display), Georgia, serif;
+  font-size: 1.875rem;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.umbral-property {
+  scroll-margin-top: 4.75rem;
+  border-top: 1px solid rgb(232 225 212 / 10%);
+  background: var(--umbral-surface);
+  padding: clamp(4.375rem, 8vw, 7.5rem) var(--umbral-gutter);
+}
+
+.umbral-property-layout {
+  display: grid;
+  gap: clamp(2.25rem, 5vw, 5.25rem);
+}
+
+.umbral-property-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.umbral-property-label > span {
+  color: var(--umbral-text-muted);
+  font-size: 0.625rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.umbral-property-label strong {
+  border: 1px solid rgb(196 113 61 / 50%);
+  padding: 0.3125rem 0.5rem;
+  color: var(--umbral-accent);
+  font-size: 0.5625rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.umbral-property h2 {
+  margin-top: 1.375rem;
+  font-family: var(--font-umbral-display), Georgia, serif;
+  font-size: clamp(2.5rem, 10vw, 4.125rem);
+  font-weight: 200;
+  line-height: 1.03;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.umbral-property-description {
+  max-width: 44ch;
+  margin-top: 1.5rem;
+  color: var(--umbral-text-soft);
+  font-size: clamp(0.875rem, 1.05vw, 1rem);
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+
+.umbral-property dl {
+  margin-top: clamp(1.75rem, 3vw, 2.75rem);
+  border-top: 1px solid var(--umbral-line);
+}
+
+.umbral-property dl > div {
+  display: grid;
+  grid-template-columns: minmax(5.5rem, 0.65fr) minmax(0, 1.35fr);
+  gap: 1rem;
+  border-bottom: 1px solid rgb(232 225 212 / 10%);
+  padding: 0.9375rem 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.umbral-property dt {
+  color: var(--umbral-text-muted);
+}
+
+.umbral-property dd {
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.umbral-property-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin-top: clamp(1.625rem, 3vw, 2.5rem);
+}
+
+.umbral-button {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  padding: 0.875rem 1.5rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  transition: background-color 350ms ease, border-color 350ms ease, color 350ms ease;
+}
+
+.umbral-button-light {
+  background: var(--umbral-text);
+  color: var(--umbral-bg) !important;
+}
+
+.umbral-button-light:hover {
+  background: var(--umbral-accent);
+  color: #140f0a !important;
+}
+
+.umbral-button-outline {
+  border-color: rgb(232 225 212 / 24%);
+}
+
+.umbral-button-outline:hover {
+  border-color: var(--umbral-text);
+  background: rgb(232 225 212 / 7%);
+}
+
+.umbral-property-mosaic {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: clamp(9.375rem, 37vw, 13.75rem) clamp(11.875rem, 43vw, 17.5rem);
+  gap: 0.75rem;
+}
+
+.umbral-property-mosaic > div {
+  --photo-cover: var(--umbral-surface);
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background: #1b1610;
+}
+
+.umbral-property-mosaic > div:first-child {
+  grid-column: 1 / -1;
+}
+
+.umbral-property-mosaic img,
+.umbral-menu-image img,
+.umbral-room-panel img,
+.umbral-room-mobile-image img,
+.umbral-experience img,
+.umbral-collection-image img {
+  object-fit: cover;
+  filter: saturate(0.68) contrast(1.06) sepia(0.12) brightness(0.75);
+  transition: filter 700ms ease, transform 900ms var(--umbral-ease);
+}
+
+.umbral-property-mosaic > div:hover img,
+.umbral-collection-active:hover img {
+  filter: saturate(0.8) contrast(1.05) sepia(0.08) brightness(0.83);
+  transform: scale(1.025);
+}
+
+.umbral-property-mosaic > div > span {
+  position: absolute;
+  z-index: 2;
+  bottom: 1rem;
+  left: 1rem;
+  color: rgb(232 225 212 / 66%);
+  font-size: 0.5625rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.umbral-rooms {
+  scroll-margin-top: 4.75rem;
+  overflow: hidden;
+  border-top: 1px solid rgb(232 225 212 / 10%);
+  background: var(--umbral-bg);
+}
+
+.umbral-rooms-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: clamp(1.875rem, 3.4vw, 2.75rem) var(--umbral-gutter);
+}
+
+.umbral-rooms-heading p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem 1rem;
+}
+
+.umbral-rooms-heading p > span {
+  color: var(--umbral-text-muted);
+  font-size: 0.625rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.umbral-rooms-heading p small {
+  color: var(--umbral-text-deep);
+  font-family: var(--font-umbral-display), Georgia, serif;
+  font-size: 0.8125rem;
+}
+
+.umbral-rooms-heading > span {
+  display: none;
+}
+
+.umbral-room-panels {
+  display: none;
+}
+
+.umbral-room-mobile-track {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  padding: 0 max(1.125rem, env(safe-area-inset-right)) 0.375rem max(1.125rem, env(safe-area-inset-left));
+  scroll-padding-inline: 1.125rem;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: #2e271f var(--umbral-bg);
+}
+
+.umbral-room-mobile-track > article {
+  width: min(16.375rem, 76vw);
+  flex: none;
+  overflow: hidden;
+  scroll-snap-align: start;
+  border: 1px solid rgb(232 225 212 / 16%);
+  border-radius: 2px;
+}
+
+.umbral-room-mobile-image {
+  position: relative;
+  height: 11.875rem;
+  overflow: hidden;
+  background: #1b1610;
+}
+
+.umbral-room-mobile-image::after,
+.umbral-collection-image::after,
+.umbral-menu-image::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 38%, rgb(13 11 8 / 36%));
+}
+
+.umbral-room-mobile-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border-top: 1px solid rgb(232 225 212 / 12%);
+  padding: 1rem;
+}
+
+.umbral-room-mobile-copy h3 {
+  font-family: var(--font-umbral-display), Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.umbral-room-mobile-copy p {
+  color: var(--umbral-text-muted);
+  font-size: 0.75rem;
+}
+
+.umbral-room-mobile-copy button,
+.umbral-room-list button {
+  min-height: 3rem;
+  border: 1px solid rgb(232 225 212 / 24%);
+  background: transparent;
+  color: var(--umbral-text);
+  font-size: 0.75rem;
+  font-weight: 500;
+  transition: background-color 350ms ease, border-color 350ms ease, color 350ms ease;
+}
+
+.umbral-room-mobile-copy button:hover,
+.umbral-room-list button:hover {
+  border-color: var(--umbral-text);
+  background: var(--umbral-text);
+  color: var(--umbral-bg);
+}
+
+.umbral-room-list-wrap {
+  padding: clamp(1.75rem, 3.4vw, 2.875rem) var(--umbral-gutter) clamp(3.75rem, 7vw, 6.25rem);
+}
+
+.umbral-room-list {
+  width: min(100%, var(--umbral-width));
+  margin-inline: auto;
+  border-top: 1px solid var(--umbral-line);
+}
+
+.umbral-room-list article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 1px solid rgb(232 225 212 / 10%);
+  padding: 1.125rem 0;
+}
+
+.umbral-room-list article > span,
+.umbral-room-list article > p {
+  display: none;
+}
+
+.umbral-room-list h3 {
+  min-width: 0;
+  font-family: var(--font-umbral-display), Georgia, serif;
+  font-size: clamp(1.25rem, 6vw, 1.625rem);
+  font-weight: 300;
+  line-height: 1.1;
+}
+
+.umbral-room-list button {
+  min-width: 8.75rem;
+  padding-inline: 0.875rem;
+}
+
+.umbral-experience {
+  position: relative;
+  height: clamp(21.25rem, 55vw, 32.5rem);
+  overflow: hidden;
+  border-top: 1px solid rgb(232 225 212 / 10%);
+  background: var(--umbral-bg);
+}
+
+.umbral-experience > div:first-child {
+  position: absolute;
+  top: -10%;
+  right: 0;
+  left: 0;
+  height: 120%;
+  will-change: transform;
+}
+
+.umbral-experience img {
+  filter: saturate(0.6) contrast(1.08) sepia(0.16) brightness(0.54);
+}
+
+.umbral-experience-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    var(--umbral-bg) 0%,
+    rgb(13 11 8 / 30%) 45%,
+    rgb(13 11 8 / 92%) 100%
+  );
+}
+
+.umbral-experience-copy {
+  position: relative;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 1.5rem;
+  padding: clamp(1.625rem, 3vw, 2.75rem) var(--umbral-gutter);
+}
+
+.umbral-experience-copy h2 {
+  max-width: 20ch;
+  font-family: var(--font-umbral-display), Georgia, serif;
+  font-size: clamp(1.875rem, 8vw, 3.125rem);
+  font-weight: 200;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+
+.umbral-experience-copy > span {
+  color: var(--umbral-text-muted);
+  font-size: 0.5625rem;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.umbral-collection {
+  scroll-margin-top: 4.75rem;
+  border-top: 1px solid rgb(232 225 212 / 10%);
+  background: var(--umbral-surface);
+  padding: clamp(4.375rem, 8vw, 7.5rem) var(--umbral-gutter);
+}
+
+.umbral-collection-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.umbral-collection-heading h2 {
+  max-width: 17ch;
+  margin-top: 1.25rem;
+  font-family: var(--font-umbral-display), Georgia, serif;
+  font-size: clamp(2.125rem, 9vw, 3.5rem);
+  font-weight: 200;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.umbral-collection-heading > p {
+  max-width: 32ch;
+  color: var(--umbral-text-muted);
+  font-size: 0.875rem;
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+
+.umbral-collection-grid {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: clamp(2.25rem, 4.4vw, 4rem);
+}
+
+.umbral-collection-grid article {
+  display: flex;
+  min-height: 19rem;
+  overflow: hidden;
+  flex-direction: column;
+  border: 1px solid rgb(232 225 212 / 14%);
+  border-radius: 2px;
+}
+
+.umbral-collection-image,
+.umbral-collection-placeholder {
+  position: relative;
+  height: 9.375rem;
+  flex: none;
+  overflow: hidden;
+  background: #17130e;
+}
+
+.umbral-collection-placeholder {
+  background-color: #15110d;
+  background-image: repeating-linear-gradient(
+    112deg,
+    rgb(232 225 212 / 3%) 0 1px,
+    transparent 1px 9px
+  );
+}
+
+.umbral-collection-card-copy {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.875rem;
+  padding: 1.375rem;
+}
+
+.umbral-collection-card-copy > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.umbral-collection-card-copy > div > span {
+  color: var(--umbral-accent);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+}
+
+.umbral-collection-card-copy > div > strong {
+  border: 1px solid var(--umbral-line);
+  padding: 0.375rem 0.5625rem;
+  color: var(--umbral-text-muted);
+  font-size: 0.5625rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.umbral-collection-active .umbral-collection-card-copy > div > strong {
+  border-color: var(--umbral-accent);
+  background: var(--umbral-accent);
+  color: #140f0a;
+}
+
+.umbral-collection-card-copy h3 {
+  margin-top: auto;
+  font-family: var(--font-umbral-display), Georgia, serif;
+  font-size: 1.6875rem;
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.umbral-collection-card-copy p {
+  color: var(--umbral-text-muted);
+  font-size: 0.75rem;
+}
+
+.umbral-collection-card-copy a {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.5rem;
+  border: 1px solid rgb(232 225 212 / 24%);
+  padding: 0.75rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  transition: background-color 350ms ease, border-color 350ms ease, color 350ms ease;
+}
+
+.umbral-collection-card-copy a:hover {
+  border-color: var(--umbral-text);
+  background: var(--umbral-text);
+  color: var(--umbral-bg);
+}
+
+.umbral-collection-future {
+  color: #6b6156;
+}
+
+.umbral-collection-future .umbral-collection-card-copy > div > span,
+.umbral-collection-future .umbral-collection-card-copy p {
+  color: #756b5f;
+}
+
+.umbral-final-cta {
+  scroll-margin-top: 4.75rem;
+  border-top: 1px solid rgb(232 225 212 / 10%);
+  background: var(--umbral-bg);
+  padding: clamp(4.375rem, 8vw, 7.5rem) var(--umbral-gutter);
+}
+
+.umbral-final-cta .umbral-content-width {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.umbral-final-cta h2 {
+  max-width: 19ch;
+  font-family: var(--font-umbral-display), Georgia, serif;
+  font-size: clamp(2.125rem, 9vw, 3.5rem);
+  font-weight: 200;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.umbral-final-cta .umbral-content-width > div {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.umbral-final-cta button,
+.umbral-final-whatsapp {
+  display: flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  border: 1px solid transparent;
+  padding: 1rem 1.625rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  transition: background-color 350ms ease, border-color 350ms ease, color 350ms ease;
+}
+
+.umbral-final-cta .umbral-content-width > div > button {
+  background: var(--umbral-accent);
+  color: #140f0a;
+}
+
+.umbral-final-cta .umbral-content-width > div > button:hover {
+  background: var(--umbral-text);
+  color: var(--umbral-bg);
+}
+
+.umbral-final-whatsapp {
+  border-color: rgb(232 225 212 / 24%);
+}
+
+.umbral-final-whatsapp:hover {
+  border-color: var(--umbral-text);
+  background: rgb(232 225 212 / 7%);
+}
+
+.umbral-footer {
+  border-top: 1px solid rgb(232 225 212 / 10%);
+  background: var(--umbral-bg);
+  padding: clamp(2.125rem, 4vw, 3.5rem) var(--umbral-gutter) calc(7rem + env(safe-area-inset-bottom));
+}
+
+.umbral-footer .umbral-content-width {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.75rem;
+}
+
+.umbral-footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.umbral-footer-brand a {
+  display: inline-flex;
+  min-height: 1.5rem;
+  align-items: center;
+  align-self: flex-start;
+  font-family: var(--font-umbral-display), Georgia, serif;
+  font-size: 1.375rem;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.umbral-footer-brand span {
+  color: var(--umbral-text-muted);
+  font-size: 0.5625rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.umbral-footer nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.375rem;
+}
+
+.umbral-footer nav a,
+.umbral-footer nav button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--umbral-text-muted);
+  font-size: 0.75rem;
+  transition: color 250ms ease;
+}
+
+.umbral-footer nav a:hover {
+  color: var(--umbral-accent-hover);
+}
+
+.umbral-footer .umbral-content-width > p {
+  max-width: 34ch;
+  color: var(--umbral-text-deep);
+  font-size: 0.6875rem;
+  line-height: 1.6;
+}
+
+.umbral-mobile-actions {
+  position: fixed;
+  z-index: 45;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  min-height: calc(4.375rem + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 1px solid rgb(232 225 212 / 18%);
+  background: rgb(13 11 8 / 92%);
+  backdrop-filter: blur(14px);
+  transition: opacity 350ms ease, transform 450ms var(--umbral-ease);
+}
+
+.umbral-home[data-footer-visible="true"] .umbral-mobile-actions,
+.umbral-mobile-actions[data-overlay-open="true"] {
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(110%);
+}
+
+.umbral-mobile-booking-button {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  border-right: 1px solid rgb(232 225 212 / 14%);
+  background: transparent;
+  color: var(--umbral-text);
+  font-family: var(--font-umbral-display), Georgia, serif !important;
+  font-size: 1rem !important;
+  font-weight: 400 !important;
+}
+
+.umbral-mobile-booking-button:hover {
+  background: rgb(232 225 212 / 7%);
+}
+
+.umbral-mobile-whatsapp {
+  display: flex;
+  width: 5.25rem;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  background: var(--umbral-accent);
+  color: #140f0a !important;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.umbral-mobile-whatsapp > span:last-child {
+  display: none;
+}
+
+.umbral-floating-whatsapp {
+  display: none;
+}
+
+.umbral-whatsapp-signal {
+  display: inline-block;
+  width: 0.375rem;
+  height: 0.375rem;
+  flex: none;
+  background: var(--umbral-whatsapp);
+  animation: umbral-pulse 2.6s ease-in-out infinite;
+}
+
+.umbral-menu-overlay,
+.umbral-booking-sheet-dialog {
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--umbral-text);
+  font-family: var(--font-umbral-sans), Arial, sans-serif;
+}
+
+.umbral-menu-overlay {
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.umbral-menu-overlay::backdrop,
+.umbral-booking-sheet-dialog::backdrop {
+  background: transparent;
+}
+
+.umbral-menu-inner {
+  display: flex;
+  width: 100%;
+  min-height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  flex-direction: column;
+  padding: calc(0.875rem + env(safe-area-inset-top)) max(1.125rem, env(safe-area-inset-right)) calc(1.625rem + env(safe-area-inset-bottom)) max(1.125rem, env(safe-area-inset-left));
+  background: var(--umbral-overlay);
+  animation: umbral-menu-in 420ms ease both;
+}
+
+.umbral-menu-overlay[data-closing="true"] .umbral-menu-inner {
+  animation: umbral-menu-out 420ms ease both;
+}
+
+@keyframes umbral-menu-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes umbral-menu-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.umbral-menu-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.umbral-menu-topline h2 {
+  font-family: var(--font-umbral-display), Georgia, serif;
+  font-size: 1.1875rem;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.umbral-menu-close {
+  display: flex;
+  width: 2.875rem;
+  height: 2.875rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  border: 1px solid rgb(232 225 212 / 24%);
+  background: transparent;
+  color: var(--umbral-text);
+  font-size: 1.125rem;
+  transition: background-color 350ms ease, border-color 350ms ease, color 350ms ease;
+}
+
+.umbral-menu-close:hover {
+  border-color: var(--umbral-text);
+  background: var(--umbral-text);
+  color: var(--umbral-bg);
+}
+
+.umbral-menu-close-label {
+  display: none;
+}
+
+.umbral-menu-layout {
+  margin-top: 2.75rem;
+}
+
+.umbral-menu-layout ol {
+  display: flex;
+  flex-direction: column;
+}
+
+.umbral-menu-layout li a,
+.umbral-menu-booking-item button {
+  display: flex;
+  width: 100%;
+  min-height: 4.5rem;
+  align-items: baseline;
+  gap: 0.875rem;
+  border: 0;
+  border-bottom: 1px solid rgb(232 225 212 / 10%);
+  background: transparent;
+  padding: 1rem 0;
+  color: var(--umbral-text);
+  font-family: var(--font-umbral-display), Georgia, serif;
+  font-size: clamp(2.15rem, 10vw, 2.5rem);
+  font-weight: 200;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-align: left;
+  transition: color 300ms ease, padding-left 450ms var(--umbral-ease);
+}
+
+.umbral-menu-layout li a > span,
+.umbral-menu-booking-item button > span {
+  color: var(--umbral-text-deep);
+  font-family: var(--font-umbral-sans), Arial, sans-serif;
+  font-size: 0.625rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+}
+
+.umbral-menu-layout li:first-child a > span {
+  color: var(--umbral-accent);
+}
+
+.umbral-menu-layout li a:hover,
+.umbral-menu-booking-item button:hover {
+  padding-left: 0.5rem;
+  color: var(--umbral-accent-hover);
+}
+
+.umbral-menu-booking-item {
+  display: none;
+}
+
+.umbral-menu-aside {
+  display: none;
+}
+
+.umbral-menu-mobile-actions {
+  display: flex;
+  margin-top: auto;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding-top: 2rem;
+}
+
+.umbral-menu-mobile-actions > button,
+.umbral-menu-mobile-whatsapp {
+  display: flex;
+  min-height: 3.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  border: 1px solid rgb(232 225 212 / 24%);
+  background: transparent;
+  color: var(--umbral-text);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.umbral-menu-mobile-whatsapp {
+  border-color: var(--umbral-accent);
+  background: var(--umbral-accent);
+  color: #140f0a !important;
+}
+
+.umbral-booking-sheet-dialog {
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.umbral-booking-sheet {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  height: min(42rem, calc(100dvh - max(1rem, env(safe-area-inset-top))));
+  max-height: calc(100dvh - max(1rem, env(safe-area-inset-top)));
+  flex-direction: column;
+  border-top: 1px solid rgb(232 225 212 / 24%);
+  background: var(--umbral-surface);
+  animation: umbral-sheet-in 500ms var(--umbral-ease) both;
+}
+
+.umbral-booking-sheet-dialog[data-closing="true"] .umbral-booking-sheet {
+  animation: umbral-sheet-out 500ms var(--umbral-ease) both;
+}
+
+@keyframes umbral-sheet-in {
+  from {
+    transform: translateY(112%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes umbral-sheet-out {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(112%);
+  }
+}
+
+.umbral-booking-sheet > header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem max(1.125rem, env(safe-area-inset-right)) 0 max(1.125rem, env(safe-area-inset-left));
+}
+
+.umbral-booking-sheet > header h2 {
+  color: var(--umbral-text-muted);
+  font-size: 0.625rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.umbral-booking-sheet > header button {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  place-items: center;
+  border: 1px solid rgb(232 225 212 / 24%);
+  background: transparent;
+  color: var(--umbral-text);
+  font-size: 1.125rem;
+}
+
+.umbral-booking-sheet-scroll {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.125rem max(1.125rem, env(safe-area-inset-right)) 1.5rem max(1.125rem, env(safe-area-inset-left));
+  scrollbar-color: #2e271f var(--umbral-surface);
+  scrollbar-width: thin;
+}
+
+.umbral-date-grid {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.umbral-date-grid[data-mobile="true"] {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.umbral-date-grid button {
+  min-width: 0;
+  height: 2.375rem;
+  border: 0;
+  background: rgb(232 225 212 / 6%);
+  color: var(--umbral-text);
+  font-size: 0.75rem;
+  transition: background-color 250ms ease, color 250ms ease;
+}
+
+.umbral-date-grid[data-mobile="true"] button {
+  height: 2.75rem;
+}
+
+.umbral-date-grid button:hover {
+  background: rgb(232 225 212 / 14%);
+}
+
+.umbral-date-grid button[data-range="true"] {
+  background: rgb(196 113 61 / 20%);
+}
+
+.umbral-date-grid button[data-selected="true"] {
+  background: var(--umbral-accent);
+  color: #140f0a;
+}
+
+.umbral-booking-room-options {
+  display: flex;
+  gap: 2px;
+}
+
+.umbral-booking-room-options[data-stacked="true"] {
+  margin-top: 1rem;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.umbral-booking-room-options button {
+  min-height: 2.75rem;
+  border: 0;
+  background: rgb(232 225 212 / 6%);
+  padding: 0.75rem 1.125rem;
+  color: var(--umbral-text-soft);
+  font-size: 0.75rem;
+  font-weight: 500;
+  transition: background-color 300ms ease, color 300ms ease;
+}
+
+.umbral-booking-room-options[data-stacked="true"] button {
+  display: flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.875rem 1rem;
+  text-align: left;
+}
+
+.umbral-booking-room-options button[data-selected="true"] {
+  background: var(--umbral-text);
+  color: var(--umbral-bg);
+}
+
+.umbral-booking-room-options small {
+  opacity: 0.64;
+  font-size: 0.6875rem;
+}
+
+.umbral-guest-stepper {
+  display: flex;
+  min-height: 3.125rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1rem;
+  border: 1px solid rgb(232 225 212 / 20%);
+  padding-left: 1rem;
+}
+
+.umbral-guest-stepper > span {
+  color: var(--umbral-text-soft);
+  font-size: 0.875rem;
+}
+
+.umbral-guest-stepper > div {
+  display: flex;
+  align-items: stretch;
+}
+
+.umbral-guest-stepper button,
+.umbral-guest-stepper output {
+  display: grid;
+  width: 3rem;
+  min-height: 3rem;
+  place-items: center;
+}
+
+.umbral-guest-stepper button {
+  border: 0;
+  border-left: 1px solid rgb(232 225 212 / 16%);
+  background: transparent;
+  color: var(--umbral-text);
+  font-size: 1rem;
+  transition: background-color 300ms ease;
+}
+
+.umbral-guest-stepper button:hover:not(:disabled) {
+  background: rgb(232 225 212 / 10%);
+}
+
+.umbral-guest-stepper output {
+  font-size: 0.9375rem;
+}
+
+.umbral-sheet-date-summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+  color: var(--umbral-text-muted);
+  font-size: 0.8125rem;
+}
+
+.umbral-sheet-date-summary strong {
+  color: var(--umbral-text);
+  font-weight: 400;
+}
+
+.umbral-booking-sheet > footer {
+  flex: none;
+  padding: 0 max(1.125rem, env(safe-area-inset-right)) calc(0.75rem + env(safe-area-inset-bottom)) max(1.125rem, env(safe-area-inset-left));
+  background: var(--umbral-surface);
+}
+
+.umbral-sheet-whatsapp {
+  display: flex;
+  min-height: 3.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  background: var(--umbral-text);
+  color: var(--umbral-bg) !important;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.umbral-booking-sheet > footer p {
+  margin-top: 0.75rem;
+  color: var(--umbral-text-deep);
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+[data-umbral-reveal][data-reveal-state="pending"] {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+[data-umbral-reveal][data-reveal-state="revealed"] {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 950ms var(--umbral-ease) var(--umbral-reveal-delay, 0ms),
+    transform 950ms var(--umbral-ease) var(--umbral-reveal-delay, 0ms);
+}
+
+.umbral-photo-reveal::after {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  background: var(--photo-cover, var(--umbral-bg));
+}
+
+.umbral-photo-reveal[data-reveal-state="pending"] {
+  opacity: 1;
+  transform: none;
+}
+
+.umbral-photo-reveal[data-reveal-state="pending"]::after {
+  transform: scaleY(1);
+}
+
+.umbral-photo-reveal[data-reveal-state="revealed"] {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+.umbral-photo-reveal[data-reveal-state="revealed"]::after {
+  transform: scaleY(0);
+  transition: transform 1.15s var(--umbral-ease) var(--umbral-reveal-delay, 0ms);
+}
+
+@media (max-width: 22.5rem) {
+  /* En pantallas muy estrechas la nota de fotografía se cruzaba con el bloque
+     editorial del hero: sube al primer tercio para mantener el aire. */
+  .umbral-photo-note {
+    top: 32%;
+    letter-spacing: 0.16em;
+  }
+
+  .umbral-hero-editorial {
+    gap: 1.125rem;
+    padding-right: 1.125rem;
+    padding-bottom: max(5.25rem, calc(1rem + env(safe-area-inset-bottom)));
+    padding-left: 1.125rem;
+  }
+
+  .umbral-hero-status {
+    font-size: 0.5rem;
+  }
+
+  .umbral-hero h1 {
+    font-size: clamp(2.25rem, 11.3vw, 2.55rem);
+  }
+
+  .umbral-hero-description {
+    font-size: 0.8125rem;
+    line-height: 1.55;
+  }
+
+  .umbral-date-grid[data-mobile="true"] {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .umbral-menu-layout li a,
+  .umbral-menu-booking-item button {
+    font-size: 2rem;
+  }
+
+  .umbral-room-list article {
+    gap: 0.625rem;
+  }
+
+  .umbral-room-list button {
+    min-width: 8.25rem;
+    padding-inline: 0.625rem;
+    font-size: 0.6875rem;
+  }
+}
+
+@media (min-width: 40rem) and (max-width: 56.249rem) {
+  .umbral-introduction dl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .umbral-property-mosaic {
+    grid-template-rows: 15rem 19rem;
+  }
+
+  .umbral-room-mobile-track > article {
+    width: min(22rem, 54vw);
+  }
+
+  .umbral-collection-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .umbral-collection-active {
+    grid-column: 1 / -1;
+  }
+
+  .umbral-final-cta .umbral-content-width > div {
+    width: auto;
+    flex-direction: row;
+  }
+}
+
+@media (min-width: 56.25rem) {
+  .umbral-header {
+    position: fixed;
+    inset: 2px 0 auto;
+    min-height: auto;
+    padding: 1.625rem max(1.5rem, 3.4vw);
+    border-color: transparent;
+    background: transparent;
+    backdrop-filter: blur(0);
+    transition: background-color 500ms ease, border-color 500ms ease,
+      backdrop-filter 500ms ease, padding 500ms ease;
+  }
+
+  .umbral-home[data-scrolled="true"] .umbral-header {
+    border-bottom-color: rgb(232 225 212 / 12%);
+    background: rgb(13 11 8 / 82%);
+    backdrop-filter: blur(14px);
+  }
+
+  .umbral-brand {
+    min-height: 1.5rem;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 1rem;
+    animation: umbral-rise 900ms var(--umbral-ease) both 950ms;
+  }
+
+  .umbral-brand > span {
+    font-size: 1.4375rem;
+  }
+
+  .umbral-brand small {
+    font-size: 0.5625rem;
+  }
+
+  .umbral-menu-button {
+    display: none;
+  }
+
+  .umbral-header-desktop {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    animation: umbral-rise 900ms var(--umbral-ease) both 1.05s;
+  }
+
+  .umbral-header-desktop nav ul {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .umbral-header-desktop nav a {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    padding: 0.625rem 0.875rem;
+    color: var(--umbral-text-soft);
+    font-size: 0.75rem;
+    font-weight: 500;
+    transition: background-color 350ms ease, color 350ms ease;
+  }
+
+  .umbral-header-desktop nav a:hover {
+    background: rgb(232 225 212 / 7%);
+    color: var(--umbral-text);
+  }
+
+  .umbral-header-divider {
+    width: 1px;
+    height: 1.375rem;
+    margin-inline: 0.75rem;
+    background: rgb(232 225 212 / 16%);
+  }
+
+  .umbral-header-whatsapp,
+  .umbral-index-button {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    border: 1px solid rgb(232 225 212 / 20%);
+    background: transparent;
+    padding: 0.6875rem 1rem;
+    color: var(--umbral-text);
+    font-size: 0.75rem;
+    font-weight: 500;
+    transition: background-color 350ms ease, border-color 350ms ease, color 350ms ease;
+  }
+
+  .umbral-header-whatsapp:hover,
+  .umbral-index-button:hover {
+    border-color: var(--umbral-text);
+    background: var(--umbral-text);
+    color: var(--umbral-bg);
+  }
+
+  .umbral-index-button {
+    margin-left: 0.25rem;
+  }
+
+  .umbral-menu-glyph {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .umbral-menu-glyph i {
+    display: block;
+    width: 0.9375rem;
+    height: 1px;
+    background: currentcolor;
+  }
+
+  .umbral-hero {
+    height: 100svh;
+    min-height: 37.5rem;
+    max-height: none;
+  }
+
+  .umbral-hero-media {
+    top: -16%;
+    height: 134%;
+  }
+
+  .umbral-hero-media img {
+    filter: saturate(0.62) contrast(1.1) sepia(0.17) brightness(0.5);
+  }
+
+  .umbral-photo-note {
+    font-size: 0.625rem;
+  }
+
+  .umbral-hero-editorial {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: clamp(1.5rem, 5vw, 4.5rem);
+    padding: 0 var(--umbral-gutter) clamp(1.625rem, 3vw, 2.75rem);
+  }
+
+  .umbral-hero-title-block {
+    max-width: 51.25rem;
+  }
+
+  .umbral-hero-status {
+    font-size: 0.625rem;
+  }
+
+  .umbral-hero h1 {
+    max-width: none;
+    font-size: clamp(4rem, 6.4vw, 6rem);
+    line-height: 1;
+  }
+
+  .umbral-hero-description {
+    flex: none;
+    margin-bottom: 0.625rem;
+    font-size: clamp(0.875rem, 1.05vw, 1rem);
+    line-height: 1.75;
+  }
+
+  .umbral-booking-dock {
+    position: relative;
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    border-top: 1px solid rgb(232 225 212 / 16%);
+    background: rgb(13 11 8 / 78%);
+    backdrop-filter: blur(14px);
+    animation: umbral-rise 1s var(--umbral-ease) both 1.1s;
+  }
+
+  .umbral-dock-row {
+    display: grid;
+    height: 4.75rem;
+    grid-template-columns:
+      minmax(6.25rem, 0.36fr)
+      minmax(16.25rem, 1.5fr)
+      minmax(10.75rem, 0.64fr)
+      minmax(6.25rem, 0.34fr)
+      minmax(12rem, 0.72fr);
+  }
+
+  .umbral-dock-label,
+  .umbral-dock-field,
+  .umbral-dock-primary {
+    min-width: 0;
+    border: 0;
+    border-right: 1px solid rgb(232 225 212 / 12%);
+  }
+
+  .umbral-dock-label {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding-inline: clamp(1.25rem, 2.4vw, 2.125rem);
+    color: var(--umbral-text-muted);
+    font-size: 0.625rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .umbral-dock-label i {
+    display: block;
+    width: 0.875rem;
+    height: 1px;
+    background: var(--umbral-accent);
+  }
+
+  .umbral-dock-field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.875rem;
+    background: transparent;
+    padding-inline: clamp(1.25rem, 2.4vw, 2rem);
+    color: var(--umbral-text);
+    text-align: left;
+    transition: background-color 350ms ease;
+  }
+
+  .umbral-dock-field:hover {
+    background: rgb(232 225 212 / 6%);
+  }
+
+  .umbral-dock-field strong {
+    min-width: 0;
+    overflow: hidden;
+    font-family: var(--font-umbral-display), Georgia, serif;
+    font-size: clamp(0.9375rem, 1.2vw, 1.0625rem);
+    font-weight: 400;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .umbral-dock-field small {
+    flex: none;
+    color: var(--umbral-text-deep);
+    font-size: 0.625rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .umbral-dock-primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    background: var(--umbral-accent);
+    padding-inline: 1rem;
+    color: #140f0a !important;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    transition: background-color 350ms ease, color 350ms ease;
+  }
+
+  .umbral-dock-primary:hover {
+    background: var(--umbral-text);
+    color: var(--umbral-bg) !important;
+  }
+
+  .umbral-dock-expansion {
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 620ms var(--umbral-ease), opacity 450ms ease;
+  }
+
+  .umbral-booking-dock[data-open="true"] .umbral-dock-expansion {
+    max-height: 25rem;
+    opacity: 1;
+  }
+
+  .umbral-dock-panel {
+    display: grid;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(17rem, 20rem);
+    gap: clamp(1.75rem, 3.4vw, 3.375rem);
+    border-top: 1px solid rgb(232 225 212 / 12%);
+    padding: 1.875rem clamp(1.375rem, 2.4vw, 2.125rem) 2.125rem;
+  }
+
+  .umbral-dock-calendar-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .umbral-dock-calendar-heading > span {
+    color: var(--umbral-text-muted);
+    font-size: 0.625rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .umbral-dock-calendar-heading > div {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .umbral-dock-calendar-heading > div > span,
+  .umbral-dock-calendar-heading button {
+    color: var(--umbral-text-deep);
+    font-size: 0.75rem;
+  }
+
+  .umbral-dock-calendar-heading button {
+    min-height: 2.75rem;
+    border: 1px solid rgb(232 225 212 / 16%);
+    background: transparent;
+    padding-inline: 0.875rem;
+    transition: background-color 300ms ease, border-color 300ms ease, color 300ms ease;
+  }
+
+  .umbral-dock-calendar-heading button:hover {
+    border-color: var(--umbral-text);
+    background: var(--umbral-text);
+    color: var(--umbral-bg);
+  }
+
+  .umbral-dock-calendar .umbral-date-grid {
+    margin-top: 1rem;
+  }
+
+  .umbral-dock-options {
+    display: flex;
+    align-items: center;
+    gap: 1.125rem;
+    margin-top: 1.375rem;
+  }
+
+  .umbral-dock-options .umbral-guest-stepper {
+    min-height: 2.375rem;
+    margin-top: 0;
+    padding-left: 0;
+  }
+
+  .umbral-dock-options .umbral-guest-stepper > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .umbral-dock-options .umbral-guest-stepper button,
+  .umbral-dock-options .umbral-guest-stepper output {
+    width: 2.375rem;
+    min-height: 2.375rem;
+  }
+
+  .umbral-dock-summary {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.375rem;
+    border-left: 1px solid rgb(232 225 212 / 12%);
+    padding-left: clamp(1.5rem, 2.4vw, 2.125rem);
+  }
+
+  .umbral-booking-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8125rem;
+  }
+
+  .umbral-booking-summary > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.8125rem;
+  }
+
+  .umbral-booking-summary dt {
+    color: var(--umbral-text-muted);
+  }
+
+  .umbral-booking-summary dd {
+    text-align: right;
+  }
+
+  .umbral-booking-whatsapp {
+    display: flex;
+    min-height: 2.875rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.625rem;
+    background: var(--umbral-text);
+    padding: 0.875rem 1.25rem;
+    color: var(--umbral-bg) !important;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    transition: background-color 350ms ease, color 350ms ease;
+  }
+
+  .umbral-booking-whatsapp:hover {
+    background: var(--umbral-accent);
+    color: #140f0a !important;
+  }
+
+  .umbral-dock-summary > div > p {
+    margin-top: 0.75rem;
+    color: var(--umbral-text-deep);
+    font-size: 0.6875rem;
+    line-height: 1.6;
+  }
+
+  .umbral-introduction dl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.25rem, 2.4vw, 2.5rem);
+  }
+
+  .umbral-property-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+  }
+
+  .umbral-property-mosaic {
+    grid-template-rows: clamp(9.375rem, 17vw, 13.75rem) clamp(11.875rem, 21vw, 17.5rem);
+  }
+
+  .umbral-rooms-heading > span {
+    display: inline;
+    color: var(--umbral-text-deep);
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .umbral-room-mobile-track {
+    display: none;
+  }
+
+  .umbral-room-panels {
+    display: flex;
+    height: clamp(26.25rem, 46vw, 35rem);
+    border-top: 1px solid rgb(232 225 212 / 10%);
+  }
+
+  .umbral-room-panel {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    flex: 1;
+    border-right: 1px solid rgb(232 225 212 / 10%);
+    transition: flex 650ms var(--umbral-ease);
+  }
+
+  .umbral-room-panel:last-child {
+    border-right: 0;
+  }
+
+  .umbral-room-panel[data-active="true"],
+  .umbral-room-panel:focus-within {
+    flex: 1.85;
+  }
+
+  .umbral-room-panel > button {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    overflow: hidden;
+    border: 0;
+    background: #17130e;
+    color: var(--umbral-text);
+    text-align: left;
+  }
+
+  .umbral-room-panel img {
+    filter: saturate(0.56) contrast(1.1) sepia(0.18) brightness(0.48);
+  }
+
+  .umbral-room-panel[data-active="true"] img,
+  .umbral-room-panel:focus-within img {
+    filter: saturate(0.72) contrast(1.08) sepia(0.13) brightness(0.58);
+    transform: scale(1.025);
+  }
+
+  .umbral-room-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgb(13 11 8 / 10%) 30%, rgb(13 11 8 / 90%) 100%);
+    opacity: 0.82;
+    transition: opacity 500ms ease;
+  }
+
+  .umbral-room-panel[data-active="true"] .umbral-room-scrim,
+  .umbral-room-panel:focus-within .umbral-room-scrim {
+    opacity: 1;
+  }
+
+  .umbral-room-panel-copy {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.25rem, 2.4vw, 2.125rem);
+  }
+
+  .umbral-room-panel-copy > small {
+    color: var(--umbral-accent);
+    font-family: var(--font-umbral-sans), Arial, sans-serif;
+    font-size: 0.625rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .umbral-room-panel-copy > strong {
+    margin-top: 0.875rem;
+    font-family: var(--font-umbral-display), Georgia, serif;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+  }
+
+  .umbral-room-panel-action {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    margin-top: 0.875rem;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 450ms ease, transform 450ms var(--umbral-ease);
+  }
+
+  .umbral-room-panel[data-active="true"] .umbral-room-panel-action,
+  .umbral-room-panel:focus-within .umbral-room-panel-action {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .umbral-room-panel-action > span:first-child {
+    color: var(--umbral-text-muted);
+    font-size: 0.75rem;
+  }
+
+  .umbral-room-panel-action > span:last-child {
+    border: 1px solid rgb(232 225 212 / 30%);
+    padding: 0.6875rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .umbral-room-list article {
+    grid-template-columns: 2.5rem minmax(0, 1fr) 12.5rem 11.875rem;
+  }
+
+  .umbral-room-list article > span,
+  .umbral-room-list article > p {
+    display: block;
+  }
+
+  .umbral-room-list article > span {
+    color: var(--umbral-accent);
+    font-size: 0.6875rem;
+  }
+
+  .umbral-room-list article > p {
+    color: var(--umbral-text-muted);
+    font-size: 0.8125rem;
+  }
+
+  .umbral-room-list button {
+    justify-self: end;
+    min-width: 9.125rem;
+  }
+
+  .umbral-experience-copy {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.875rem;
+  }
+
+  .umbral-collection-heading {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: clamp(1.5rem, 4vw, 3.75rem);
+  }
+
+  .umbral-collection-heading > p {
+    margin-bottom: 0.375rem;
+  }
+
+  .umbral-collection-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .umbral-final-cta .umbral-content-width {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: clamp(1.75rem, 4vw, 3.75rem);
+  }
+
+  .umbral-final-cta .umbral-content-width > div {
+    width: auto;
+    flex-direction: row;
+  }
+
+  .umbral-footer {
+    padding-bottom: clamp(4rem, 7vw, 5rem);
+  }
+
+  .umbral-footer .umbral-content-width {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.75rem;
+  }
+
+  .umbral-mobile-actions {
+    display: none;
+  }
+
+  .umbral-floating-whatsapp {
+    position: fixed;
+    z-index: 45;
+    right: clamp(1.125rem, 2vw, 2rem);
+    bottom: clamp(1.125rem, 2vw, 2rem);
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.6875rem;
+    border: 1px solid rgb(232 225 212 / 22%);
+    background: rgb(13 11 8 / 84%);
+    padding: 0.875rem 1.125rem;
+    color: var(--umbral-text);
+    font-size: 0.75rem;
+    font-weight: 500;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+    backdrop-filter: blur(12px);
+    transition: opacity 500ms ease, transform 550ms var(--umbral-ease),
+      background-color 350ms ease, border-color 350ms ease, color 350ms ease;
+  }
+
+  .umbral-home[data-past-hero="true"] .umbral-floating-whatsapp {
+    pointer-events: auto;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .umbral-floating-whatsapp:hover {
+    border-color: var(--umbral-text);
+    background: var(--umbral-text);
+    color: var(--umbral-bg);
+  }
+
+  .umbral-menu-inner {
+    padding: clamp(1.25rem, 2.6vw, 2.125rem) var(--umbral-gutter) clamp(1.875rem, 3.4vw, 3rem);
+  }
+
+  .umbral-menu-topline h2 {
+    font-size: 1.4375rem;
+  }
+
+  .umbral-menu-close {
+    width: auto;
+    padding-inline: 1.125rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .umbral-menu-close-label {
+    display: inline;
+  }
+
+  .umbral-menu-layout {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(18.75rem, 1fr));
+    align-items: center;
+    gap: clamp(1.875rem, 5vw, 5rem);
+    margin: auto 0;
+    padding-block: 2rem;
+  }
+
+  .umbral-menu-layout li a,
+  .umbral-menu-booking-item button {
+    min-height: auto;
+    gap: 1.125rem;
+    padding: 0.875rem 0;
+    font-size: clamp(2.125rem, 4.4vw, 3.625rem);
+    line-height: 1.1;
+  }
+
+  .umbral-menu-booking-item {
+    display: block;
+  }
+
+  .umbral-menu-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 1.125rem;
+  }
+
+  .umbral-menu-image {
+    position: relative;
+    height: clamp(12.5rem, 24vw, 18.75rem);
+    overflow: hidden;
+    background: #17130e;
+  }
+
+  .umbral-menu-image img {
+    filter: saturate(0.58) contrast(1.08) sepia(0.18) brightness(0.5);
+  }
+
+  .umbral-menu-image > span {
+    position: absolute;
+    z-index: 2;
+    bottom: 1rem;
+    left: 1rem;
+    color: var(--umbral-text-muted);
+    font-size: 0.5625rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .umbral-menu-property {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.25rem;
+    border-top: 1px solid rgb(232 225 212 / 12%);
+    padding-top: 1rem;
+    color: var(--umbral-text-muted);
+    font-size: 0.75rem;
+  }
+
+  .umbral-menu-property > span:last-child {
+    color: var(--umbral-accent);
+  }
+
+  .umbral-menu-whatsapp {
+    display: flex;
+    min-height: 3.125rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.625rem;
+    border: 1px solid rgb(232 225 212 / 24%);
+    padding: 1rem 1.25rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    transition: background-color 350ms ease, border-color 350ms ease, color 350ms ease;
+  }
+
+  .umbral-menu-whatsapp:hover {
+    border-color: var(--umbral-text);
+    background: var(--umbral-text);
+    color: var(--umbral-bg);
+  }
+
+  .umbral-menu-mobile-actions {
+    display: none;
+  }
+
+  .umbral-booking-sheet-dialog {
+    display: none;
+  }
+}
+
+@media (min-width: 56.25rem) and (max-width: 67.5rem) {
+  .umbral-brand small {
+    display: none;
+  }
+
+  .umbral-header-desktop nav a {
+    padding-inline: 0.625rem;
+  }
+
+  .umbral-header-divider {
+    margin-inline: 0.375rem;
+  }
+
+  .umbral-dock-field {
+    padding-inline: 1.125rem;
+  }
+
+  .umbral-dock-field small {
+    display: none;
+  }
+
+  .umbral-dock-panel {
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    gap: 1.5rem;
+  }
+}
+
+@media (min-width: 56.25rem) and (max-height: 45rem) {
+  .umbral-header {
+    padding-block: 1rem;
+  }
+
+  .umbral-hero-editorial {
+    padding-bottom: 1.25rem;
+  }
+
+  .umbral-hero h1 {
+    font-size: clamp(3.5rem, 6vw, 5rem);
+  }
+
+  .umbral-dock-panel {
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .umbral-dock-options {
+    margin-top: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .umbral-home *,
+  .umbral-home *::before,
+  .umbral-home *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .umbral-entry-veil {
+    transform: scaleY(0) !important;
+  }
+
+  .umbral-title-line > span,
+  .umbral-brand,
+  .umbral-header-desktop,
+  .umbral-booking-dock,
+  .umbral-hero-status,
+  .umbral-hero-description,
+  .umbral-photo-note,
+  [data-umbral-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .umbral-whatsapp-signal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

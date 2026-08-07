@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./umbral.css";
 
 :root {
   --background: #f5f1e8;
