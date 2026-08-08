@@ -1,44 +1,238 @@
 # Stay Flow
 
-Experiencia pública y fundación administrativa para una colección de hostales preparada para evolucionar de una sede a una organización multisede.
+**Plataforma web en desarrollo para presentar y gestionar una colección de hostales con identidad propia.**
 
-## Estado
+Stay Flow es un proyecto real desarrollado para un negocio de alojamientos que busca crecer desde una primera propiedad hacia una colección de sedes.
 
-Esta fase usa únicamente datos simulados. No incluye Supabase, autenticación, reservas reales, pagos ni sincronización con terceros.
+La plataforma está pensada para mostrar primero la identidad de la empresa y luego cada propiedad, evitando que la experiencia se sienta como un marketplace genérico.
 
-El nombre **Casa Raíz**, la ubicación, las imágenes, las cifras y las tarifas son provisionales y están pendientes de confirmar con la cliente.
+> **Estado actual:** proyecto en etapa temprana. La experiencia pública y la base administrativa existen con datos simulados. Aún no incluye reservas reales, autenticación, pagos ni persistencia en base de datos.
 
-## Stack
+---
 
-- Next.js 16 con App Router
-- React 19
-- TypeScript estricto
-- Tailwind CSS 4 y variables CSS
-- Vitest y Testing Library
-- Playwright
-- npm
+## Origen del proyecto
 
-## Rutas
+Stay Flow nació a partir de una necesidad real de una emprendedora que compra propiedades y las transforma en hostales.
 
-| Ruta | Descripción |
+La idea inicial fue crear una plataforma propia que le permitiera presentar su negocio, mostrar sus sedes y preparar una base para una futura operación multisede.
+
+El proyecto se encuentra todavía en una fase de definición visual, de producto y arquitectura, por lo que varios nombres, imágenes, tarifas, ubicaciones y datos utilizados actualmente son provisionales.
+
+---
+
+## Objetivo
+
+La plataforma busca permitir que una persona pueda:
+
+1. conocer la empresa y su propuesta;
+2. explorar las diferentes sedes;
+3. consultar información de una propiedad;
+4. iniciar una consulta de estancia;
+5. continuar la conversación por WhatsApp.
+
+A futuro, la misma base podrá evolucionar hacia:
+
+- disponibilidad real;
+- solicitudes persistentes;
+- inventario de habitaciones;
+- reservas;
+- operación administrativa multisede.
+
+Estas funciones futuras todavía no forman parte de la implementación actual.
+
+---
+
+## Principios del producto
+
+Stay Flow parte de varias decisiones de producto:
+
+- la empresa se presenta antes que el inventario;
+- cada sede conserva identidad propia;
+- la experiencia no debe parecer un marketplace;
+- las acciones de disponibilidad representan una consulta, no una reserva confirmada;
+- los datos no confirmados permanecen identificados como provisionales;
+- la arquitectura debe permitir incorporar persistencia y operación real sin rehacer completamente la experiencia pública.
+
+---
+
+## Stack técnico
+
+| Área | Tecnologías |
 | --- | --- |
-| `/` | Presentación editorial de la empresa y la colección |
-| `/sedes` | Índice de sedes activas y próximas aperturas |
-| `/sedes/[slug]` | Detalle editorial de una sede |
-| `/reservar` | Consulta provisional de estancia |
-| `/contacto` | Canales demostrativos, consulta y aviso de datos |
-| `/admin` | Dashboard operativo provisional |
+| Framework | Next.js 16 |
+| Frontend | React 19 |
+| Lenguaje | TypeScript |
+| Estilos | Tailwind CSS 4 |
+| Arquitectura web | App Router |
+| Testing | Vitest, Testing Library |
+| E2E | Playwright |
+| Calidad | ESLint, TypeScript strict |
+| Gestión de paquetes | npm |
+| Control de versiones | Git, GitHub |
 
-## Desarrollo
+---
 
-```bash
-npm install
-npm run dev
+## Arquitectura actual
+
+Stay Flow utiliza Next.js con App Router.
+
+```text
+src/
+├── app/
+├── components/
+├── lib/
+├── mocks/
+├── styles/
+└── types/
+
+docs/
+e2e/
 ```
 
-Abrir `http://localhost:3000`.
+### `src/app`
 
-## Verificación
+Contiene rutas, layouts y composición principal de la aplicación.
+
+### `src/components`
+
+Agrupa componentes públicos, administrativos, de consulta y UI.
+
+### `src/lib`
+
+Contiene utilidades y límites de infraestructura.
+
+### `src/mocks`
+
+Centraliza datos e información provisional utilizados durante esta etapa.
+
+### `src/styles`
+
+Contiene tokens visuales y estilos globales.
+
+### `src/types`
+
+Contratos TypeScript compartidos.
+
+### `docs`
+
+Mantiene documentación viva de producto, arquitectura y decisiones.
+
+### `e2e`
+
+Contiene pruebas funcionales y responsive mediante Playwright.
+
+---
+
+## Enfoque con Next.js
+
+El proyecto utiliza:
+
+- App Router;
+- Server Components por defecto;
+- Client Components únicamente cuando se necesita interacción;
+- rutas dinámicas para las sedes;
+- TypeScript en modo estricto.
+
+La intención es mantener una base sencilla y escalable antes de incorporar infraestructura adicional.
+
+---
+
+## Rutas actuales
+
+| Ruta | Función |
+| --- | --- |
+| `/` | Presentación de la empresa y la colección |
+| `/sedes` | Índice de sedes |
+| `/sedes/[slug]` | Detalle de una sede |
+| `/reservar` | Consulta provisional de estancia |
+| `/contacto` | Canales de contacto y consulta |
+| `/admin` | Base administrativa provisional |
+
+---
+
+## Consulta por WhatsApp
+
+En esta fase no existe un motor de reservas.
+
+El formulario:
+
+- valida los datos ingresados;
+- estructura la información de la consulta;
+- prepara un mensaje;
+- abre WhatsApp para continuar la conversación.
+
+La consulta no se almacena actualmente en una base de datos.
+
+---
+
+## Datos simulados
+
+La aplicación utiliza mocks para mantener aislada la información provisional.
+
+Actualmente pueden ser provisionales:
+
+- nombre de la empresa;
+- nombres de sedes;
+- ubicación;
+- fotografías;
+- moneda;
+- tarifas;
+- inventario;
+- políticas;
+- datos de contacto.
+
+Esta decisión evita convertir información de demostración en datos aparentemente reales.
+
+---
+
+## Estado de infraestructura
+
+En esta etapa no se han incorporado:
+
+- Supabase;
+- base de datos;
+- autenticación;
+- pagos;
+- reservas persistentes;
+- sincronización con terceros.
+
+La prioridad actual es cerrar producto, experiencia visual y flujo antes de definir la infraestructura productiva.
+
+---
+
+## Testing
+
+El proyecto incluye pruebas unitarias, de componentes y E2E.
+
+Ejecutar pruebas:
+
+```bash
+npm test
+```
+
+Modo watch:
+
+```bash
+npm run test:watch
+```
+
+Pruebas E2E:
+
+```bash
+npm run test:e2e
+```
+
+Playwright puede requerir la instalación previa de Chromium:
+
+```bash
+npx playwright install chromium
+```
+
+---
+
+## Calidad y verificación
+
+El proyecto dispone de scripts para:
 
 ```bash
 npm run lint
@@ -48,27 +242,144 @@ npm run build
 npm run test:e2e
 ```
 
-Playwright inicia el servidor de desarrollo automáticamente. La primera ejecución requiere instalar Chromium con `npx playwright install chromium`.
+Esto permite revisar:
 
-## Estructura
+- linting;
+- tipos;
+- pruebas;
+- build;
+- comportamiento funcional.
 
-```text
-src/app            Rutas y layouts
-src/components     Componentes públicos, administrativos, booking y UI
-src/lib            Utilidades y límites de infraestructura
-src/mocks          Todo el contenido y datos de demostración
-src/styles         Tokens y estilos globales
-src/types          Contratos compartidos
-docs               Documentación viva de producto y arquitectura
-e2e                Pruebas funcionales y responsive
+---
+
+## Desarrollo local
+
+Instalar dependencias:
+
+```bash
+npm install
 ```
 
-Las features de dominio se crearán cuando exista lógica real que ubicar en ellas; no se mantienen directorios vacíos.
+Ejecutar en desarrollo:
 
-## Imágenes
+```bash
+npm run dev
+```
 
-Las URLs de demostración están centralizadas en `src/mocks/company.ts` y `src/mocks/properties.ts`; el host permitido se declara en `next.config.ts`. Deben sustituirse por activos aprobados antes de producción.
+Abrir:
+
+```text
+http://localhost:3000
+```
+
+Generar build:
+
+```bash
+npm run build
+```
+
+Ejecutar build:
+
+```bash
+npm start
+```
+
+---
+
+## Diseño y experiencia
+
+La interfaz se encuentra todavía en proceso de definición.
+
+La dirección actual trabaja una experiencia editorial y responsive con atención a:
+
+- jerarquía visual;
+- navegación;
+- identidad de cada sede;
+- experiencia móvil;
+- accesibilidad;
+- estados de interacción;
+- animaciones moderadas;
+- `prefers-reduced-motion`.
+
+El diseño está planteado para funcionar desde 320 px y contempla navegación por teclado, foco visible y objetivos táctiles adecuados.
+
+---
 
 ## Documentación
 
-Comenzar por `PRODUCT.md`, `DESIGN.md`, `docs/PRODUCT_BRIEF.md`, `docs/BUSINESS_RULES.md`, `docs/INFORMATION_ARCHITECTURE.md` y `docs/DECISIONS.md`.
+Stay Flow mantiene documentación separada para decisiones de producto y diseño.
+
+### Producto
+
+[`PRODUCT.md`](PRODUCT.md)
+
+Describe usuarios, propósito, posicionamiento, capacidades, restricciones y principios.
+
+### Diseño
+
+[`DESIGN.md`](DESIGN.md)
+
+Documenta la dirección visual y reglas de interfaz.
+
+### Documentación complementaria
+
+Dentro de `docs/` se mantienen archivos como:
+
+```text
+PRODUCT_BRIEF.md
+BUSINESS_RULES.md
+INFORMATION_ARCHITECTURE.md
+DECISIONS.md
+```
+
+Estos documentos ayudan a conservar decisiones de negocio y arquitectura antes de que el proyecto crezca.
+
+---
+
+## Estado del proyecto
+
+### Implementado actualmente
+
+- experiencia pública;
+- home;
+- índice de sedes;
+- detalle dinámico por sede;
+- consulta provisional;
+- contacto;
+- base administrativa;
+- diseño responsive;
+- TypeScript estricto;
+- pruebas unitarias y de componentes;
+- pruebas E2E;
+- documentación de producto y diseño.
+
+### Pendiente
+
+- identidad visual definitiva;
+- datos reales aprobados por la clienta;
+- fotografías reales;
+- persistencia;
+- autenticación;
+- base de datos;
+- disponibilidad real;
+- reservas;
+- operación administrativa completa;
+- despliegue productivo;
+- dominio final.
+
+---
+
+## Sobre el proyecto
+
+Stay Flow es uno de mis proyectos más recientes y también mi primera experiencia construyendo un producto con Next.js.
+
+El proyecto nació directamente de una necesidad de negocio y actualmente se desarrolla de forma progresiva, priorizando primero la definición del producto y la experiencia antes de incorporar infraestructura que todavía no es necesaria.
+
+**Desarrollado por Jose Carlos Nieves Iguaran.**
+
+---
+
+## Autor
+
+**Jose Carlos Nieves Iguaran**  
+Estudiante de Análisis y Desarrollo de Software - SENA

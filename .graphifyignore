@@ -1,0 +1,19 @@
+# Dependencias y build
+node_modules/
+.next/
+playwright-report/
+test-results/
+artifacts/
+
+# Skills de agentes: útiles para Claude, pero no forman parte de la arquitectura de stay_flow
+.agents/
+.claude/
+
+# Referencias históricas de diseño
+docs/design-references/
+
+# Artefactos y archivos binarios
+public/*.svg
+
+# Git
+.git/
