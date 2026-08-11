@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Manrope } from "next/font/google";
+import { Fraunces, Inter, Manrope } from "next/font/google";
 
 import "@/styles/globals.css";
 
@@ -11,6 +11,12 @@ const fraunces = Fraunces({
 
 const manrope = Manrope({
   variable: "--font-manrope",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
 });
@@ -30,7 +36,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={`${fraunces.variable} ${manrope.variable}`}>
+    <html lang="es" className={`${fraunces.variable} ${inter.variable} ${manrope.variable}`}>
       <body>{children}</body>
     </html>
   );

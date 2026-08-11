@@ -76,8 +76,9 @@ export function PublicChrome({
   const bookingDialogRef = useRef<HTMLDialogElement>(null);
   const menuDialogRef = useRef<HTMLDialogElement>(null);
   const isBookingRoute = pathname === "/reservar";
-  const isUmbralHome = pathname === "/";
-  const usesSharedChrome = !isBookingRoute && !isUmbralHome;
+  const usesCasaRaizChrome =
+    pathname === "/" || pathname === "/solicitar-estancia" || pathname.startsWith("/casas/");
+  const usesSharedChrome = !isBookingRoute && !usesCasaRaizChrome;
 
   const closePanel = () => {
     setBookingOpen(false);

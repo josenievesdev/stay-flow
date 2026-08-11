@@ -1,60 +1,57 @@
 ---
-name: "Casa Raíz · Umbral Home"
-description: "Sistema oscuro, cálido y editorial aprobado exclusivamente para la página principal."
+name: "Casa Raíz · El Registro"
+description: "Sistema visual y de producto oficial derivado de la propuesta Pen."
+authority: "design/casa-raiz-product.pen"
 colors:
-  background: "#0D0B08"
-  surface: "#100D09"
-  overlay: "#0B0906"
-  text: "#E8E1D4"
-  textMuted: "#A79C8C"
-  accent: "#C4713D"
-  whatsapp: "#1F7A45"
+  background: "#F2EEE6"
+  surface: "#F8F6F1"
+  surfaceMuted: "#E8E2D6"
+  text: "#16150F"
+  textMuted: "#6E685A"
+  border: "#D5CDBC"
+  accent: "#B8502E"
+  sidebar: "#16150F"
 typography:
-  display: "Newsreader 200–400"
-  functional: "Instrument Sans 400–500"
+  brand: "Fraunces variable"
+  ui: "Inter variable"
 geometry:
-  radius: "2px"
+  radius: "0px; pills only for compact statuses"
   line: "1px"
-  contentMax: "1180px"
-  breakpoint: "900px"
+  publicMax: "1440px"
+  adminSidebar: "264px"
 ---
 
-# Casa Raíz · Umbral
+# Casa Raíz · El Registro
 
 ## Authority
 
-`docs/design-references/claude_umbral/extracted/Umbral - Página principal.dc.html` is the sole visual authority for `/`. `Umbral - export.dc.html` and `support.js` only clarify structure, state, and motion. Stitch remains historical context and does not contribute visual decisions to this surface.
+The Casa Raíz Pen product file is the official visual and product authority. Umbral and Stitch are historical references only and must not contribute runtime decisions to migrated surfaces. The repository currently contains the supplied Pen under a provisional filename; it remains unmodified until it can be normalized safely.
 
-## Scope
+## Product Mechanism
 
-- Umbral currently applies only to `/`.
-- `/sedes`, `/sedes/[slug]`, `/reservar`, `/contacto`, and `/admin` keep their existing implementation until separate work is approved.
-- The home owns its header, index, booking dock, mobile sheet, fixed actions, and footer.
-- The index and date consultation are UI states, never routes.
+Every property receives a permanent, zero-padded registry number: `001`, `002`, `003`, and onward. Numbers are never reused. The public collection and administrative console share the same property identity and lifecycle: detected, under study, negotiation, renovation, and open.
 
 ## Visual Grammar
 
-- Near-black warm fields alternate between `#0D0B08` and `#100D09`.
-- Cream typography, terracotta conversion, and a small green WhatsApp signal carry hierarchy.
-- Newsreader supplies thin editorial display type; Instrument Sans handles navigation, data, and controls.
-- Borders are 1 px, corners are 2 px, and controls stay rectangular.
-- Photography is full-bleed, darkened, desaturated, and warmed; no card shadows or glossy effects.
-- The 900 px breakpoint switches composition rather than compressing desktop.
+- Warm light fields, dark ink, fine rules, restrained terracotta, and an approved near-black administrative sidebar.
+- Fraunces carries brand statements and registry numbers; Inter carries navigation, controls, operational data, and body copy.
+- Controls are rectangular, borders are one pixel, and shadows are reserved for temporary overlays.
+- Registry numbers, status language, and row structures communicate product state rather than decorate the page.
+- Public pages are spacious and narrative; the console is denser and task-oriented while sharing tokens and status semantics.
+- Mobile recomposes reading order and navigation. It is not a mechanically compressed desktop canvas.
 
-## Motion Contract
+## Semantic Tokens
 
-- Hero veil, split-line title reveal, widening status, and delayed brand/navigation entry form one opening sequence.
-- The desktop header changes depth after scrolling; progress follows the document.
-- Reveals use staggered vertical movement and top-down photographic masks.
-- The desktop booking bar expands vertically inside the hero; the mobile query rises as a bottom sheet.
-- Desktop room panels expand on hover and keyboard focus; mobile rooms use horizontal scroll snap.
-- WhatsApp uses a restrained square pulse.
-- `prefers-reduced-motion` leaves every element in its final visible state and removes parallax and nonessential transitions.
+All migrated components consume `--cr-*` variables. Raw Pen palette names such as bone, clay, and moss are translation inputs, never component APIs. Palette changes must be possible without editing component markup.
 
 ## Product Truth
 
-Brand, property, location, rates, photography, and WhatsApp are provisional. Consultation starts a conversation and never confirms availability or a reservation. No city, price, review, service, bed type, inventory count, or architectural history may be invented.
+Only property `001` represents the active founding property concept. Its location, rates, capacities, rooms, services, photography, and operational details remain provisional. Properties `002` onward and all people, metrics, dates, prices, reservations, and operational states in the console are explicitly demonstrative mocks.
 
 ## Accessibility Floor
 
-Use semantic controls, visible focus, 44 px touch targets, native modal dialogs, focus trapping, Escape, focus restoration, background scroll lock, internal sheet scrolling, safe areas, compensated anchors, and a complete reduced-motion variant.
+Target WCAG 2.2 AA, semantic landmarks, visible focus, keyboard navigation, real labels, status text in addition to color, touch targets of at least 44 pixels, usable layouts from 320 pixels, and a complete `prefers-reduced-motion` path.
+
+## Migration Scope
+
+Phase 1 completes the public collection at `/`, prepares `/casas/[slug]` and `/solicitar-estancia`, and establishes the administrative shell. Detailed property, stay-request, and console A1-A5 experiences remain phase 2 work.
