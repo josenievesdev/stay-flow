@@ -23,11 +23,11 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "Casa Raíz | Hostales con historia",
+    default: "Casa Raíz | El registro",
     template: "%s | Casa Raíz",
   },
   description:
-    "Sitio demostrativo de una colección de hostales cálidos, locales y contemporáneos.",
+    "Colección demostrativa de casas numeradas con identidad permanente dentro de El registro.",
 };
 
 export default function RootLayout({
@@ -36,7 +36,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={`${fraunces.variable} ${inter.variable} ${manrope.variable}`}>
+    <html
+      className={`${fraunces.variable} ${inter.variable} ${manrope.variable}`}
+      data-scroll-behavior="smooth"
+      lang="es"
+    >
       <body>{children}</body>
     </html>
   );

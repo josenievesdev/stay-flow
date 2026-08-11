@@ -1,136 +1,107 @@
 # Information Architecture
 
-**Estado:** Arquitectura inicial  
-**Última actualización:** 2026-08-02
+**Estado:** Foundation Pen · Fase 1
+
+**Última actualización:** 2026-08-11
 
 ## Principios
 
-1. Separar experiencia pública y operación administrativa sin duplicar identidad visual.
-2. Mantener el App Router enfocado en rutas y los componentes fuera de `app`.
-3. Separar datos simulados, tipos, presentación y lógica pura.
-4. Introducir carpetas de feature cuando exista comportamiento de dominio real, no como contenedores vacíos.
-5. Tratar organización y sede como contextos distintos desde el diseño inicial.
+1. **El registro** es la identidad estable compartida entre colección pública y consola.
+2. App Router compone rutas y metadatos; los componentes permanecen fuera de `app`.
+3. Tipos, mocks, presentación y utilidades se mantienen separados.
+4. Los datos no confirmados se clasifican como `demo` o `provisional` antes de llegar a JSX.
+5. Las features aparecen cuando exista lógica real; no se crean carpetas vacías para anticiparla.
+6. Server Components son el valor por defecto y las islas cliente se reservan para interacción real.
 
 ## Mapa público
 
 | Ruta o ancla | Propósito | Estado |
 | --- | --- | --- |
-| `/` | Empresa, manifiesto, colección y filosofía | Implementado |
-| `/#coleccion` | Entrada directa a la colección | Implementado |
-| `/#filosofia` | Principios de hospitalidad | Implementado |
-| `/sedes` | Índice de sede activa y próxima apertura | Implementado |
-| `/sedes/[slug]` | Detalle de propiedad, habitaciones y contexto local | Implementado |
-| `/sedes/[slug]#habitaciones` | Tipologías y precios demostrativos | Implementado |
-| `/sedes/[slug]#experiencia` | Propuesta local de la sede | Implementado |
-| `/sedes/[slug]#galeria` | Galería editorial | Implementado |
-| `/sedes/[slug]#ubicacion` | Contexto de ubicación | Implementado |
-| `/reservar` | Formulario de consulta directa | Implementado sin persistencia |
-| `/contacto` | Canales, formulario y aviso provisional | Implementado con datos demostrativos |
-| `/habitaciones/[slug]` | Detalle futuro de una habitación | Futuro |
+| `/` | “La Colección”, concepto, registro, Casa 001, habitaciones y CTA | Pen · implementado |
+| `/#registro` | Entradas permanentes `001`–`004` | Pen · implementado |
+| `/#casa-001` | Casa fundadora activa conceptual | Pen · implementado |
+| `/#habitaciones` | Formatos de estancia DEMO | Pen · implementado |
+| `/casas/[slug]` | Ficha de una casa registrada | Pen · estado diferido |
+| `/solicitar-estancia` | Solicitud directa | Pen · estado diferido |
+| `/contacto` | Canal general y captación provisional | Legado · operativo |
+| `/sedes`, `/sedes/[slug]` | Índice y detalle anteriores | Legado · pendiente de migración |
+| `/reservar` | Consulta anterior por WhatsApp | Legado · pendiente de migración |
+
+La pantalla “Público · 04 Móvil” es una referencia responsive y no una ruta.
 
 ## Mapa administrativo
 
-| Ruta o módulo | Propósito | Estado |
-| --- | --- | --- |
-| `/admin` | Resumen operativo de la sede | Implementado con mocks |
-| Calendario | Inventario y movimientos | Vista resumida |
-| Solicitudes | Consultas pendientes | Vista resumida |
-| Reservas | Ciclo de estancia | Futuro |
-| Habitaciones | Inventario y estado operativo | Vista resumida |
-| Huéspedes | Perfiles e historial | Futuro |
-| Tarifas | Planes y reglas | Futuro |
-| Operaciones | Limpieza, bloqueos, incidencias | Futuro |
-| Contenido | Sitio público por sede | Futuro |
-| Usuarios | Membresías y permisos | Futuro |
-| Configuración | Organización y propiedades | Futuro |
+`/admin` implementa el shell Pen y un estado vacío honesto. Las rutas de navegación profundas no se crean hasta Fase 2.
 
-## Estructura de código actual
+| Grupo | Destinos previstos | Estado |
+| --- | --- | --- |
+| Operación | Hoy, Disponibilidad, Reservas, Solicitudes, Limpieza, Mantenimiento | Shell; solo Hoy habilitado |
+| Alojamiento | Habitaciones y camas, Tarifas y temporadas | Shell diferido |
+| Contenido | Fotografías, Ficha de la casa | Shell diferido |
+| Administración | Propiedades, Huéspedes, Equipo, Ajustes | Shell diferido |
+
+## Estructura actual
 
 ```text
 src/
 ├── app/
 │   ├── (public)/
-│   │   ├── contacto/page.tsx
-│   │   ├── reservar/page.tsx
-│   │   ├── sedes/[slug]/page.tsx
-│   │   ├── sedes/page.tsx
+│   │   ├── casas/[slug]/page.tsx
+│   │   ├── solicitar-estancia/page.tsx
+│   │   ├── page.tsx
+│   │   └── rutas públicas legadas
+│   ├── (admin)/admin/
 │   │   ├── layout.tsx
 │   │   └── page.tsx
-│   ├── (admin)/admin/page.tsx
 │   └── layout.tsx
 ├── components/
+│   ├── casa-raiz/
+│   │   ├── admin/shared/
+│   │   ├── public/
+│   │   └── ui/
 │   ├── public/
-│   ├── admin/
 │   ├── booking/
 │   └── ui/
-├── lib/
-│   ├── currency/
-│   ├── dates/
-│   ├── navigation/
-│   ├── permissions/
-│   ├── react/
-│   ├── supabase/
-│   ├── validation/
-│   └── whatsapp/
 ├── mocks/
-│   ├── booking.ts
-│   ├── company.ts
-│   ├── contact.ts
-│   └── properties.ts
+│   ├── casa-raiz/
+│   └── datos de rutas legadas
 ├── styles/
+│   ├── casa-raiz.css
+│   └── globals.css
 └── types/
+    └── casa-raiz.ts
 ```
 
-## Estrategia de routing
+## Routing y layouts
 
-- `(public)` y `(admin)` son route groups y no forman parte de la URL.
-- El layout raíz carga metadatos, tipografías y estilos comunes.
-- El layout público compone header, footer y dos diálogos nativos: menú móvil y consulta.
-- Los slugs conocidos se prerenderizan; un slug desconocido ejecuta `notFound()` y muestra el cierre editorial de la sede.
-- No se creó `src/app/api` porque esta fase no expone contratos HTTP reales.
-- Cuando existan endpoints, cada `route.ts` deberá delegar en una feature y no contener reglas de negocio.
+- `(public)` y `(admin)` no alteran las URLs.
+- El layout raíz carga Fraunces, Inter, Manrope y estilos globales.
+- La home y las rutas Pen componen `CasaRaizPublicShell` sin cargar el chrome legado.
+- `/sedes`, `/reservar` y `/contacto` reciben `LegacyPublicLayout` en layouts anidados mientras esperan migración.
+- `/casas/[slug]` prerenderiza únicamente slugs publicables; actualmente solo `casa-raiz-001`.
+- `/admin/layout.tsx` monta el shell una vez y deja el contenido operativo como hijo.
+- No existe API porque Fase 1 no expone contratos HTTP ni persistencia.
 
-## Features futuras
+## Contratos de dominio
 
-| Feature | Responsabilidad prevista |
-| --- | --- |
-| `properties` | Organización, sedes, configuración y contexto activo |
-| `rooms` | Tipos, habitaciones, camas y estado físico |
-| `availability` | Inventario por fecha y bloqueos |
-| `pricing` | Monedas, planes, tarifas, impuestos y promociones |
-| `bookings` | Solicitudes, reservas, modificaciones y ciclo de estancia |
-| `guests` | Personas, acompañantes, preferencias y consentimiento |
-| `operations` | Limpieza, mantenimiento, tareas e incidencias |
-| `content` | Contenido público, medios, publicación y traducción |
-| `users` | Membresías, roles y permisos |
+`src/types/casa-raiz.ts` define `Property`, `PropertyStatus`, `Room`, `RoomType`, `Bed`, `AvailabilityStatus`, `Rate`, `StayRequest`, `Reservation`, `Guest` y `TeamMember`, además de clasificación de datos e inventario diario.
 
-Estas carpetas no se crean vacías. Cada feature deberá aparecer al incorporar su primer contrato, caso de uso o prueba.
+Los mocks Casa Raíz se separan por responsabilidad: propiedades, media, habitaciones, disponibilidad, solicitudes, reservas, huéspedes, equipo, contenido y shell administrativo.
 
-## Flujo de dependencias previsto
+## Flujo de dependencias
 
 ```text
-app → components → features → lib
-                 ↘ types
-mocks → components/types
+app → components/casa-raiz → mocks/casa-raiz
+                       ↘ types/casa-raiz
+                       ↘ components/ui/icon
+styles/globals.css → styles/casa-raiz.css
 ```
 
-- `app` compone rutas y metadatos.
-- `components` presenta información y emite intenciones; el shell de diálogos y los formularios son islas cliente.
-- `features` concentrará casos de uso y reglas de dominio.
-- `lib/validation` y `lib/whatsapp` contienen la lógica pura de la consulta provisional.
-- `lib/supabase` será el único límite para clientes de Supabase cuando exista integración.
-- Los componentes no llamarán directamente a Supabase.
+- Las rutas componen superficies y metadatos.
+- Los componentes representan datos e intenciones, sin inventar reglas operativas.
+- Los mocks son sustituibles por repositorios futuros.
+- Supabase, autenticación y permisos no entran en el grafo hasta que existan reglas aprobadas.
 
-## Navegación y contexto multisede
+## Próxima expansión
 
-La sede activa aparece explícitamente en el panel. En una fase futura, el contexto deberá derivarse de una ruta, preferencia o estado del servidor validado contra la membresía de la persona usuaria.
-
-**Pendiente de confirmar con la cliente:** estrategia de URL por sede, vistas consolidadas y sede predeterminada.
-
-## Pendientes de validación
-
-- **Pendiente de confirmar con la cliente:** páginas públicas adicionales y necesidad de blog o guía local.
-- **Pendiente de confirmar con la cliente:** módulos administrativos prioritarios después del dashboard.
-- **Pendiente de confirmar con la cliente:** idiomas y rutas localizadas.
-- **Pendiente de confirmar con la cliente:** profundidad de navegación en móvil para el panel.
-- **Pendiente de confirmar con la cliente:** si habrá portales separados para huéspedes o aliados.
+Fase 2 puede completar Público 02, Público 03 y las vistas A1–A5 sobre esta misma foundation. La creación de rutas, features o persistencia debe ocurrir junto con su primer contrato real y sus pruebas.

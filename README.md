@@ -1,12 +1,12 @@
 # Stay Flow
 
-**Plataforma web en desarrollo para presentar y gestionar una colección de hostales con identidad propia.**
+**Plataforma web en desarrollo para presentar y gestionar Casa Raíz como una colección numerada de propiedades.**
 
 Stay Flow es un proyecto real desarrollado para un negocio de alojamientos que busca crecer desde una primera propiedad hacia una colección de sedes.
 
 La plataforma está pensada para mostrar primero la identidad de la empresa y luego cada propiedad, evitando que la experiencia se sienta como un marketplace genérico.
 
-> **Estado actual:** proyecto en etapa temprana. La experiencia pública y la base administrativa existen con datos simulados. Aún no incluye reservas reales, autenticación, pagos ni persistencia en base de datos.
+> **Estado actual:** la Fase 1 de la foundation Pen está implementada. `/` presenta **El registro** y `/admin` contiene solo el shell base. Los datos y fotografías actuales son DEMO o provisionales; no existen reservas reales, autenticación, pagos ni persistencia.
 
 ---
 
@@ -52,6 +52,10 @@ Stay Flow parte de varias decisiones de producto:
 - las acciones de disponibilidad representan una consulta, no una reserva confirmada;
 - los datos no confirmados permanecen identificados como provisionales;
 - la arquitectura debe permitir incorporar persistencia y operación real sin rehacer completamente la experiencia pública.
+
+### El registro
+
+Cada propiedad recibe un número permanente y no reutilizable: `001`, `002`, `003`, `004` y así sucesivamente. Los estados conceptuales son detectada, en estudio, negociación, en obra y abierta. Solo Casa Raíz `001` representa hoy una propiedad activa conceptual; `002`–`004` son entradas DEMO para validar el producto.
 
 ---
 
@@ -141,12 +145,12 @@ La intención es mantener una base sencilla y escalable antes de incorporar infr
 
 | Ruta | Función |
 | --- | --- |
-| `/` | Presentación de la empresa y la colección |
-| `/sedes` | Índice de sedes |
-| `/sedes/[slug]` | Detalle de una sede |
-| `/reservar` | Consulta provisional de estancia |
-| `/contacto` | Canales de contacto y consulta |
-| `/admin` | Base administrativa provisional |
+| `/` | Vista Pen “La Colección” y El registro |
+| `/casas/[slug]` | Estado diferido de la ficha Pen; implementación completa en Fase 2 |
+| `/solicitar-estancia` | Estado diferido de la solicitud Pen; formulario completo en Fase 2 |
+| `/admin` | Shell Pen con navegación y selector de propiedad |
+| `/sedes`, `/sedes/[slug]` | Experiencia pública anterior, pendiente de migración |
+| `/reservar`, `/contacto` | Flujos anteriores conservados mientras avanza la migración |
 
 ---
 
@@ -288,9 +292,9 @@ npm start
 
 ## Diseño y experiencia
 
-La interfaz se encuentra todavía en proceso de definición.
+La referencia oficial de producto y diseño es [`design/casa-raiz-product.pen`](design/casa-raiz-product.pen). Pen reemplaza a Umbral, que permanece únicamente como antecedente histórico.
 
-La dirección actual trabaja una experiencia editorial y responsive con atención a:
+La foundation implementada usa tokens semánticos `--cr-*`, Fraunces para marca y números del registro, Inter para interfaz, campos cálidos claros, tinta oscura, reglas finas, terracota contenida y el sidebar administrativo aprobado. Atiende a:
 
 - jerarquía visual;
 - navegación;
@@ -340,14 +344,18 @@ Estos documentos ayudan a conservar decisiones de negocio y arquitectura antes d
 
 ### Implementado actualmente
 
-- experiencia pública;
-- home;
+- foundation visual y de producto Pen;
+- tokens semánticos y primitivas UI Casa Raíz;
+- tipos de dominio y mocks Casa Raíz marcados como DEMO;
+- home Pen completa con header, hero, concepto, registro, Casa 001, habitaciones, reserva directa, captación y footer;
+- estados diferidos para ficha de propiedad y solicitud de estancia;
+- shell administrativo Pen sin métricas inventadas;
+- imágenes provisionales locales bajo `public/images/casa-raiz/`;
+- responsive verificado entre 320 × 568 y 1920 × 1080;
 - índice de sedes;
 - detalle dinámico por sede;
 - consulta provisional;
 - contacto;
-- base administrativa;
-- diseño responsive;
 - TypeScript estricto;
 - pruebas unitarias y de componentes;
 - pruebas E2E;
@@ -355,7 +363,9 @@ Estos documentos ayudan a conservar decisiones de negocio y arquitectura antes d
 
 ### Pendiente
 
-- identidad visual definitiva;
+- ficha completa de Casa Raíz 001;
+- solicitud de estancia completa;
+- vistas administrativas A1–A5 y lógica operativa;
 - datos reales aprobados por la clienta;
 - fotografías reales;
 - persistencia;

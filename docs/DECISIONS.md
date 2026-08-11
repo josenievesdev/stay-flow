@@ -1,7 +1,7 @@
 # Decisions
 
 **Formato:** Registro ligero de decisiones de arquitectura  
-**Última actualización:** 2026-08-05
+**Última actualización:** 2026-08-11
 
 ## Índice
 
@@ -14,13 +14,14 @@
 | ADR-005 | Componentes de servidor por defecto | Aceptada |
 | ADR-006 | No integrar Supabase en la fundación | Aceptada |
 | ADR-007 | Features creadas cuando exista lógica real | Aceptada |
-| ADR-008 | Imágenes remotas demostrativas centralizadas | Temporal |
+| ADR-008 | Imágenes demostrativas centralizadas | Actualizada por ADR-015 |
 | ADR-009 | npm y dependencias mínimas | Aceptada |
 | ADR-010 | Vitest y Playwright por capas | Aceptada |
 | ADR-011 | Consulta provisional mediante WhatsApp | Temporal |
 | ADR-012 | Stitch v4 como dirección visual pública | Sustituida en `/` |
 | ADR-013 | Flujo de consulta responsive reutilizable | Aceptada |
-| ADR-014 | Umbral como dirección exclusiva de la home | Aceptada |
+| ADR-014 | Umbral como dirección exclusiva de la home | Sustituida por ADR-015 |
+| ADR-015 | Pen y El registro como foundation oficial | Aceptada |
 
 ## ADR-001 · Next.js App Router
 
@@ -133,6 +134,16 @@
 **Decisión:** Traducir Umbral a componentes React mantenibles bajo `src/components/public/umbral`, datos tipados en `src/mocks/umbral-home.ts` y estilos aislados en `src/styles/umbral.css`. La autoridad visual es `Umbral - Página principal.dc.html`; `Umbral - export.dc.html` y `support.js` son auxiliares. El índice, la consulta desktop y el bottom sheet móvil son estados de `/`, no rutas. Las animaciones aprobadas son parte obligatoria del sistema y disponen de variante `prefers-reduced-motion`.
 
 **Consecuencia:** `PublicChrome` omite su header, footer y overlays heredados solo en `/`; las rutas internas y `/admin` permanecen intactas y diferidas. La home usa anclas `/#sede`, `/#habitaciones`, `/#coleccion` y `/#contacto`. Fotografías, marca, ubicación, tarifas, disponibilidad y WhatsApp continúan provisionales. La traducción mejora semántica, foco, trapping, Escape, scroll lock, targets, safe areas y estabilidad sin cambiar la intención visual.
+
+**Estado posterior:** sustituida por ADR-015. Se conserva como registro histórico, pero sus componentes, CSS, mocks, tipos, assets y pruebas visuales ya no participan en runtime.
+
+## ADR-015 · Pen y El registro como foundation oficial
+
+**Contexto:** `design/casa-raiz-product.pen` redefine el producto alrededor de una colección con identidad permanente y aporta una gramática común para público y administración.
+
+**Decisión:** Adoptar Pen como autoridad oficial. Cada propiedad recibe un número permanente que nunca se reutiliza; los estados son detectada, en estudio, negociación, en obra y abierta. La implementación consume tokens `--cr-*`, Fraunces e Inter, componentes bajo `src/components/casa-raiz`, tipos en `src/types/casa-raiz.ts`, mocks DEMO en `src/mocks/casa-raiz` e imágenes locales en `public/images/casa-raiz`.
+
+**Consecuencia:** `/` es la primera vista completamente migrada y `/admin` ofrece únicamente el shell aprobado. `/casas/[slug]` y `/solicitar-estancia` explicitan el trabajo diferido sin simular funciones. Solo `001` es un concepto activo; `002`–`004` y todos los datos operativos continúan como DEMO. A1–A5, Supabase, autenticación, reservas, pagos y Airbnb quedan fuera de Fase 1.
 
 ## Decisiones abiertas
 

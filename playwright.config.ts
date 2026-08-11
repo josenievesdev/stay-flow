@@ -3,14 +3,13 @@ import { defineConfig, devices } from "@playwright/test";
 const viewports = [
   { name: "mobile-320", width: 320, height: 568, isMobile: true },
   { name: "mobile-360", width: 360, height: 800, isMobile: true },
-  { name: "mobile-375", width: 375, height: 812, isMobile: true },
   { name: "mobile-390", width: 390, height: 844, isMobile: true },
   { name: "mobile-430", width: 430, height: 932, isMobile: true },
   { name: "tablet-768", width: 768, height: 1024, isMobile: false },
   { name: "tablet-1024", width: 1024, height: 768, isMobile: false },
-  { name: "desktop-1280", width: 1280, height: 720, isMobile: false },
   { name: "desktop-1366", width: 1366, height: 768, isMobile: false },
   { name: "desktop-1440", width: 1440, height: 900, isMobile: false },
+  { name: "desktop-1920", width: 1920, height: 1080, isMobile: false },
 ] as const;
 
 export default defineConfig({

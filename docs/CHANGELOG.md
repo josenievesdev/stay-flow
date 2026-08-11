@@ -6,6 +6,15 @@ Todos los cambios relevantes del proyecto se documentarán aquí. El formato sig
 
 ### Added
 
+- Pen (`design/casa-raiz-product.pen`) como foundation visual y de producto oficial de Casa Raíz.
+- Concepto **El registro** con numeración permanente `001`–`004`, estados de propiedad y una única casa activa conceptual (`001`).
+- Tokens semánticos `--cr-*`, Fraunces, Inter y primitivas para botones, formularios, estados, tipografía, divisores y estados vacíos.
+- Tipos de dominio y mocks Casa Raíz separados para propiedades, habitaciones, camas, tarifas, disponibilidad, solicitudes, reservas, huéspedes, equipo, contenido, media y navegación administrativa.
+- Home Pen completa en `/` y estados diferidos explícitos en `/casas/[slug]` y `/solicitar-estancia`.
+- Shell administrativo Pen con sidebar, selector de propiedad, topbar y los cuatro grupos de navegación aprobados, sin métricas operativas inventadas.
+- Imágenes DEMO locales centralizadas en `public/images/casa-raiz/` y cobertura Vitest de invariantes de la foundation.
+- Pruebas Playwright de home, navegación, registro, CTA, menú móvil, accesibilidad básica, assets locales y composición responsive en nueve viewports hasta 1920 × 1080.
+
 - Dirección aprobada “Umbral - Página principal” implementada exclusivamente en `/`, sin mezclar la gramática visual de Stitch.
 - Sistema Umbral aislado con Newsreader, Instrument Sans, negro cálido, crema, terracota, hairlines, radios de 2 px y fotografía provisional centralizada.
 - Header responsive, hero a sangre, consulta desktop expansible, introducción, sede activa, habitaciones interactivas, experiencia, crecimiento de colección, CTA final y footer propios de la home.
@@ -17,6 +26,11 @@ Todos los cambios relevantes del proyecto se documentarán aquí. El formato sig
 - Planos locales de fotografía provisional en `public/images/umbral`, centralizados en `src/mocks/umbral-media.ts` con dimensiones y `blurDataURL` propios.
 
 ### Changed
+
+- `/` deja de depender visual y técnicamente de Umbral; las rutas públicas anteriores conservan un layout legado aislado hasta su migración.
+- `/admin` deja de mostrar métricas, llegadas, solicitudes y ocupación ficticias; Fase 1 valida solo el shell.
+- Los medios heredados que continúan en rutas anteriores usan assets Casa Raíz locales y ya no dependen de `googleusercontent.com`.
+
 
 - `PublicChrome` conserva el chrome heredado en rutas internas, pero permite que `/` componga el sistema Umbral sin afectar `/sedes`, `/reservar`, `/contacto` o `/admin`.
 - Stitch v4 pasa a ser antecedente histórico para la home; continúa temporalmente en páginas internas fuera del alcance actual.
@@ -56,7 +70,7 @@ Todos los cambios relevantes del proyecto se documentarán aquí. El formato sig
 
 ### Known issues
 
-- Las imágenes dependen temporalmente de Unsplash y del host de medios usado por Stitch v4.
+- Las fotografías locales actuales proceden de material DEMO y deben sustituirse por activos licenciados y aprobados antes del lanzamiento.
 - Nombre, contenido, ubicación, moneda, tarifas y operación son provisionales.
 - Las fotografías de Stitch v4 son referencias demostrativas sin procedencia o licencia documentada en el export y deben sustituirse antes del lanzamiento.
 - `npm audit` reporta tres vulnerabilidades altas en `postcss` y `sharp` transitivos de Next.js 16.2.12; la corrección automática propone una degradación incompatible y queda pendiente de una actualización segura de Next.js.

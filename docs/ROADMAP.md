@@ -1,126 +1,97 @@
 # Roadmap
 
-**Estado:** Propuesta inicial  
-**Última actualización:** 2026-08-02
+**Estado:** Fase 1 Pen completada
 
-Las fases posteriores a la fundación dependen de descubrimiento con la cliente. No representan fechas ni compromisos cerrados.
+**Última actualización:** 2026-08-11
 
-## Fase 0 · Fundación frontend
+Las fases posteriores dependen de descubrimiento y aprobación. No representan fechas ni compromisos cerrados.
 
-**Estado:** Implementada en esta entrega
+## Fase 1 · Foundation Pen
 
-- Stack base y App Router.
-- TypeScript estricto y tokens CSS.
-- Sitio público multisede en cinco rutas con mocks.
-- Consulta provisional validada y handoff a WhatsApp bloqueado en producción hasta confirmar el canal.
-- Dashboard administrativo con mocks.
-- Vitest y Playwright configurados.
-- Documentación de producto, arquitectura, datos y seguridad.
+**Estado:** Completada para revisión humana
 
-## Fase 1 · Descubrimiento y definición
+- Pen adoptado como autoridad oficial.
+- Tokens semánticos `--cr-*` y tipografías Fraunces/Inter.
+- Primitivas UI, tipos de dominio y mocks Casa Raíz DEMO.
+- Concepto El registro y numeración permanente de propiedades.
+- `/` migrado a “Público · 01 La Colección”.
+- Estados diferidos navegables para `/casas/[slug]` y `/solicitar-estancia`.
+- Shell `/admin` con sidebar, selector, topbar y navegación aprobada.
+- Umbral retirado del runtime y conservado solo como referencia histórica.
+- Imágenes provisionales locales y sin proveedores temporales.
+- Vitest, build y Playwright responsive de la foundation.
+- Documentación de diseño, arquitectura y decisiones actualizada.
 
-**Objetivo:** sustituir supuestos por reglas aprobadas.
+## Fase 2 · Superficies Pen
 
-- Taller de marca, contenido y audiencia.
-- Levantamiento de inventario y operación actual.
-- Definición de solicitudes, reservas y estados.
-- Tarifas, impuestos, moneda y políticas.
-- Roles, permisos, privacidad y jurisdicción.
-- Mapa definitivo de integraciones.
-- Pruebas de contenido y prototipo con el equipo.
+**Objetivo:** completar las superficies aprobadas sin incorporar todavía infraestructura real.
 
-**Pendiente de confirmar con la cliente:** participantes, calendario y entregables de descubrimiento.
+- Público · 02 Casa Raíz 001.
+- Público · 03 Solicitud de estancia.
+- A1 Hoy.
+- A2 Disponibilidad.
+- A3 Solicitudes.
+- A4 Nueva propiedad.
+- A5 La colección.
+- Definir estados vacíos, carga, error y permisos de cada vista.
+- Confirmar datos, copy, fotografías y canales antes de reemplazar DEMO.
 
-## Fase 2 · Datos, identidad y tenancy
+**Criterio de salida:** las superficies usan la misma identidad de registro, no presentan datos ficticios como reales y no requieren duplicar la foundation.
 
-**Objetivo:** construir la plataforma segura mínima.
+## Fase 3 · Reglas y modelo operativo
+
+**Objetivo:** sustituir supuestos por contratos aprobados.
+
+- Inventario real de propiedades, habitaciones y camas.
+- Ciclo de solicitudes y reservas.
+- Disponibilidad, bloqueos, temporadas y tarifas.
+- Huéspedes, equipo, limpieza y mantenimiento.
+- Roles, permisos, privacidad, jurisdicción y auditoría.
+- Estrategia de contenido, media y publicación.
+
+## Fase 4 · Persistencia y acceso
+
+**Objetivo:** incorporar infraestructura segura después de aprobar el modelo.
 
 - Proyecto Supabase y ambientes separados.
-- Migraciones iniciales para organización, sedes y membresías.
+- Migraciones y datos semilla no productivos.
 - Autenticación por invitación.
-- Roles y asignación de sede.
-- Políticas RLS y pruebas de aislamiento.
-- Auditoría inicial y gestión de secretos.
+- Membresías, roles y políticas RLS.
+- Pruebas de aislamiento y gestión de secretos.
+- Persistencia de solicitudes antes del handoff externo.
 
-**Criterio de salida:** ninguna ruta administrativa usa datos reales sin sesión y autorización verificadas.
+## Fase 5 · Reservas y operación
 
-## Fase 3 · Inventario, disponibilidad y precios
+**Objetivo:** operar estancias reales con trazabilidad.
 
-**Objetivo:** representar correctamente lo que se vende.
-
-- Tipos, habitaciones y camas.
-- Bloqueos y estados operativos.
-- Planes tarifarios y tarifas por vigencia.
 - Motor de disponibilidad transaccional.
-- Calendario administrativo.
-- Pruebas de solapamientos, zona horaria y concurrencia.
-
-**Pendiente de confirmar con la cliente:** modelo de venta, restricciones y estrategia de precio.
-
-## Fase 4 · Solicitudes y reservas
-
-**Objetivo:** reemplazar el handoff provisional por un flujo persistente y operable, sin pagos si el negocio lo permite.
-
-- Resultados de disponibilidad.
-- Persistencia y procesamiento en servidor del formulario de solicitud o reserva.
 - Cotización y snapshot de precio.
-- Gestión administrativa de estados.
-- Correos transaccionales.
-- Modificación, cancelación y no-show.
-- Historial y notas.
+- Reservas, modificaciones, cancelaciones y no-show.
+- Check-in, check-out y asignación.
+- Limpieza, mantenimiento, tareas e incidencias.
+- Comunicaciones transaccionales y reportes básicos.
 
-**Pendiente de confirmar con la cliente:** confirmación inmediata, retención y canales de comunicación.
+## Fase 6 · Lanzamiento y contenido real
 
-## Fase 5 · Operación de estancia
-
-**Objetivo:** apoyar el trabajo diario de la sede.
-
-- Check-in y check-out.
-- Asignación de habitación o cama.
-- Limpieza, mantenimiento y bloqueos.
-- Tareas, prioridades e incidencias.
-- Perfil de huésped con minimización de datos.
-- Reportes diarios básicos.
-
-## Fase 6 · Contenido y lanzamiento público
-
-**Objetivo:** reemplazar mocks y publicar contenido gestionable.
-
-- Contenido por sede.
-- Medios optimizados y textos alternativos.
-- SEO técnico, sitemap, robots y Open Graph.
-- Analítica consentida.
-- Formulario de contacto real.
-- Pruebas de accesibilidad, rendimiento y contenido.
+- Sustituir todos los mocks y activos DEMO aprobados.
+- Fotografías licenciadas, recortes y textos alternativos finales.
+- SEO, sitemap, robots y Open Graph.
+- Analítica consentida y formularios productivos.
+- Auditoría WCAG 2.2 AA, rendimiento, seguridad y contenido.
 
 ## Fase 7 · Pagos e integraciones
 
-**Objetivo:** incorporar canales externos solo cuando el núcleo sea estable.
-
-- Proveedor de pagos y conciliación.
-- Facturación según jurisdicción.
-- Channel manager o conexión con OTAs.
+- Pagos y conciliación según jurisdicción.
 - WhatsApp Business u otro canal aprobado.
+- Channel manager o conexión con Airbnb/OTAs.
 - Webhooks idempotentes, reintentos y observabilidad.
 
-**Pendiente de confirmar con la cliente:** proveedor, países, canales prioritarios y responsabilidades operativas.
-
-## Fase 8 · Escala multisede
-
-**Objetivo:** validar operación de nuevas propiedades.
-
-- Alta guiada de sedes.
-- Plantillas de configuración y contenido.
-- Vista consolidada de organización.
-- Reportes comparativos.
-- Permisos de equipos regionales.
-- Rendimiento y observabilidad a mayor volumen.
+Estas integraciones no se incorporan antes de que inventario, disponibilidad y reservas sean estables.
 
 ## Trabajo continuo
 
-- Accesibilidad WCAG 2.2 AA propuesta.
-- Seguridad, dependencias y respuesta a incidentes.
-- Pruebas unitarias, integración y E2E.
-- Rendimiento web y optimización de imágenes.
+- Accesibilidad, responsive y rendimiento.
+- Seguridad y actualización de dependencias.
+- Pruebas unitarias, integración y E2E enfocadas.
 - Investigación con huéspedes y equipo operativo.
 - Changelog, ADRs y documentación viva.
