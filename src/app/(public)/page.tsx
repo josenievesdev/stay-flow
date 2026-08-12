@@ -1,45 +1,36 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
 
-import { CasaRaizCollectionIntro } from "@/components/casa-raiz/public/collection-intro";
-import { CasaRaizDirectStay } from "@/components/casa-raiz/public/direct-stay";
-import { CasaRaizFeaturedProperty } from "@/components/casa-raiz/public/featured-property";
-import { CasaRaizFeaturedRooms } from "@/components/casa-raiz/public/featured-rooms";
-import { CasaRaizHomeHero } from "@/components/casa-raiz/public/home-hero";
-import { CasaRaizPropertyCapture } from "@/components/casa-raiz/public/property-capture";
-import { CasaRaizPropertyRegistry } from "@/components/casa-raiz/public/property-registry";
-import { CasaRaizPublicShell } from "@/components/casa-raiz/public/public-shell";
+import { CollectionManifesto } from "@/components/casa-raiz/public/collection-manifesto";
+import { DirectBookingCTA } from "@/components/casa-raiz/public/direct-booking-cta";
+import { HomeHero } from "@/components/casa-raiz/public/home-hero";
+import { PropertyPreview } from "@/components/casa-raiz/public/property-preview";
+import { PropertyRegistry } from "@/components/casa-raiz/public/property-registry";
+import { PublicShell } from "@/components/casa-raiz/public/public-shell";
 
 /*
 THESIS: El número permanente demuestra la colección; la página evita presentar casas intercambiables.
-OWN-WORLD: Campos hueso, tinta oscura, terracota contenida, reglas finas y controles rectangulares.
-STORY: La persona entiende El registro, conoce la casa 001 y abre una solicitud directa sin confundirla con una reserva.
-FIRST VIEWPORT: Relato a la izquierda, fotografía provisional a la derecha y 001 como identidad de la casa fundadora.
-FORM: Composición editorial Pen con el registro como estructura compartida entre la vista pública y la consola.
+OWN-WORLD: Hueso, tinta, terracota, musgo, Fraunces, Inter y reglas de un píxel derivados de Pen.
+STORY: La persona entiende El Registro, descubre 001 y abre una solicitud directa sin confundirla con una reserva.
+FIRST VIEWPORT: Fotografía completa, titular a media altura y un índice 001–003 anclado al borde inferior.
+FORM: La composición exacta del frame Público · 01 La Colección; móvil recompone hero, registro y CTA fijo.
 */
 
 export const metadata: Metadata = {
-  title: "El registro de Casa Raíz",
+  title: "El Registro de Casa Raíz",
   description:
-    "Una colección de casas que conserva un número permanente para cada propiedad.",
+    "Una colección de casas con historia. Cada propiedad recibe un número permanente que nunca se reutiliza.",
 };
 
-export const viewport: Viewport = {
-  colorScheme: "light",
-  themeColor: "#f2eee6",
-};
-
-export default function CompanyHomePage() {
+export default function CollectionPage() {
   return (
-    <CasaRaizPublicShell>
-      <main id="main-content">
-        <CasaRaizHomeHero />
-        <CasaRaizCollectionIntro />
-        <CasaRaizPropertyRegistry />
-        <CasaRaizFeaturedProperty />
-        <CasaRaizFeaturedRooms />
-        <CasaRaizDirectStay />
-        <CasaRaizPropertyCapture />
+    <PublicShell headerVariant="overlay">
+      <main className="cr-home-main" id="main-content" tabIndex={-1}>
+        <HomeHero />
+        <CollectionManifesto />
+        <PropertyRegistry />
+        <PropertyPreview />
+        <DirectBookingCTA />
       </main>
-    </CasaRaizPublicShell>
+    </PublicShell>
   );
 }

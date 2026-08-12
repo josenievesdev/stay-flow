@@ -1,21 +1,27 @@
 import type { ReactNode } from "react";
 
-import { CasaRaizPublicFooter } from "@/components/casa-raiz/public/public-footer";
-import { CasaRaizPublicHeader } from "@/components/casa-raiz/public/public-header";
+import { PublicFooter } from "@/components/casa-raiz/public/public-footer";
+import { PublicHeader } from "@/components/casa-raiz/public/public-header";
 
-interface CasaRaizPublicShellProps {
+interface PublicShellProps {
   readonly children: ReactNode;
+  readonly headerVariant?: "overlay" | "solid";
+  readonly showFooter?: boolean;
 }
 
-export function CasaRaizPublicShell({ children }: CasaRaizPublicShellProps) {
+export function PublicShell({
+  children,
+  headerVariant = "solid",
+  showFooter = true,
+}: PublicShellProps) {
   return (
-    <div className="cr-site" data-design-foundation="pen">
+    <div className="cr-site" data-design-foundation="pen" data-design-source="casa-raiz-product">
       <a className="cr-skip-link" href="#main-content">
         Saltar al contenido
       </a>
-      <CasaRaizPublicHeader />
+      <PublicHeader variant={headerVariant} />
       {children}
-      <CasaRaizPublicFooter />
+      {showFooter ? <PublicFooter /> : null}
     </div>
   );
 }

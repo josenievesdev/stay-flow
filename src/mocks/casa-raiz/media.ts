@@ -1,68 +1,106 @@
-import type { PropertyImage } from "@/types/casa-raiz";
+import type { ImageAsset } from "@/types/casa-raiz";
 
-const image = (
+function demoImage(
   id: string,
   src: string,
   alt: string,
   width: number,
   height: number,
   objectPosition = "center",
-): PropertyImage => ({
-  id,
-  src,
-  alt,
-  width,
-  height,
-  objectPosition,
-  classification: "demo",
-});
+): ImageAsset {
+  return {
+    id,
+    src,
+    alt,
+    width,
+    height,
+    objectPosition,
+    classification: "demo",
+  };
+}
 
-/** DEMO: provisional local photography used only to evaluate the Pen implementation. */
+/** Local DEMO photography selected in the official Pen product file. */
 export const casaRaizMedia = {
-  collectionHero: image(
-    "collection-hero",
-    "/images/casa-raiz/public/collection-hero.jpg",
-    "Interior provisional de una casa con madera y luz cálida",
-    2400,
-    1600,
+  collectionHeroDesktop: demoImage(
+    "collection-hero-desktop",
+    "/images/casa-raiz/public/collection-hero-desktop.jpg",
+    "Patio ajardinado visto a través de un arco de piedra",
+    1920,
+    1280,
     "center 48%",
   ),
-  propertyMain: image(
-    "property-001-main",
-    "/images/casa-raiz/properties/property-001-main.jpg",
-    "Sala común provisional con materiales naturales",
+  collectionHeroMobile: demoImage(
+    "collection-hero-mobile",
+    "/images/casa-raiz/public/collection-hero-mobile.jpg",
+    "Sendero entre vegetación en un patio interior",
+    900,
+    1200,
+    "center 50%",
+  ),
+  registry001: demoImage(
+    "registry-001",
+    "/images/casa-raiz/properties/registry-001.jpg",
+    "Fachada de una casa de la colección",
+    900,
+    600,
+  ),
+  registry002: demoImage(
+    "registry-002-demo",
+    "/images/casa-raiz/properties/registry-002-demo.jpg",
+    "Edificio costero de demostración",
+    720,
+    480,
+  ),
+  registry003: demoImage(
+    "registry-003-demo",
+    "/images/casa-raiz/properties/registry-003-demo.jpg",
+    "Casa de montaña de demostración",
+    720,
+    480,
+  ),
+  propertyPatio: demoImage(
+    "casa-001-patio",
+    "/images/casa-raiz/properties/casa-001-patio.jpg",
+    "Patio interior de Casa Raíz 001",
     1600,
-    1080,
-    "center 56%",
-  ),
-  sharedRoom: image(
-    "room-shared",
-    "/images/casa-raiz/rooms/shared-room.jpg",
-    "Habitación compartida provisional con literas de madera",
-    1500,
     1000,
-  ),
-  privateRoom: image(
-    "room-private",
-    "/images/casa-raiz/rooms/private-room.jpg",
-    "Habitación privada provisional con luz natural",
-    1500,
-    1000,
-  ),
-  superiorRoom: image(
-    "room-superior",
-    "/images/casa-raiz/rooms/superior-room.jpg",
-    "Habitación superior provisional con madera y zona de estar",
-    1500,
-    1000,
-    "center 55%",
-  ),
-  directStay: image(
-    "direct-stay",
-    "/images/casa-raiz/public/direct-stay.jpg",
-    "Personas compartiendo una mesa en una fotografía provisional",
-    2400,
-    1600,
     "center 52%",
+  ),
+  propertyKitchen: demoImage(
+    "casa-001-cocina",
+    "/images/casa-raiz/properties/casa-001-cocina.jpg",
+    "Mesa preparada en la cocina común",
+    1000,
+    800,
+    "center 54%",
+  ),
+  propertyTerrace: demoImage(
+    "casa-001-terraza",
+    "/images/casa-raiz/properties/casa-001-terraza.jpg",
+    "Terraza y galería acristalada de la casa",
+    1000,
+    800,
+    "center 50%",
+  ),
+  roomPatio: demoImage(
+    "dormitorio-patio",
+    "/images/casa-raiz/rooms/dormitorio-patio.jpg",
+    "Dormitorio compartido con literas de madera",
+    1000,
+    750,
+  ),
+  roomTerrace: demoImage(
+    "dormitorio-terraza",
+    "/images/casa-raiz/rooms/dormitorio-terraza.jpg",
+    "Dormitorio compartido junto a la terraza",
+    1000,
+    750,
+  ),
+  roomStaircase: demoImage(
+    "habitacion-escalera",
+    "/images/casa-raiz/rooms/habitacion-escalera.jpg",
+    "Habitación privada con cabecero de madera",
+    1000,
+    750,
   ),
 } as const;

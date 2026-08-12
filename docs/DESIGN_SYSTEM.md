@@ -1,119 +1,102 @@
 # Design System
 
-**Estado:** Foundation Pen · Fase 1 implementada
+**Estado:** Foundation Pen oficial
 
 **Última actualización:** 2026-08-11
-
 **Autoridad:** `design/casa-raiz-product.pen`
 
-## Dirección oficial
+## Regla principal
 
-Pen reemplaza a Umbral como foundation visual y de producto. Umbral y Stitch permanecen archivados como historia del proyecto, pero no deciden el runtime de `/` ni de `/admin`.
-
-La identidad de Casa Raíz se organiza alrededor de **El registro**: cada propiedad recibe un número permanente, consecutivo y no reutilizable. El número conecta la colección pública con la futura operación administrativa.
-
-## Principios
-
-1. Los números, estados y filas expresan estructura de producto; no son ornamento.
-2. Público y administración comparten tokens y semántica, pero no densidad ni composición.
-3. Fraunces identifica la marca, los títulos y los números del registro; Inter sirve navegación, controles, cuerpo y datos.
-4. Los controles son rectangulares, las líneas son de 1 px y las cápsulas se reservan para estados compactos.
-5. Solo `001` representa una propiedad activa conceptual. `002`–`004`, habitaciones, fotografías y operación son DEMO o provisionales.
-6. Una solicitud inicia una conversación; nunca confirma disponibilidad ni reserva.
+PEN.DEV es la foundation visual y de producto. No existe un segundo sistema paralelo. Umbral, Stitch y Claude Design solo permanecen en el historial Git.
 
 ## Tokens semánticos
 
-Los valores viven en `src/styles/casa-raiz.css`. Los componentes migrados consumen únicamente roles `--cr-*`.
+Los valores viven una sola vez en `src/styles/casa-raiz.css`.
 
-| Token | Valor inicial | Rol |
+| Token | Valor Pen | Rol |
 | --- | --- | --- |
 | `--cr-bg` | `#F2EEE6` | Campo principal |
-| `--cr-surface` | `#F8F6F1` | Superficie elevada por contraste |
-| `--cr-surface-muted` | `#E8E2D6` | Secciones secundarias |
+| `--cr-surface` | `#F8F6F1` | Superficie administrativa |
+| `--cr-surface-alt` | `#E8E2D6` | Campo secundario |
+| `--cr-surface-strong` | `#DCD4C4` | Placeholder y contraste |
 | `--cr-text` | `#16150F` | Tinta principal |
-| `--cr-text-muted` | `#6E685A` | Texto secundario |
+| `--cr-text-soft` | `#3A362C` | Cuerpo fuerte |
+| `--cr-text-muted` | `#6E685A` | Cuerpo secundario |
+| `--cr-text-faint` | `#9A9384` | Metadatos |
 | `--cr-border` | `#D5CDBC` | Reglas y controles |
-| `--cr-accent` | `#B8502E` | Acción y registro activo |
-| `--cr-on-accent` | `#FFFFFF` | Texto sobre acciones sólidas |
-| `--cr-success` | `#42694B` | Estado positivo |
-| `--cr-warning` | `#8A5A1F` | Estado de atención |
-| `--cr-danger` | `#9D3E34` | Error o riesgo |
-| `--cr-info` | `#365F73` | Estado informativo |
-| `--cr-sidebar` | `#16150F` | Sidebar y campos oscuros |
-| `--cr-sidebar-text` | `#F2EEE6` | Texto principal sobre sidebar |
-| `--cr-sidebar-muted` | `#AAA292` | Texto secundario sobre sidebar |
-| `--cr-font-brand` | Fraunces | Marca, títulos y números |
-| `--cr-font-ui` | Inter | Interfaz y lectura funcional |
+| `--cr-accent` | `#B8502E` | Acción terracota |
+| `--cr-accent-text` | `#A84526` | Terracota accesible sobre hueso en texto pequeño |
+| `--cr-success` | `#3E6B4A` | Estado positivo |
+| `--cr-warning` | `#B08423` | Atención |
+| `--cr-danger` | `#A33B2A` | Error |
+| `--cr-info` | `#3A5A72` | Información |
+| `--cr-moss` | `#4A5A3C` | CTA de estancia |
+| `--cr-sidebar` | `#16150F` | Sidebar administrativo |
+| `--cr-admin-surface` | `#F8F6F1` | Lienzo de consola |
+| `--cr-font-brand` | Fraunces | Titulares y números |
+| `--cr-font-ui` | Inter | Interfaz y cuerpo |
 
-La paleta inicial reproduce Pen. La pasada cromática y tipográfica posterior no debe exigir cambios de markup.
+## Geometría
 
-## Componentes base
+- lienzo público máximo: 1440 px;
+- contenido público: 1312 px;
+- sidebar: 264 px;
+- topbar: 74 px;
+- regla: 1 px;
+- radio: 2 px en controles; los estados compactos usan forma pill;
+- controles táctiles: mínimo 44 px.
 
-La foundation reutilizable vive en `src/components/casa-raiz/ui/`:
+## Componentes
 
-| Archivo | Componentes |
-| --- | --- |
-| `button.tsx` | `Button`, `ButtonLink`, `IconButton` |
-| `form-controls.tsx` | `Input`, `Select` y mensajes accesibles |
-| `status.tsx` | `StatusBadge`, `PropertyStatus` y etiquetas de ciclo |
-| `typography.tsx` | `SectionLabel`, `Metric`, `PropertyNumber` |
-| `layout.tsx` | `Divider`, `EmptyState` |
+```text
+src/components/casa-raiz/
+├── ui/
+│   ├── button.tsx
+│   ├── form-controls.tsx
+│   ├── icon.tsx
+│   ├── layout.tsx
+│   ├── status.tsx
+│   └── typography.tsx
+├── public/
+│   ├── public-header.tsx
+│   ├── public-mobile-menu.tsx
+│   ├── public-footer.tsx
+│   ├── property-registry.tsx
+│   ├── property-preview.tsx
+│   ├── room-card.tsx
+│   └── direct-booking-cta.tsx
+└── admin/
+    ├── admin-shell.tsx
+    ├── admin-sidebar.tsx
+    ├── admin-topbar.tsx
+    └── property-switcher.tsx
+```
 
-Los componentes públicos Pen están en `src/components/casa-raiz/public/`. El shell administrativo está en `src/components/casa-raiz/admin/shared/`. No se crean equivalentes paralelos con otros nombres.
+No se crean equivalentes fuera de `casa-raiz/`.
 
-## Superficie pública
+## Público
 
-`/` implementa “Público · 01 La Colección” mediante:
+`/` sigue las alturas, retículas y jerarquías de Público · 01:
 
-- header responsive y navegación por anclas;
-- hero con `001` como identidad permanente;
-- explicación del ciclo de propiedad;
-- registro `001`–`004`;
-- Casa Raíz `001` destacada;
-- tres formatos de habitación DEMO;
-- reserva directa sin promesa de disponibilidad;
-- CTA de captación futura;
-- footer con aviso de datos provisionales.
+- hero hasta 900 px con índice 001–003;
+- manifiesto compacto;
+- registro oscuro 001–004;
+- bloque 001 con galería, datos y tres habitaciones;
+- CTA musgo;
+- footer oscuro con captación 004 y diario.
 
-`/casas/[slug]` y `/solicitar-estancia` son estados diferidos de Fase 2. Existen para mantener navegación válida, pero no simulan ficha, inventario o formulario completos.
+Móvil usa la composición Pen específica: hero de hasta 430 px, registro claro compacto y CTA fijo inferior. El manifiesto no se comprime dentro del primer recorrido móvil.
 
 ## Administración
 
-El shell de `/admin` contiene el sidebar aprobado, selector de propiedad, topbar, navegación y estado vacío. La navegación contempla Operación, Alojamiento, Contenido y Administración. Solo `Hoy` está habilitado; A1–A5 y la lógica profunda permanecen diferidos.
+`/admin` conserva el sidebar, selector, topbar y grupos exactos de Pen. Solo `Hoy` está habilitado. No se muestran métricas, reservas, huéspedes o porcentajes ficticios.
 
-## Fotografía
+## Media
 
-Las imágenes se sirven con `next/image` desde:
+Todas las imágenes de runtime son locales, DEMO y se sirven mediante `next/image` desde `public/images/casa-raiz/`. No hay host remoto permitido en `next.config.ts`.
 
-```text
-public/images/casa-raiz/
-├── admin/
-├── properties/
-├── public/
-└── rooms/
-```
+## Accesibilidad y responsive
 
-Son fotografías DEMO. No se usan `googleusercontent.com`, URLs temporales de Claude o Stitch ni contenido incrustado repetidamente en JSX.
+La suite comprueba landmarks, un `h1`, skip link, teclado, navegación móvil, IDs únicos, alt text, targets de 44 px, ausencia de overflow y media local. Los viewports cubren 320 × 568 hasta 1920 × 1080, con atención explícita a 1366 × 768.
 
-## Responsive
-
-La composición se valida en 320 × 568, 360 × 800, 390 × 844, 430 × 932, 768 × 1024, 1024 × 768, 1366 × 768, 1440 × 900 y 1920 × 1080.
-
-- El menú desktop se sustituye por navegación nativa móvil.
-- Hero, registro, propiedad, habitaciones, CTA y footer cambian de retícula sin perder orden de lectura.
-- Los controles visibles conservan targets mínimos de 44 px en móvil.
-- Las imágenes usan contenedores estables, `sizes` y recortes explícitos.
-- `prefers-reduced-motion` elimina la entrada fotográfica y cualquier transición no esencial.
-
-## Accesibilidad
-
-- Objetivo WCAG 2.2 AA.
-- Un `h1`, landmarks semánticos, skip link y navegación etiquetada.
-- Foco visible con contraste suficiente.
-- Estados expresados con texto además de color.
-- Formularios base con `label`, `aria-describedby` y `aria-invalid`.
-- Sin overflow horizontal desde 320 px.
-
-## Límites de Fase 1
-
-No forman parte de esta foundation: ficha completa de `001`, solicitud completa, A1–A5, Supabase, autenticación, reservas reales, pagos, Airbnb o sincronización externa.
+En 1440 × 900 también se fijan las alturas de referencia Pen: 900, 726, 1038, 1648, 661 y 629 px para los seis bloques de `/`.

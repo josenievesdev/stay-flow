@@ -1,48 +1,84 @@
 import { casaRaizMedia } from "@/mocks/casa-raiz/media";
-import type { Bed, Rate, Room } from "@/types/casa-raiz";
+import type { Rate, Room } from "@/types/casa-raiz";
 
-/** DEMO DATA: room names, capacities, beds and rates are not confirmed inventory. */
+/** DEMO DATA: names, inventory, availability and prices reproduce Pen only. */
 export const casaRaizRooms = [
   {
-    id: "room-shared-demo",
+    id: "room-patio-demo",
     propertyId: "property-001",
-    publicName: "La compartida",
+    publicName: "Dormitorio Patio",
     type: "shared",
-    summary: "Un formato de habitación de demostración para estancias compartidas.",
-    capacity: null,
-    bedCount: null,
+    summary: "6 camas · baño compartido · taquilla y luz propia",
+    capacity: 6,
+    bedCount: 6,
+    availabilityLabel: "4 camas libres",
+    rateId: "rate-room-patio-demo",
     active: true,
     publishable: true,
-    image: casaRaizMedia.sharedRoom,
+    image: casaRaizMedia.roomPatio,
     classification: "demo",
   },
   {
-    id: "room-private-demo",
+    id: "room-terrace-demo",
     propertyId: "property-001",
-    publicName: "La privada",
+    publicName: "Dormitorio Terraza",
+    type: "shared",
+    summary: "8 camas mixtas · baño compartido · vistas al tejado",
+    capacity: 8,
+    bedCount: 8,
+    availabilityLabel: "2 camas libres",
+    rateId: "rate-room-terrace-demo",
+    active: true,
+    publishable: true,
+    image: casaRaizMedia.roomTerrace,
+    classification: "demo",
+  },
+  {
+    id: "room-staircase-demo",
+    propertyId: "property-001",
+    publicName: "Habitación Escalera",
     type: "private",
-    summary: "Un formato de habitación de demostración para una estancia privada.",
-    capacity: null,
-    bedCount: null,
+    summary: "Cama doble · baño propio · balcón a la calle",
+    capacity: 2,
+    bedCount: 1,
+    availabilityLabel: "1 disponible",
+    rateId: "rate-room-staircase-demo",
     active: true,
     publishable: true,
-    image: casaRaizMedia.privateRoom,
-    classification: "demo",
-  },
-  {
-    id: "room-superior-demo",
-    propertyId: "property-001",
-    publicName: "La amplia",
-    type: "suite",
-    summary: "Un formato superior de demostración; características por confirmar.",
-    capacity: null,
-    bedCount: null,
-    active: true,
-    publishable: true,
-    image: casaRaizMedia.superiorRoom,
+    image: casaRaizMedia.roomStaircase,
     classification: "demo",
   },
 ] as const satisfies readonly Room[];
 
-export const casaRaizBeds = [] as const satisfies readonly Bed[];
-export const casaRaizRates = [] as const satisfies readonly Rate[];
+export const casaRaizRates = [
+  {
+    id: "rate-room-patio-demo",
+    roomId: "room-patio-demo",
+    amount: 22,
+    currency: "EUR",
+    unitLabel: "/ cama / noche",
+    classification: "demo",
+  },
+  {
+    id: "rate-room-terrace-demo",
+    roomId: "room-terrace-demo",
+    amount: 19,
+    currency: "EUR",
+    unitLabel: "/ cama / noche",
+    classification: "demo",
+  },
+  {
+    id: "rate-room-staircase-demo",
+    roomId: "room-staircase-demo",
+    amount: 65,
+    currency: "EUR",
+    unitLabel: "/ noche",
+    classification: "demo",
+  },
+] as const satisfies readonly Rate[];
+
+export function getDemoRate(rateId: string): Rate {
+  const rate = casaRaizRates.find((entry) => entry.id === rateId);
+  if (!rate) throw new Error(`Missing DEMO rate: ${rateId}`);
+  return rate;
+}

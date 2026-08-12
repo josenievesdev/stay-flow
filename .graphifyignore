@@ -9,11 +9,5 @@ artifacts/
 .agents/
 .claude/
 
-# Referencias históricas de diseño
-docs/design-references/
-
-# Artefactos y archivos binarios
-public/*.svg
-
 # Git
 .git/

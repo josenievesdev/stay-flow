@@ -1,7 +1,7 @@
 # Business Rules
 
 **Estado:** Borrador conceptual con guardas de interfaz provisionales  
-**Última actualización:** 2026-08-02
+**Última actualización:** 2026-08-11
 
 ## Principio de interpretación
 
@@ -14,6 +14,9 @@ Solo se consideran confirmadas las restricciones expresas del encargo inicial. L
 3. El sitio público y el panel administrativo pertenecen a la misma plataforma.
 4. Esta fase no procesa reservas, disponibilidad, pagos ni autenticación reales.
 5. No se sincroniza inventario con Airbnb ni con otros canales en esta fase.
+6. Cada propiedad recibe un número permanente de tres dígitos dentro de El Registro.
+7. Un número asignado no se reutiliza, aunque la propiedad cambie de estado o se archive.
+8. Los estados oficiales son Detectada, En estudio, Negociación, En obra y Abierta.
 
 ## Organización y sedes
 
@@ -37,7 +40,7 @@ Solo se consideran confirmadas las restricciones expresas del encargo inicial. L
 
 - La salida debe ser posterior a la entrada.
 - Toda consulta debe indicar al menos una persona huésped.
-- La interfaz actual rechaza fechas de calendario inválidas y entradas pasadas; esto protege la consulta, pero no calcula disponibilidad.
+- La foundation actual no valida ni envía fechas: el formulario permanece deshabilitado hasta aprobar reglas y persistencia.
 - La disponibilidad futura deberá calcularse dentro de una sede y una zona horaria definidas.
 - **Pendiente de confirmar con la cliente:** hora de corte de inventario, estadía mínima, estadía máxima y anticipación mínima.
 - **Pendiente de confirmar con la cliente:** tratamiento de sobreventa, cupos de seguridad y reservas grupales.
@@ -55,9 +58,9 @@ Solo se consideran confirmadas las restricciones expresas del encargo inicial. L
 
 ## Solicitudes y reservas
 
-El dashboard usa solicitudes como concepto previo a una reserva confirmada. El ciclo definitivo todavía no está aprobado.
+Pen usa solicitudes como concepto previo a una reserva confirmada. El ciclo definitivo todavía no está aprobado.
 
-El formulario público actual no crea una solicitud persistente. Valida datos mínimos, exige aceptación del aviso provisional y prepara un mensaje que declara expresamente que la conversación no confirma una reserva. El número demostrativo de WhatsApp está bloqueado en producción.
+La foundation pública no crea solicitudes, no recoge datos y no abre canales externos. `/solicitar-estancia` muestra la arquitectura prevista con controles deshabilitados y declara que una solicitud futura no confirmará disponibilidad ni reserva.
 
 ### Ciclo provisional
 

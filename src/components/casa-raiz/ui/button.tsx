@@ -1,35 +1,35 @@
 import Link from "next/link";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 
-import { Icon } from "@/components/ui/icon";
-import type { IconName } from "@/types/content";
+import { Icon } from "@/components/casa-raiz/ui/icon";
+import type { IconName } from "@/types/casa-raiz";
 
-export type CasaRaizButtonVariant = "dark" | "primary" | "secondary" | "text";
+export type ButtonVariant = "dark" | "ghost" | "primary" | "secondary" | "text";
 
-const variantClassNames: Record<CasaRaizButtonVariant, string> = {
+const variants: Record<ButtonVariant, string> = {
   dark: "cr-button--dark",
+  ghost: "cr-button--ghost",
   primary: "cr-button--primary",
   secondary: "cr-button--secondary",
   text: "cr-button--text",
 };
 
-export function casaRaizButtonClassName(
-  variant: CasaRaizButtonVariant = "primary",
-  className = "",
-): string {
-  return `cr-button ${variantClassNames[variant]} ${className}`.trim();
+function buttonClassName(variant: ButtonVariant, className: string): string {
+  return `cr-button ${variants[variant]} ${className}`.trim();
 }
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  readonly icon?: IconName;
   readonly loading?: boolean;
   readonly loadingLabel?: string;
-  readonly variant?: CasaRaizButtonVariant;
+  readonly variant?: ButtonVariant;
 }
 
 export function Button({
   children,
   className = "",
   disabled,
+  icon,
   loading = false,
   loadingLabel = "Cargando",
   type = "button",
@@ -39,12 +39,13 @@ export function Button({
   return (
     <button
       aria-busy={loading || undefined}
-      className={casaRaizButtonClassName(variant, className)}
+      className={buttonClassName(variant, className)}
       disabled={disabled || loading}
       type={type}
       {...props}
     >
-      {loading ? loadingLabel : children}
+      <span>{loading ? loadingLabel : children}</span>
+      {icon ? <Icon name={icon} size={16} /> : null}
     </button>
   );
 }
@@ -53,18 +54,21 @@ interface ButtonLinkProps {
   readonly children: ReactNode;
   readonly className?: string;
   readonly href: string;
-  readonly variant?: CasaRaizButtonVariant;
+  readonly icon?: IconName;
+  readonly variant?: ButtonVariant;
 }
 
 export function ButtonLink({
   children,
   className = "",
   href,
+  icon,
   variant = "primary",
 }: ButtonLinkProps) {
   return (
-    <Link className={casaRaizButtonClassName(variant, className)} href={href}>
-      {children}
+    <Link className={buttonClassName(variant, className)} href={href}>
+      <span>{children}</span>
+      {icon ? <Icon name={icon} size={16} /> : null}
     </Link>
   );
 }
@@ -88,7 +92,7 @@ export function IconButton({
       type={type}
       {...props}
     >
-      <Icon name={icon} size={19} />
+      <Icon name={icon} size={18} />
     </button>
   );
 }

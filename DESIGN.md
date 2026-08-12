@@ -1,67 +1,66 @@
 ---
 name: "Casa Raíz · El Registro"
-description: "Sistema visual y de producto oficial derivado de la propuesta Pen."
+description: "Foundation visual y de producto oficial derivada de Pen."
 authority: "design/casa-raiz-product.pen"
 colors:
   background: "#F2EEE6"
   surface: "#F8F6F1"
-  surfaceMuted: "#E8E2D6"
+  surfaceAlt: "#E8E2D6"
   text: "#16150F"
   textMuted: "#6E685A"
   border: "#D5CDBC"
   accent: "#B8502E"
-  onAccent: "#FFFFFF"
+  moss: "#4A5A3C"
   sidebar: "#16150F"
 typography:
   brand: "Fraunces variable"
   ui: "Inter variable"
 geometry:
-  radius: "0px; pills only for compact statuses"
+  radius: "2px en controles; pill solo para estados compactos"
   line: "1px"
   publicMax: "1440px"
+  publicContent: "1312px"
   adminSidebar: "264px"
+  adminTopbar: "74px"
 ---
 
 # Casa Raíz · El Registro
 
-## Authority
+## Autoridad
 
-The Casa Raíz Pen product file is the official visual and product authority. Umbral and Stitch are historical references only and do not contribute runtime decisions to migrated surfaces.
+`design/casa-raiz-product.pen` es la única fuente de verdad visual y de producto. Ante cualquier diferencia entre código, documentación y Pen, **Pen gana**.
 
-## Product Mechanism
+Umbral, Stitch, Claude Design y las primeras implementaciones públicas fueron eliminados del working tree. Su historia permanece en Git; no son referencias, dependencias ni fuentes de decisiones actuales.
 
-Every property receives a permanent, zero-padded registry number: `001`, `002`, `003`, and onward. Numbers are never reused. The public collection and administrative console share the same property identity and lifecycle: detected, under study, negotiation, renovation, and open.
+## Mecanismo de producto
 
-## Visual Grammar
+Cada propiedad recibe un número permanente con tres dígitos. Los números no se reutilizan. Los estados oficiales son Detectada, En estudio, Negociación, En obra y Abierta. El número y el estado conectan la colección pública, la consola, los tipos y la futura persistencia.
 
-- Warm light fields, dark ink, fine rules, restrained terracotta, and an approved near-black administrative sidebar.
-- Fraunces carries brand statements and registry numbers; Inter carries navigation, controls, operational data, and body copy.
-- Controls are rectangular, borders are one pixel, and shadows are reserved for temporary overlays.
-- Registry numbers, status language, and row structures communicate product state rather than decorate the page.
-- Public pages are spacious and narrative; the console is denser and task-oriented while sharing tokens and status semantics.
-- Mobile recomposes reading order and navigation. It is not a mechanically compressed desktop canvas.
+## Gramática visual
 
-## Semantic Tokens
+- Campos hueso, tinta oscura, reglas finas, terracota contenida y una sección de acción musgo.
+- Fraunces lleva titulares y números; Inter lleva navegación, cuerpo, controles y operación.
+- Controles rectangulares, radios cero y sombras solo cuando una capa temporal las necesite.
+- Numeración, estados y filas expresan estructura real del producto; no decoran.
+- La home alterna densidad editorial, registro oscuro, galería y CTA sin crear espacios vacíos gigantes.
+- La consola es deliberadamente más densa y conserva el sidebar oscuro de 264 px.
+- Móvil recompone el primer viewport: hero de 430 px, registro compacto y CTA inferior. No escala desktop mecánicamente.
 
-All migrated components consume `--cr-*` variables. Raw Pen palette names such as bone, clay, and moss are translation inputs, never component APIs. Palette changes must be possible without editing component markup.
+## Tokens
 
-The Phase 1 implementation defines background, surface, muted surface, text, muted text, border, accent, success, warning, danger, info, sidebar, sidebar text, sidebar muted, brand font, and UI font roles in `src/styles/casa-raiz.css`.
+Los componentes consumen roles `--cr-*` definidos en `src/styles/casa-raiz.css`. Los nombres de paleta de Pen son entradas de traducción, no APIs de componente. Fuentes y hexadecimales no aparecen en JSX.
 
-## Product Truth
+## Verdad de datos
 
-Only property `001` represents the active founding property concept. Its location, rates, capacities, rooms, services, photography, and operational details remain provisional. Properties `002` onward and all people, metrics, dates, prices, reservations, and operational states in the console are explicitly demonstrative mocks.
+`001` representa solo el concepto de primera sede. Su ubicación, fechas, tarifas, capacidades, habitaciones, servicios y fotografías siguen pendientes. `002`–`004` y toda persona, porcentaje, reserva, solicitud, precio o dato operativo son DEMO y viven en `src/mocks/casa-raiz/`.
 
-## Accessibility Floor
+## Accesibilidad
 
-Target WCAG 2.2 AA, semantic landmarks, visible focus, keyboard navigation, real labels, status text in addition to color, touch targets of at least 44 pixels, usable layouts from 320 pixels, and a complete `prefers-reduced-motion` path.
+Objetivo WCAG 2.2 AA: landmarks, un `h1`, skip link, foco visible, teclado, estados que no dependen del color, targets de 44 px, uso desde 320 px y reducción de movimiento.
 
-## Migration Scope
+## Alcance implementado
 
-Phase 1 completes the public collection at `/`, provides explicit deferred states for `/casas/[slug]` and `/solicitar-estancia`, and establishes the administrative shell. Detailed property, stay-request, and console A1-A5 experiences remain Phase 2 work.
-
-## Implementation Status
-
-- `/` is the first fully migrated Pen surface.
-- `/admin` uses the approved Pen sidebar, property selector, topbar, navigation groups, and an honest empty state rather than simulated operations.
-- Current Casa Raíz media, properties, rooms, people, rates, availability, requests, and reservations are DEMO or provisional as marked in their mocks.
-- Umbral components, styles, mocks, runtime types, local assets, and visual-only tests were removed after the Pen home became active. Historical design references and changelog records remain archived.
+- `/`: reproducción de Público · 01 La Colección.
+- `/casas/[slug]`: foundation separada de propiedad con mosaico, identidad y habitaciones DEMO.
+- `/solicitar-estancia`: foundation del formulario Pen, todavía deshabilitada y sin persistencia.
+- `/admin`: `AdminShell`, sidebar, property switcher, topbar y navegación Pen; A1–A5 siguen pendientes.

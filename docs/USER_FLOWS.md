@@ -1,133 +1,79 @@
 # User Flows
 
-**Estado:** Flujos iniciales  
-**Última actualización:** 2026-08-02
+**Estado:** Foundation Pen
+**Última actualización:** 2026-08-11
 
 ## Convenciones
 
-- **Actual:** existe como interfaz navegable en esta fase.
-- **Preparado:** existe la estructura visual, pero no guarda ni consulta datos.
-- **Futuro:** requiere descubrimiento e implementación posterior.
+- **Actual:** interfaz navegable implementada.
+- **Preparado:** estructura Pen disponible, sin datos ni comportamiento productivo.
+- **Futuro:** requiere reglas e infraestructura.
 
-## Descubrir la colección y una sede
+## Descubrir la colección
 
 **Estado:** Actual
 
 1. La persona entra a `/`.
-2. Comprende la propuesta de empresa, el manifiesto y la filosofía de hospitalidad.
-3. Abre `/sedes` para revisar la sede activa y el espacio de próxima apertura.
-4. Entra a `/sedes/casa-raiz-centro` para recorrer casa, habitaciones, amenidades, experiencia, galería y ubicación.
-5. Puede iniciar una consulta general o contextual desde el primer pantallazo y desde la sede.
-6. Llega a `/reservar` o `/contacto` sin interpretar la acción como reserva confirmada.
+2. Comprende el concepto desde el hero y el manifiesto.
+3. Recorre El Registro y sus números permanentes.
+4. Distingue `001` como abierta y `002`–`004` como DEMO.
+5. Revisa el preview, galería y habitaciones demostrativas de `001`.
+6. Puede abrir la ficha separada o iniciar una solicitud.
 
-**Pendiente de confirmar con la cliente:** orden final de contenidos, llamados a la acción y argumentos de reserva directa.
+En móvil, el primer viewport prioriza hero, registro y CTA inferior; no comprime la composición desktop.
 
-## Consultar disponibilidad
+## Ver una propiedad
 
 **Estado:** Preparado
 
-1. La persona elige entrada, salida y número de huéspedes.
-2. El panel nativo valida fechas, orden cronológico y mínimo de una persona huésped.
-3. Pulsa “Continuar consulta” y llega a `/reservar` con sede, fechas y huéspedes precargados en la URL.
-4. En esta fase no se consulta inventario ni se promete disponibilidad.
-5. En una fase futura, el servidor validará sede, capacidad, zona horaria e inventario antes de mostrar opciones.
+1. La persona abre `/casas/casa-raiz-001` desde El Registro.
+2. Revisa mosaico, identidad, estado y habitaciones.
+3. Ve el aviso explícito de que ubicación, inventario, precio y fotografía son DEMO.
+4. Puede avanzar a `/solicitar-estancia`.
 
-**Pendiente de confirmar con la cliente:** si el resultado permitirá reserva inmediata, solicitud manual o ambos caminos.
+La ficha completa de Público · 02 sigue pendiente.
 
 ## Solicitar una estancia
 
 **Estado:** Preparado
 
-1. La persona abre `/reservar` de forma general o con datos precargados.
-2. Selecciona sede y preferencia de habitación, completa fechas, huéspedes y contacto.
-3. Acepta el aviso provisional de uso de datos.
-4. La interfaz valida los campos y enfoca el primer error.
-5. Construye un mensaje estructurado que aclara que la consulta no confirma una reserva.
-6. En desarrollo abre WhatsApp sin guardar datos; en producción el número demostrativo queda bloqueado.
+1. La persona abre `/solicitar-estancia`.
+2. Comprende que una solicitud futura no confirmará disponibilidad ni reserva.
+3. Ve los campos previstos y el resumen de condiciones.
+4. El fieldset y el envío permanecen deshabilitados.
 
-**Pendiente de confirmar con la cliente:** datos obligatorios, consentimiento, pago, confirmación y tiempo de respuesta.
+Antes de habilitar el flujo deben aprobarse campos, consentimiento, privacidad, validación de servidor, antiabuso, persistencia y canal de respuesta.
 
-## Contactar por WhatsApp
+## Revisar la consola
 
 **Estado:** Preparado
 
-1. La persona completa un formulario de consulta en `/reservar`, `/contacto` o la página de una sede.
-2. El sistema valida la información y prepara un mensaje contextual para `wa.me`.
-3. El número actual es demostrativo y solo se permite fuera de producción.
-4. La interfaz conserva un enlace directo de respaldo si el navegador bloquea la nueva ventana.
+1. El equipo abre `/admin` sin datos reales.
+2. Reconoce `001` en el property switcher.
+3. Recorre los grupos Operación, Alojamiento, Contenido y Administración.
+4. Solo `Hoy` está habilitado.
+5. El estado central explica que la operación llega en Fase 2.
 
-**Pendiente de confirmar con la cliente:** número, horarios, responsable, mensaje precargado y consentimiento para el canal.
+`/admin` no puede usar datos reales antes de autenticación, autorización y RLS.
 
-## Revisar la operación diaria
-
-**Estado:** Actual con datos simulados
-
-1. El equipo entra a `/admin` sin autenticación durante esta fase.
-2. Revisa sede activa, fecha e indicadores.
-3. Comprueba ocupación, llegadas, salidas y solicitudes.
-4. Consulta estado de habitaciones.
-5. Observa el pulso semanal y la actividad reciente.
-
-**Pendiente de confirmar con la cliente:** orden de prioridad, indicadores oficiales y acciones rápidas necesarias por rol.
-
-## Cambiar de sede
-
-**Estado:** Preparado
-
-1. La persona abre el selector de sede.
-2. Elige una propiedad autorizada.
-3. La interfaz futura conservará el contexto en navegación y consultas.
-4. Los datos se limitarán a la sede elegida, salvo vistas organizacionales autorizadas.
-
-Actualmente solo existe una opción simulada.
-
-**Pendiente de confirmar con la cliente:** sede predeterminada, persistencia de selección y vistas consolidadas entre sedes.
-
-## Gestionar una solicitud
+## Cambiar de propiedad
 
 **Estado:** Futuro
 
-1. Recepción abre una solicitud pendiente.
-2. Revisa fechas, huéspedes, preferencia e historial de contacto.
-3. Comprueba inventario y tarifa.
-4. Cotiza, confirma, rechaza o pide información.
-5. El sistema registra actor, cambio y comunicación.
+1. Una persona autenticada abre el property switcher.
+2. Elige una propiedad permitida.
+3. Navegación, consultas y acciones conservan ese contexto.
+4. El servidor y RLS limitan los datos a la asignación autorizada.
 
-**Pendiente de confirmar con la cliente:** estados, SLA de respuesta, plantillas y permisos de aprobación.
-
-## Check-in
+## Gestionar solicitudes, reservas y estancia
 
 **Estado:** Futuro
 
-1. Recepción abre la llegada.
-2. Verifica identidad y datos requeridos.
-3. Confirma o ajusta la unidad asignada.
-4. Registra pago o garantía si aplica.
-5. Entrega información de la casa.
-6. Marca la estancia como activa.
+- revisar y responder solicitudes;
+- comprobar inventario y tarifa;
+- cotizar o confirmar según reglas;
+- registrar actor y cambios;
+- asignar habitación o cama;
+- gestionar check-in, check-out, limpieza e incidencias.
 
-**Pendiente de confirmar con la cliente:** requisitos legales, depósito, firma, asignación de cama y proceso para llegadas tardías.
-
-## Check-out
-
-**Estado:** Futuro
-
-1. Recepción revisa saldos e incidencias.
-2. Registra salida.
-3. La unidad cambia al estado operativo correspondiente.
-4. Se genera una tarea de limpieza si aplica.
-5. Se solicita retroalimentación según consentimiento.
-
-**Pendiente de confirmar con la cliente:** cierre financiero, inspección, daños, llaves y automatizaciones posteriores.
-
-## Gestionar contenido
-
-**Estado:** Futuro
-
-1. Una persona autorizada elige una sede.
-2. Edita contenido o reemplaza una imagen.
-3. Previsualiza la experiencia pública.
-4. Envía a aprobación o publica.
-5. El sistema conserva versión y actor.
-
-**Pendiente de confirmar con la cliente:** roles editoriales, flujo de aprobación, idiomas y proveedor de almacenamiento.
+Estados, SLA, documentos, pagos, cancelación, no-show y permisos siguen pendientes de aprobación.

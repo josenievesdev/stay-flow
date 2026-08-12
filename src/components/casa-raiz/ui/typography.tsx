@@ -13,22 +13,8 @@ export function SectionLabel({
   return (
     <p className={`cr-section-label ${className}`.trim()} {...props}>
       {index ? <span aria-hidden="true">{index}</span> : null}
-      {children}
+      <span>{children}</span>
     </p>
-  );
-}
-
-interface MetricProps extends HTMLAttributes<HTMLDivElement> {
-  readonly label: string;
-  readonly value: string;
-}
-
-export function Metric({ className = "", label, value, ...props }: MetricProps) {
-  return (
-    <div className={`cr-metric ${className}`.trim()} {...props}>
-      <span className="cr-metric__value">{value}</span>
-      <span className="cr-metric__label">{label}</span>
-    </div>
   );
 }
 

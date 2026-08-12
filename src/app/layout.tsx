@@ -1,16 +1,10 @@
 import type { Metadata } from "next";
-import { Fraunces, Inter, Manrope } from "next/font/google";
+import { Fraunces, Inter } from "next/font/google";
 
 import "@/styles/globals.css";
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const manrope = Manrope({
-  variable: "--font-manrope",
   subsets: ["latin"],
   display: "swap",
 });
@@ -27,7 +21,7 @@ export const metadata: Metadata = {
     template: "%s | Casa Raíz",
   },
   description:
-    "Colección demostrativa de casas numeradas con identidad permanente dentro de El registro.",
+    "Casa Raíz es una colección numerada: cada propiedad conserva para siempre su lugar en El Registro.",
 };
 
 export default function RootLayout({
@@ -37,7 +31,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      className={`${fraunces.variable} ${inter.variable} ${manrope.variable}`}
+      className={`${fraunces.variable} ${inter.variable}`}
       data-scroll-behavior="smooth"
       lang="es"
     >

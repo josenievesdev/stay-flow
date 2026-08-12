@@ -1,7 +1,7 @@
 # Database Model
 
 **Estado:** Modelo conceptual, sin base de datos implementada  
-**Última actualización:** 2026-08-02
+**Última actualización:** 2026-08-11
 
 ## Alcance
 
@@ -16,6 +16,8 @@ Este documento prepara una futura implementación en PostgreSQL/Supabase. No exi
 5. Tarifas, reservas y asignaciones deben conservar historia.
 6. Archivar sustituye a eliminar cuando exista relación histórica.
 7. Toda tabla expuesta deberá tener Row Level Security.
+8. El identificador interno será opaco; `registry_number` será la identidad pública permanente.
+9. `registry_number` no se reutiliza después de archivo, cierre o descarte.
 
 ## Relación conceptual
 
@@ -45,7 +47,7 @@ erDiagram
 | Entidad propuesta | Campos principales | Observaciones |
 | --- | --- | --- |
 | `organizations` | `id`, `name`, `slug`, `status`, timestamps | Tenant principal |
-| `properties` | `id`, `organization_id`, `name`, `slug`, `timezone`, `currency`, `status` | Sede operativa |
+| `properties` | `id`, `organization_id`, `registry_number`, `name`, `slug`, `timezone`, `currency`, `status` | Sede operativa; número público permanente |
 | `profiles` | `id`, nombre, contacto, locale | Extiende `auth.users` sin duplicar credenciales |
 | `memberships` | `id`, `organization_id`, `profile_id`, `role`, `status` | Acceso a organización |
 | `property_assignments` | `membership_id`, `property_id` | Limita acceso a sedes cuando aplique |
@@ -132,6 +134,7 @@ Los documentos de identidad, si fueran obligatorios, requieren cifrado, retenci�
 - Fechas de salida posteriores a entrada.
 - Importes no negativos y moneda explícita.
 - `slug` único dentro de su ámbito.
+- `registry_number` único dentro de la organización, con tres dígitos públicos y prohibición de reutilización.
 - Códigos de habitación únicos por propiedad.
 - Una membresía activa única por organización y perfil.
 - Toda relación hija debe coincidir en `organization_id` o `property_id` con su padre.

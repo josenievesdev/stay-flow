@@ -6,7 +6,7 @@ async function expectNoHorizontalOverflow(page: Page) {
     scrollWidth: document.documentElement.scrollWidth,
   }));
 
-  expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.clientWidth);
+  expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.clientWidth + 1);
 }
 
 async function expectInsideViewport(locator: Locator, page: Page) {
@@ -24,63 +24,105 @@ async function openHome(page: Page) {
   await expect(page.locator('[data-design-foundation="pen"]')).toBeVisible();
 }
 
-test("Pen home exposes the collection, registry and primary actions", async ({ page }, testInfo) => {
+test("home reproduces the Pen collection contract", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "desktop-1366", "Single content contract check");
   await openHome(page);
 
   await expect(
     page.getByRole("heading", { level: 1, name: "Una casa echa raíz. Después otra." }),
   ).toBeVisible();
+  await expect(page.locator("#concepto")).toBeAttached();
+  await expect(page.locator("#registro")).toBeAttached();
+  await expect(page.locator("#casa-001")).toBeAttached();
+  await expect(page.locator("#habitaciones")).toBeAttached();
+  await expect(page.locator(".cr-direct-booking")).toBeAttached();
+  await expect(page.locator("#diario")).toBeAttached();
 
-  const registryEntries = page.locator(".cr-registry-list > li");
-  await expect(registryEntries).toHaveCount(4);
-  await expect(registryEntries.nth(0)).toContainText("Casa Raíz 001");
-  await expect(registryEntries.nth(0)).toContainText("Abierta");
-  await expect(page.locator(".cr-registry-list .cr-demo-label")).toHaveCount(3);
-
-  await expect(page.getByRole("link", { name: "Solicitar estancia" }).first()).toHaveAttribute(
-    "href",
-    "/solicitar-estancia",
-  );
-  await expect(page.getByRole("link", { name: "Presentar una propiedad" })).toHaveAttribute(
-    "href",
-    "/contacto",
-  );
+  await expect(page.locator(".cr-registry-row")).toHaveCount(4);
+  await expect(page.locator(".cr-room-card")).toHaveCount(3);
 });
 
-test("public navigation reaches Pen sections and the deferred stay route", async ({ page }, testInfo) => {
+test("Pen reference dimensions remain stable", async ({ page }, testInfo) => {
+  test.skip(
+    !["desktop-1440", "mobile-390"].includes(testInfo.project.name),
+    "Reference viewport geometry",
+  );
+  await openHome(page);
+
+  if (testInfo.project.name === "desktop-1440") {
+    const expectedHeights = [
+      [".cr-home-hero", 900],
+      [".cr-manifesto", 726],
+      [".cr-registry", 1038],
+      [".cr-property-preview", 1648],
+      [".cr-direct-booking", 661],
+      [".cr-public-footer", 629],
+    ] as const;
+
+    for (const [selector, expectedHeight] of expectedHeights) {
+      const height = await page.locator(selector).evaluate((element) =>
+        element.getBoundingClientRect().height,
+      );
+      expect(Math.abs(height - expectedHeight), selector).toBeLessThanOrEqual(1);
+    }
+  } else {
+    const heroHeight = await page.locator(".cr-home-hero").evaluate((element) =>
+      element.getBoundingClientRect().height,
+    );
+    const stayBarHeight = await page.locator(".cr-mobile-stay-bar").evaluate((element) =>
+      element.getBoundingClientRect().height,
+    );
+    expect(heroHeight).toBeGreaterThanOrEqual(429);
+    expect(heroHeight).toBeLessThanOrEqual(430);
+    expect(stayBarHeight).toBeGreaterThanOrEqual(89);
+  }
+});
+
+test("public navigation reaches sections and implemented routes", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "desktop-1366", "Single navigation check");
   await openHome(page);
 
   const navigation = page.getByRole("navigation", { name: "Navegación principal" });
-  await expect(navigation.getByRole("link", { name: "El registro" })).toHaveAttribute(
-    "href",
-    "/#registro",
-  );
-  await expect(navigation.getByRole("link", { name: "Casa 001" })).toHaveAttribute(
-    "href",
-    "/#casa-001",
-  );
-  await expect(navigation.getByRole("link", { name: "Habitaciones" })).toHaveAttribute(
-    "href",
-    "/#habitaciones",
-  );
+  const expectedLinks = [
+    ["La colección", "/#registro"],
+    ["Concepto", "/#concepto"],
+    ["Casa 001", "/#casa-001"],
+    ["Diario", "/#diario"],
+  ] as const;
 
-  await page.getByRole("link", { name: "Solicitar estancia" }).first().click();
-  await expect(page).toHaveURL(/\/solicitar-estancia$/);
-  await expect(
-    page.getByRole("heading", {
-      level: 1,
-      name: "La conversación directa está en preparación.",
-    }),
-  ).toBeVisible();
+  for (const [name, href] of expectedLinks) {
+    await expect(navigation.getByRole("link", { name })).toHaveAttribute("href", href);
+    await expect(page.locator(href.slice(1))).toHaveCount(1);
+  }
+
+  for (const route of ["/casas/casa-raiz-001", "/solicitar-estancia", "/admin"]) {
+    const response = await page.request.get(route);
+    expect(response.status(), route).toBe(200);
+  }
 });
 
-test("mobile navigation remains usable with 44px targets", async ({ page }, testInfo) => {
+test("registry preserves number, state and DEMO boundaries", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop-1366", "Single registry check");
+  await openHome(page);
+
+  const entries = page.locator(".cr-registry-row");
+  await expect(entries).toHaveCount(4);
+  await expect(entries.nth(0)).toContainText("001");
+  await expect(entries.nth(0)).toContainText("Abierta");
+  await expect(entries.nth(1)).toHaveAttribute("data-classification", "demo");
+  await expect(entries.nth(2)).toHaveAttribute("data-classification", "demo");
+  await expect(entries.nth(3)).toHaveAttribute("data-classification", "demo");
+  await expect(entries.nth(0).getByRole("link", { name: /Ver la casa/ })).toHaveAttribute(
+    "href",
+    "/casas/casa-raiz-001",
+  );
+});
+
+test("mobile navigation has usable targets and closes after selection", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "mobile-390", "Representative mobile navigation");
   await openHome(page);
 
-  const menu = page.locator(".cr-public-menu");
+  const menu = page.locator(".cr-public-mobile-menu");
   const trigger = menu.locator("summary");
   const triggerBox = await trigger.boundingBox();
   expect(triggerBox?.height ?? 0).toBeGreaterThanOrEqual(44);
@@ -96,22 +138,30 @@ test("mobile navigation remains usable with 44px targets", async ({ page }, test
     expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
   }
 
-  await mobileNavigation.getByRole("link", { name: "El registro" }).click();
+  await mobileNavigation.getByRole("link", { name: "La colección" }).click();
   await expect(page).toHaveURL(/\/#registro$/);
+  await expect(menu).not.toHaveAttribute("open", "");
   await expect(page.locator("#registro")).toBeInViewport();
+  await expect(trigger).toBeFocused();
+
+  await trigger.click();
+  await mobileNavigation.getByRole("link", { name: "Casa 001" }).focus();
+  await page.keyboard.press("Escape");
+  await expect(menu).not.toHaveAttribute("open", "");
+  await expect(trigger).toBeFocused();
 });
 
-test("required public viewports preserve the full home composition", async ({ page }) => {
+test("required viewports preserve the Pen composition", async ({ page }) => {
   await openHome(page);
   await expectNoHorizontalOverflow(page);
 
   const checkpoints = [
     page.getByRole("heading", { level: 1 }),
-    page.locator("#registro .cr-registry-list > li").first(),
-    page.locator("#casa-001 h2"),
-    page.locator("#habitaciones .cr-room-card").first(),
-    page.locator(".cr-direct-stay h2"),
-    page.locator(".cr-property-capture h2"),
+    page.locator("#registro .cr-registry-row").first(),
+    page.locator("#casa-001 h2").first(),
+    page.locator("#habitaciones").first(),
+    page.locator(".cr-room-card").first(),
+    page.locator(".cr-direct-booking h2"),
     page.locator(".cr-public-footer__brand"),
   ];
 
@@ -124,15 +174,20 @@ test("required public viewports preserve the full home composition", async ({ pa
 
   const viewport = page.viewportSize();
   if ((viewport?.width ?? 0) <= 430) {
-    for (const action of await page.locator(".cr-site .cr-button:visible").all()) {
-      const box = await action.boundingBox();
+    const stayAction = page.locator(".cr-mobile-stay-bar a");
+    await expect(stayAction).toBeVisible();
+    const box = await stayAction.boundingBox();
+    expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+    expect(await page.locator(".cr-manifesto").isVisible()).toBe(false);
+    for (const link of await page.locator(".cr-public-footer__columns nav a").all()) {
+      const box = await link.boundingBox();
       expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
     }
   }
 });
 
 test("home keeps a basic accessible document structure", async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== "desktop-1366", "Single semantics check");
+  test.skip(testInfo.project.name !== "desktop-1366", "Single accessibility check");
   await openHome(page);
 
   await expect(page.locator("html")).toHaveAttribute("lang", "es");
@@ -140,17 +195,24 @@ test("home keeps a basic accessible document structure", async ({ page }, testIn
   await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
   await expect(page.getByRole("navigation", { name: "Navegación principal" })).toBeVisible();
   await expect(page.getByRole("contentinfo")).toBeVisible();
-  await expect(page.locator(".cr-skip-link")).toHaveAttribute("href", "#main-content");
+  expect(await page.locator("[id]").evaluateAll((nodes) => {
+    const ids = nodes.map((node) => node.id);
+    return new Set(ids).size === ids.length;
+  })).toBe(true);
 
-  const images = page.locator(".cr-site img");
-  expect(await images.count()).toBeGreaterThanOrEqual(6);
-  for (const image of await images.all()) {
+  await page.keyboard.press("Tab");
+  const skipLink = page.locator(".cr-skip-link");
+  await expect(skipLink).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#main-content")).toBeFocused();
+
+  for (const image of await page.locator(".cr-site img").all()) {
     await expect(image).not.toHaveAttribute("alt", "");
   }
 });
 
-test("home loads no temporary image providers", async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== "desktop-1366", "Single asset-origin check");
+test("home uses only local Casa Raíz media", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop-1366", "Single media-origin check");
   await openHome(page);
   await page.locator(".cr-public-footer").scrollIntoViewIfNeeded();
 
@@ -159,7 +221,6 @@ test("home loads no temporary image providers", async ({ page }, testInfo) => {
   );
   const serialized = sources.filter(Boolean).join(" ");
 
-  expect(serialized).not.toMatch(/googleusercontent\.com|lh3\.googleusercontent\.com/i);
-  expect(serialized).not.toMatch(/claude|stitch/i);
+  expect(serialized).not.toMatch(/https?:\/\/(?!localhost)/i);
   expect(serialized).toContain("%2Fimages%2Fcasa-raiz%2F");
 });

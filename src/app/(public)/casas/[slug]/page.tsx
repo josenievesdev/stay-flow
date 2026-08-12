@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 
-import { CasaRaizPublicShell } from "@/components/casa-raiz/public/public-shell";
+import { RoomCard } from "@/components/casa-raiz/public/room-card";
+import { PublicShell } from "@/components/casa-raiz/public/public-shell";
 import { ButtonLink } from "@/components/casa-raiz/ui/button";
 import { PropertyStatus } from "@/components/casa-raiz/ui/status";
-import { PropertyNumber, SectionLabel } from "@/components/casa-raiz/ui/typography";
-import {
-  casaRaizProperties,
-  getCasaRaizPropertyBySlug,
-} from "@/mocks/casa-raiz/properties";
+import { SectionLabel } from "@/components/casa-raiz/ui/typography";
+import { casaRaizPublicContent } from "@/mocks/casa-raiz/content";
+import { casaRaizProperties, getCasaRaizPropertyBySlug } from "@/mocks/casa-raiz/properties";
+import { casaRaizRooms } from "@/mocks/casa-raiz/rooms";
 
 export function generateStaticParams() {
   return casaRaizProperties
@@ -28,37 +29,59 @@ export async function generateMetadata({
   };
 }
 
-export default async function CasaRaizPropertyPage({ params }: PageProps<"/casas/[slug]">) {
+export default async function PropertyPage({ params }: PageProps<"/casas/[slug]">) {
   const { slug } = await params;
   const property = getCasaRaizPropertyBySlug(slug);
-
   if (!property) notFound();
 
+  const { propertyPage, primaryAction } = casaRaizPublicContent;
   return (
-    <CasaRaizPublicShell>
-      <main className="cr-placeholder-page" id="main-content">
-        <div className="cr-placeholder-page__inner">
-          <PropertyNumber number={property.registryNumber} size="large" />
-          <SectionLabel>Ficha de la casa · Fase 2</SectionLabel>
-          <div className="cr-placeholder-page__title-row">
+    <PublicShell>
+      <main className="cr-property-page" id="main-content" tabIndex={-1}>
+        <section aria-label={`Galería DEMO de ${property.publicName}`} className="cr-property-page__mosaic">
+          {property.images.map((image, index) => (
+            <div className={index === 0 ? "cr-property-page__mosaic-main" : undefined} key={image.id}>
+              <Image
+                alt={image.alt}
+                fill
+                sizes={index === 0 ? "70vw" : "30vw"}
+                src={image.src}
+                style={{ objectPosition: image.objectPosition }}
+              />
+            </div>
+          ))}
+        </section>
+
+        <section className="cr-property-page__intro">
+          <div>
+            <SectionLabel>Casa del Registro · {property.registryNumber}</SectionLabel>
             <h1>{property.publicName}</h1>
+            <p>{property.location.label}</p>
+          </div>
+          <div>
             <PropertyStatus status={property.status} />
-          </div>
-          <p>{property.summary}</p>
-          <p className="cr-placeholder-page__notice">
-            La ficha completa, el inventario y los servicios no forman parte de esta fase. No se
-            publican datos aún no confirmados.
-          </p>
-          <div className="cr-placeholder-page__actions">
-            <ButtonLink href="/" variant="secondary">
-              Volver al registro
-            </ButtonLink>
-            <ButtonLink href="/solicitar-estancia" variant="primary">
-              Solicitar estancia
+            <p>{propertyPage.intro}</p>
+            <p className="cr-demo-notice">{propertyPage.demoNotice}</p>
+            <ButtonLink href={primaryAction.href} icon="arrow-right">
+              {primaryAction.label}
             </ButtonLink>
           </div>
-        </div>
+        </section>
+
+        <section aria-labelledby="cr-property-rooms-title" className="cr-property-page__rooms" id="habitaciones">
+          <div>
+            <SectionLabel>Habitaciones · Demo</SectionLabel>
+            <h2 id="cr-property-rooms-title">Dónde dormir</h2>
+          </div>
+          <ul className="cr-room-grid">
+            {casaRaizRooms.map((room) => (
+              <li key={room.id}>
+                <RoomCard room={room} />
+              </li>
+            ))}
+          </ul>
+        </section>
       </main>
-    </CasaRaizPublicShell>
+    </PublicShell>
   );
 }

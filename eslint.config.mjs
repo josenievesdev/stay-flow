@@ -14,7 +14,6 @@ const eslintConfig = defineConfig([
     "test-results/**",
     "out/**",
     "build/**",
-    "docs/design-references/claude_umbral/extracted/support.js",
     "next-env.d.ts",
   ]),
 ]);

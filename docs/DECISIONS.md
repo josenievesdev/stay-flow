@@ -1,157 +1,100 @@
 # Decisions
 
-**Formato:** Registro ligero de decisiones de arquitectura  
+**Formato:** registro ligero de decisiones
 **Última actualización:** 2026-08-11
 
 ## Índice
 
 | ID | Decisión | Estado |
 | --- | --- | --- |
-| ADR-001 | Next.js App Router como base | Aceptada |
+| ADR-001 | Next.js App Router | Aceptada |
 | ADR-002 | Route groups para público y administración | Aceptada |
-| ADR-003 | Variables CSS como fuente de tokens | Aceptada |
-| ADR-004 | Mocks tipados fuera de componentes | Aceptada |
-| ADR-005 | Componentes de servidor por defecto | Aceptada |
-| ADR-006 | No integrar Supabase en la fundación | Aceptada |
-| ADR-007 | Features creadas cuando exista lógica real | Aceptada |
-| ADR-008 | Imágenes demostrativas centralizadas | Actualizada por ADR-015 |
+| ADR-003 | Tokens CSS semánticos `--cr-*` | Aceptada |
+| ADR-004 | Mocks tipados fuera de JSX | Aceptada |
+| ADR-005 | Server Components por defecto | Aceptada |
+| ADR-006 | Supabase diferido | Aceptada |
+| ADR-007 | Features creadas con lógica real | Aceptada |
+| ADR-008 | Media DEMO local | Actualizada |
 | ADR-009 | npm y dependencias mínimas | Aceptada |
 | ADR-010 | Vitest y Playwright por capas | Aceptada |
-| ADR-011 | Consulta provisional mediante WhatsApp | Temporal |
-| ADR-012 | Stitch v4 como dirección visual pública | Sustituida en `/` |
-| ADR-013 | Flujo de consulta responsive reutilizable | Aceptada |
-| ADR-014 | Umbral como dirección exclusiva de la home | Sustituida por ADR-015 |
-| ADR-015 | Pen y El registro como foundation oficial | Aceptada |
+| ADR-011 | WhatsApp provisional | Sustituida |
+| ADR-012 | Stitch como dirección visual | Histórica, sustituida |
+| ADR-013 | Flujo de consulta anterior | Histórica, sustituida |
+| ADR-014 | Umbral como dirección de home | Histórica, sustituida |
+| ADR-015 | Pen y El Registro como foundation oficial | Aceptada |
+| ADR-016 | Limpieza definitiva sin runtime visual heredado | Aceptada |
 
 ## ADR-001 · Next.js App Router
 
-**Contexto:** La plataforma requiere sitio público, panel, rutas futuras de API, SEO y separación entre renderizado de servidor y cliente.
-
-**Decisión:** Usar Next.js estable con App Router, React y TypeScript estricto.
-
-**Consecuencia:** Las APIs y convenciones se validan contra la documentación local de la versión instalada. No se asumen patrones de versiones anteriores.
+Usar Next.js 16 con App Router, React 19 y TypeScript estricto. Las convenciones se validan contra la documentación instalada en `node_modules/next/dist/docs/`.
 
 ## ADR-002 · Route groups
 
-**Contexto:** Público y administración tienen densidad y composición diferentes, pero comparten identidad y layout raíz.
-
-**Decisión:** Organizar las rutas en `app/(public)` y `app/(admin)` sin alterar `/` ni `/admin`.
-
-**Consecuencia:** Cada área puede adquirir layouts propios cuando exista una necesidad real.
+Separar `(public)` y `(admin)` sin alterar las URLs. Público y consola comparten identidad, no layout ni densidad.
 
 ## ADR-003 · Tokens CSS semánticos
 
-**Contexto:** La paleta debe ser consistente, reemplazable y consumible por Tailwind.
-
-**Decisión:** Definir colores, sombras y tipografías en `src/styles/globals.css`, exponerlos a Tailwind y prohibir hexadecimales en componentes.
-
-**Consecuencia:** Un cambio de marca se concentra en tokens y no en búsquedas globales de color.
+Centralizar colores, tipografía y geometría en `src/styles/casa-raiz.css`. JSX no contiene fuentes ni hexadecimales. `globals.css` solo carga Tailwind como infraestructura y el sistema Casa Raíz.
 
 ## ADR-004 · Mocks tipados
 
-**Contexto:** La interfaz necesita verse completa sin convertir contenido provisional en lógica.
-
-**Decisión:** Centralizar contenido público e información administrativa en `src/mocks`, validados con `satisfies` contra contratos de `src/types`.
-
-**Consecuencia:** Reemplazar mocks por repositorios futuros no obliga a reescribir componentes.
+Todo dato DEMO o provisional vive en `src/mocks/casa-raiz/` y satisface contratos de `src/types/casa-raiz.ts`. Los componentes no inventan ubicaciones, tarifas, personas ni operación.
 
 ## ADR-005 · Servidor por defecto
 
-**Contexto:** La mayor parte del contenido es editorial, pero menú, diálogo de consulta y formulario requieren estado y eventos del navegador.
-
-**Decisión:** Mantener Server Components por defecto y limitar `use client` al shell de diálogos, sus disparadores y los formularios.
-
-**Consecuencia:** El contenido y las rutas se renderizan en servidor; solo la interacción necesaria se hidrata. Los overlays conservan semántica, foco y cierre nativos mediante `<dialog>`.
+Mantener Server Components salvo interacción necesaria. Actualmente solo el menú móvil público requiere `use client`.
 
 ## ADR-006 · Supabase diferido
 
-**Contexto:** Las reglas, el modelo y la seguridad aún no están confirmados.
-
-**Decisión:** Reservar el límite `src/lib/supabase` sin instalar SDK, crear clientes ni definir variables.
-
-**Consecuencia:** Se evita una integración prematura y se exige diseñar RLS antes de usar datos reales.
+No instalar SDK ni crear clientes hasta aprobar modelo, tenancy, autenticación y RLS. `src/lib/supabase/README.md` conserva únicamente el límite previsto.
 
 ## ADR-007 · Features bajo demanda
 
-**Contexto:** La arquitectura objetivo enumera properties, rooms, availability, pricing, bookings, guests, operations, content y users.
+No crear APIs, repositorios, rutas administrativas ni carpetas especulativas. Cada feature nace con lógica, contrato y pruebas reales.
 
-**Decisión:** No crear carpetas vacías ni archivos sin consumidores. La primera pieza de lógica real de cada dominio creará su feature junto con pruebas.
+## ADR-008 · Media DEMO local
 
-**Consecuencia:** La estructura comunica realidad actual, mientras `INFORMATION_ARCHITECTURE.md` conserva los límites previstos.
-
-## ADR-008 · Imágenes demostrativas
-
-**Contexto:** No se entregaron activos fotográficos.
-
-**Decisión:** Usar temporalmente las imágenes de Stitch v4 para las superficies aprobadas y conservar las referencias anteriores fuera de ese alcance. Las URLs están permitidas en `next.config.ts` y centralizadas en mocks.
-
-**Consecuencia:** Existe dependencia de red respecto a Unsplash y `lh3.googleusercontent.com` durante la demostración. Toda fotografía debe reemplazarse por material real con licencia y permisos antes de producción.
+Usar localmente las fotografías seleccionadas en Pen y servirlas con `next/image`. `next.config.ts` no permite hosts remotos. Antes de producción deben sustituirse por activos aprobados y con licencia documentada.
 
 ## ADR-009 · npm y dependencias mínimas
 
-**Contexto:** El directorio estaba vacío y no había gestor existente.
+Mantener npm y evitar librerías de estado, formularios, fechas, iconos o componentes mientras la plataforma no las necesite.
 
-**Decisión:** Usar npm. No añadir librería de iconos, estado, formularios, fechas o componentes.
+## ADR-010 · Pruebas por capas
 
-**Consecuencia:** Los iconos necesarios son un componente SVG local y la lógica pura usa APIs de plataforma.
+Vitest valida invariantes del registro, clasificación DEMO y media. Playwright valida `/`, navegación, rutas implementadas, registro, responsive, accesibilidad básica y origen local de imágenes en nueve perfiles.
 
-## ADR-010 · Estrategia de pruebas
+## ADR-011 · WhatsApp provisional
 
-**Contexto:** Se requieren pruebas unitarias y preparación funcional responsive.
+La implementación anterior preparaba mensajes para WhatsApp. Queda sustituida: la foundation actual no recoge, envía ni persiste datos y no contiene número o URL de WhatsApp.
 
-**Decisión:** Vitest cubre validación, fechas, moneda y construcción de mensajes; Playwright cubre rutas, diálogos, formularios, foco, targets táctiles y desbordamiento en diez viewports.
+## ADR-012 · Stitch
 
-**Consecuencia:** Los componentes de servidor asíncronos futuros se comprobarán por E2E o integración, siguiendo la guía de Next.js.
+Stitch fue una dirección visual pública previa. Está sustituida por ADR-015 y se conserva solo en Git. No quedan rutas, componentes, CSS, mocks, imágenes ni referencias de diseño activas.
 
-## ADR-011 · Consulta provisional mediante WhatsApp
+## ADR-013 · Consulta anterior
 
-**Contexto:** Esta fase necesita iniciar una conversación directa sin almacenar solicitudes ni presentar disponibilidad como confirmada.
+El booking de dos pasos y sus utilidades pertenecían al sistema anterior. Fueron retirados. Público · 03 será implementado desde Pen cuando sus reglas y canal sean aprobados.
 
-**Decisión:** Validar una consulta de dos pasos en cliente, construir un mensaje estructurado y abrir `wa.me`. El número vive en `src/mocks/whatsapp.ts`; un número marcado como provisional falla de forma explícita en producción.
+## ADR-014 · Umbral
 
-**Consecuencia:** La demostración puede probarse sin backend, pero no constituye un canal productivo. Antes de habilitarlo deben confirmarse contacto, privacidad, antiabuso y un límite de servidor para futuras persistencias.
+Umbral fue una dirección temporal de la home. Está sustituida por ADR-015 y existe solo en el historial Git.
 
-## ADR-012 · Stitch v4 como dirección visual pública
+## ADR-015 · Pen y El Registro
 
-**Contexto:** Se aprobó una dirección visual concreta para inicio desktop, inicio móvil, panel de consulta desktop y consulta móvil.
+`design/casa-raiz-product.pen` es la única autoridad. Cada propiedad tiene número permanente; los estados oficiales son Detectada, En estudio, Negociación, En obra y Abierta. Público, administración, tipos, mocks y futura base de datos comparten este mecanismo.
 
-**Decisión:** Adoptar Stitch v4 para `/`, el overlay de consulta y `/reservar`. La autoridad se resuelve en este orden: capturas, `DESIGN.md` extraído y HTML auxiliar. El HTML exportado no se incorpora como arquitectura, script, CDN o documento monolítico.
+## ADR-016 · Limpieza definitiva
 
-**Consecuencia:** Stitch conserva valor histórico y continúa temporalmente en rutas internas y `/reservar`, pero deja de ser autoridad para `/`. Los tokens heredados permanecen aislados con `.public-shell`; `/admin` queda fuera del cambio.
+Eliminar del working tree todos los sistemas visuales anteriores, sus rutas, CSS, componentes, mocks, assets, tests y referencias exportadas. No mantener compatibilidad visual ni componentes “por si acaso”. Git es el archivo histórico.
 
-## ADR-013 · Flujo de consulta responsive reutilizable
-
-**Contexto:** El flujo anterior dividía disponibilidad y datos personales entre un diálogo de un paso y una página extensa. Stitch v4 requiere dos pasos reales con panel dividido en escritorio y bottom sheet en móvil.
-
-**Decisión:** `BookingDialog` y `BookingFlow` sirven el mismo estado, validación y handoff tanto en overlays como en `/reservar`. El primer paso recopila estancia y el segundo contacto. Las fechas se muestran en `dd/mm/aaaa` y se normalizan a ISO internamente.
-
-**Consecuencia:** Los CTA pueden abrir el overlay y `/reservar` permanece como acceso directo. No se añade persistencia, inventario ni Supabase. El botón final explica que la consulta no confirma una reserva.
-
-## ADR-014 · Umbral como dirección exclusiva de la home
-
-**Contexto:** Se aprobó el artefacto de Claude Design “Umbral - Página principal” para reemplazar la dirección anterior únicamente en `/`. El artefacto define composición, paleta, tipografía, narrativa, estados y movimiento, pero su HTML monolítico y `support.js` no son arquitectura de producción.
-
-**Decisión:** Traducir Umbral a componentes React mantenibles bajo `src/components/public/umbral`, datos tipados en `src/mocks/umbral-home.ts` y estilos aislados en `src/styles/umbral.css`. La autoridad visual es `Umbral - Página principal.dc.html`; `Umbral - export.dc.html` y `support.js` son auxiliares. El índice, la consulta desktop y el bottom sheet móvil son estados de `/`, no rutas. Las animaciones aprobadas son parte obligatoria del sistema y disponen de variante `prefers-reduced-motion`.
-
-**Consecuencia:** `PublicChrome` omite su header, footer y overlays heredados solo en `/`; las rutas internas y `/admin` permanecen intactas y diferidas. La home usa anclas `/#sede`, `/#habitaciones`, `/#coleccion` y `/#contacto`. Fotografías, marca, ubicación, tarifas, disponibilidad y WhatsApp continúan provisionales. La traducción mejora semántica, foco, trapping, Escape, scroll lock, targets, safe areas y estabilidad sin cambiar la intención visual.
-
-**Estado posterior:** sustituida por ADR-015. Se conserva como registro histórico, pero sus componentes, CSS, mocks, tipos, assets y pruebas visuales ya no participan en runtime.
-
-## ADR-015 · Pen y El registro como foundation oficial
-
-**Contexto:** `design/casa-raiz-product.pen` redefine el producto alrededor de una colección con identidad permanente y aporta una gramática común para público y administración.
-
-**Decisión:** Adoptar Pen como autoridad oficial. Cada propiedad recibe un número permanente que nunca se reutiliza; los estados son detectada, en estudio, negociación, en obra y abierta. La implementación consume tokens `--cr-*`, Fraunces e Inter, componentes bajo `src/components/casa-raiz`, tipos en `src/types/casa-raiz.ts`, mocks DEMO en `src/mocks/casa-raiz` e imágenes locales en `public/images/casa-raiz`.
-
-**Consecuencia:** `/` es la primera vista completamente migrada y `/admin` ofrece únicamente el shell aprobado. `/casas/[slug]` y `/solicitar-estancia` explicitan el trabajo diferido sin simular funciones. Solo `001` es un concepto activo; `002`–`004` y todos los datos operativos continúan como DEMO. A1–A5, Supabase, autenticación, reservas, pagos y Airbnb quedan fuera de Fase 1.
+Consecuencia: el único runtime visual vive en `src/components/casa-raiz/` y `src/styles/casa-raiz.css`; las únicas rutas públicas son `/`, `/casas/[slug]` y `/solicitar-estancia`.
 
 ## Decisiones abiertas
 
-- **Pendiente de confirmar con la cliente:** marca, idioma y contenido definitivo.
-- **Pendiente de confirmar con la cliente:** modelo de inventario y reserva.
-- **Pendiente de confirmar con la cliente:** moneda, impuestos, pagos y jurisdicción.
-- **Pendiente de confirmar con la cliente:** roles, permisos y flujos de aprobación.
-- **Pendiente de confirmar con la cliente:** estrategia de CMS, medios e internacionalización.
-- **Pendiente de confirmar con la cliente:** proveedor de despliegue, dominios y ambientes.
-- **Pendiente de confirmar con la cliente:** fotografías definitivas, licencias, créditos y permisos de imagen.
-- **Pendiente de confirmar con la cliente:** número real de WhatsApp, teléfono, correo y textos legales.
+- marca, copy, ubicación y activos definitivos;
+- inventario, camas, tarifas, impuestos y políticas;
+- ciclo de solicitud y reserva;
+- roles, permisos, privacidad y jurisdicción;
+- CMS, idiomas y publicación;
+- despliegue, dominios, analítica y canales productivos.

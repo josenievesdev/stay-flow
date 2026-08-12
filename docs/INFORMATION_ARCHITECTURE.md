@@ -1,107 +1,70 @@
 # Information Architecture
 
-**Estado:** Foundation Pen · Fase 1
-
+**Estado:** Foundation Pen
 **Última actualización:** 2026-08-11
 
 ## Principios
 
-1. **El registro** es la identidad estable compartida entre colección pública y consola.
-2. App Router compone rutas y metadatos; los componentes permanecen fuera de `app`.
-3. Tipos, mocks, presentación y utilidades se mantienen separados.
-4. Los datos no confirmados se clasifican como `demo` o `provisional` antes de llegar a JSX.
-5. Las features aparecen cuando exista lógica real; no se crean carpetas vacías para anticiparla.
-6. Server Components son el valor por defecto y las islas cliente se reservan para interacción real.
+1. El Registro es la identidad estable de público, consola y futura base de datos.
+2. App Router compone rutas y metadatos; los componentes viven fuera de `app`.
+3. Server Components son el valor por defecto.
+4. Tipos, datos DEMO y presentación permanecen separados.
+5. Solo existe el namespace visual `components/casa-raiz`.
+6. Las features profundas aparecen con su primera lógica real, no antes.
 
 ## Mapa público
 
-| Ruta o ancla | Propósito | Estado |
+| Ruta | Responsabilidad | Estado |
 | --- | --- | --- |
-| `/` | “La Colección”, concepto, registro, Casa 001, habitaciones y CTA | Pen · implementado |
-| `/#registro` | Entradas permanentes `001`–`004` | Pen · implementado |
-| `/#casa-001` | Casa fundadora activa conceptual | Pen · implementado |
-| `/#habitaciones` | Formatos de estancia DEMO | Pen · implementado |
-| `/casas/[slug]` | Ficha de una casa registrada | Pen · estado diferido |
-| `/solicitar-estancia` | Solicitud directa | Pen · estado diferido |
-| `/contacto` | Canal general y captación provisional | Legado · operativo |
-| `/sedes`, `/sedes/[slug]` | Índice y detalle anteriores | Legado · pendiente de migración |
-| `/reservar` | Consulta anterior por WhatsApp | Legado · pendiente de migración |
+| `/` | Público · 01 La Colección | Implementada |
+| `/casas/[slug]` | Propiedad registrada | Foundation implementada |
+| `/solicitar-estancia` | Solicitud directa | Foundation implementada; envío deshabilitado |
 
-La pantalla “Público · 04 Móvil” es una referencia responsive y no una ruta.
+Las anclas de `/` navegan contenido de esa vista (`#concepto`, `#registro`, `#casa-001`, `#habitaciones`, `#diario`). Propiedad y solicitud son páginas separadas. `/sedes`, `/reservar` y `/contacto` ya no forman parte de la arquitectura.
 
 ## Mapa administrativo
 
-`/admin` implementa el shell Pen y un estado vacío honesto. Las rutas de navegación profundas no se crean hasta Fase 2.
+`/admin` monta `AdminShell` una sola vez.
 
 | Grupo | Destinos previstos | Estado |
 | --- | --- | --- |
-| Operación | Hoy, Disponibilidad, Reservas, Solicitudes, Limpieza, Mantenimiento | Shell; solo Hoy habilitado |
-| Alojamiento | Habitaciones y camas, Tarifas y temporadas | Shell diferido |
-| Contenido | Fotografías, Ficha de la casa | Shell diferido |
-| Administración | Propiedades, Huéspedes, Equipo, Ajustes | Shell diferido |
+| Operación | Hoy, Disponibilidad, Reservas, Solicitudes, Limpieza, Mantenimiento | Solo Hoy habilitado |
+| Alojamiento | Habitaciones y camas, Tarifas y temporadas | Diferido |
+| Contenido | Fotografías, Ficha de la casa | Diferido |
+| Administración | Propiedades, Huéspedes, Equipo, Ajustes | Diferido |
 
-## Estructura actual
+## Estructura
 
 ```text
 src/
 ├── app/
 │   ├── (public)/
-│   │   ├── casas/[slug]/page.tsx
-│   │   ├── solicitar-estancia/page.tsx
 │   │   ├── page.tsx
-│   │   └── rutas públicas legadas
+│   │   ├── casas/[slug]/page.tsx
+│   │   └── solicitar-estancia/page.tsx
 │   ├── (admin)/admin/
 │   │   ├── layout.tsx
 │   │   └── page.tsx
 │   └── layout.tsx
-├── components/
-│   ├── casa-raiz/
-│   │   ├── admin/shared/
-│   │   ├── public/
-│   │   └── ui/
+├── components/casa-raiz/
+│   ├── ui/
 │   ├── public/
-│   ├── booking/
-│   └── ui/
-├── mocks/
-│   ├── casa-raiz/
-│   └── datos de rutas legadas
+│   └── admin/
+├── mocks/casa-raiz/
 ├── styles/
-│   ├── casa-raiz.css
-│   └── globals.css
-└── types/
-    └── casa-raiz.ts
+└── types/casa-raiz.ts
 ```
 
-## Routing y layouts
+## Contratos
 
-- `(public)` y `(admin)` no alteran las URLs.
-- El layout raíz carga Fraunces, Inter, Manrope y estilos globales.
-- La home y las rutas Pen componen `CasaRaizPublicShell` sin cargar el chrome legado.
-- `/sedes`, `/reservar` y `/contacto` reciben `LegacyPublicLayout` en layouts anidados mientras esperan migración.
-- `/casas/[slug]` prerenderiza únicamente slugs publicables; actualmente solo `casa-raiz-001`.
-- `/admin/layout.tsx` monta el shell una vez y deja el contenido operativo como hijo.
-- No existe API porque Fase 1 no expone contratos HTTP ni persistencia.
+`src/types/casa-raiz.ts` define `Property`, `PropertyStatus`, `Room`, `RoomType`, `Bed`, `Rate`, `AvailabilityStatus`, `StayRequest`, `Reservation`, `Guest` y `TeamMember`, además de media, iconos y clasificación de datos.
 
-## Contratos de dominio
-
-`src/types/casa-raiz.ts` define `Property`, `PropertyStatus`, `Room`, `RoomType`, `Bed`, `AvailabilityStatus`, `Rate`, `StayRequest`, `Reservation`, `Guest` y `TeamMember`, además de clasificación de datos e inventario diario.
-
-Los mocks Casa Raíz se separan por responsabilidad: propiedades, media, habitaciones, disponibilidad, solicitudes, reservas, huéspedes, equipo, contenido y shell administrativo.
-
-## Flujo de dependencias
+## Dependencias
 
 ```text
 app → components/casa-raiz → mocks/casa-raiz
-                       ↘ types/casa-raiz
-                       ↘ components/ui/icon
+                        ↘ types/casa-raiz
 styles/globals.css → styles/casa-raiz.css
 ```
 
-- Las rutas componen superficies y metadatos.
-- Los componentes representan datos e intenciones, sin inventar reglas operativas.
-- Los mocks son sustituibles por repositorios futuros.
-- Supabase, autenticación y permisos no entran en el grafo hasta que existan reglas aprobadas.
-
-## Próxima expansión
-
-Fase 2 puede completar Público 02, Público 03 y las vistas A1–A5 sobre esta misma foundation. La creación de rutas, features o persistencia debe ocurrir junto con su primer contrato real y sus pruebas.
+No existe API, SDK de base de datos, autenticación ni capa de repositorios. El límite futuro de Supabase está documentado, no implementado.

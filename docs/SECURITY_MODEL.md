@@ -1,13 +1,13 @@
 # Security Model
 
 **Estado:** Modelo preliminar, sin autenticación implementada  
-**Última actualización:** 2026-08-02
+**Última actualización:** 2026-08-11
 
 ## Situación actual
 
-Las rutas `/`, `/sedes`, `/sedes/[slug]`, `/reservar`, `/contacto` y `/admin` son públicas. No existen secretos de aplicación, cuentas, sesiones, formularios persistentes, base de datos ni información personal almacenada por la plataforma.
+Las rutas `/`, `/casas/[slug]`, `/solicitar-estancia` y `/admin` son públicas. No existen secretos de aplicación, cuentas, sesiones, formularios persistentes, base de datos ni información personal almacenada por la plataforma.
 
-El formulario público procesa los datos únicamente en el navegador y, tras consentimiento, puede entregarlos a WhatsApp mediante un mensaje precargado. El número actual es demostrativo, se bloquea cuando `NODE_ENV` es `production` y no debe habilitarse hasta confirmar número, responsable y política de privacidad. El envío permanece deshabilitado hasta completar la hidratación y su degradación usa POST para no exponer datos personales en la URL.
+El formulario público está deshabilitado y no procesa, envía ni persiste datos. No existe canal de WhatsApp, correo o teléfono configurado en runtime.
 
 `/admin` no debe desplegarse con datos operativos reales hasta implementar autenticación, autorización y Row Level Security.
 
@@ -39,7 +39,7 @@ El formulario público procesa los datos únicamente en el navegador y, tras con
 | `front_desk` | Sedes asignadas | Huéspedes, check-in/out, notas operativas |
 | `content_editor` | Organización o sedes | Contenido y medios públicos |
 
-Estos nombres existen solo como tipos preparatorios en `src/lib/permissions/roles.ts`.
+Estos nombres son hipótesis documentales y todavía no existen como autorización en código.
 
 **Pendiente de confirmar con la cliente:** roles reales, aprobaciones, segregación de funciones y acceso consolidado.
 
@@ -101,8 +101,8 @@ Clasificación preliminar:
 - Escapar contenido editorial y restringir HTML enriquecido.
 - Validar tipo, tamaño, metadatos y permisos de archivos.
 - Proteger formularios públicos con rate limiting y mecanismos antiabuso proporcionales.
-- Mantener el handoff a terceros explícito, con consentimiento y sin registrar el mensaje en URLs propias, analítica o logs.
-- Evitar identificadores secuenciales que revelen volumen.
+- Mantener cualquier futuro handoff a terceros explícito, con consentimiento y sin registrar el mensaje en URLs propias, analítica o logs.
+- Usar IDs opacos para recursos internos. El número secuencial de El Registro es deliberadamente público y no debe usarse como clave de autorización.
 
 ## Secretos y configuración
 
@@ -124,7 +124,7 @@ Eventos candidatos: inicio de sesión, cambio de rol, exportación, cambio de ta
 - Exposición accidental del panel administrativo.
 - Enumeración o scraping de reservas y huéspedes.
 - XSS en contenido editable.
-- Abuso de formularios públicos y WhatsApp.
+- Abuso de futuros formularios públicos o canales externos.
 - Doble reserva por condiciones de carrera.
 - Filtración de secretos en código cliente o logs.
 

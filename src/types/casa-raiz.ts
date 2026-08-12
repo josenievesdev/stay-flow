@@ -1,6 +1,40 @@
-import type { ImageAsset } from "@/types/content";
-
 export type DataClassification = "confirmed" | "demo" | "provisional";
+
+export type IconName =
+  | "arrow-down"
+  | "arrow-left"
+  | "arrow-right"
+  | "bed"
+  | "bell"
+  | "book"
+  | "building"
+  | "calendar"
+  | "check"
+  | "chevron-down"
+  | "close"
+  | "guests"
+  | "home"
+  | "image"
+  | "inbox"
+  | "info"
+  | "menu"
+  | "search"
+  | "settings"
+  | "spark"
+  | "sun"
+  | "tag"
+  | "tool"
+  | "users";
+
+export interface ImageAsset {
+  readonly id: string;
+  readonly src: string;
+  readonly alt: string;
+  readonly width: number;
+  readonly height: number;
+  readonly objectPosition?: string;
+  readonly classification: DataClassification;
+}
 
 export type PropertyStatus =
   | "detected"
@@ -10,16 +44,15 @@ export type PropertyStatus =
   | "open";
 
 export interface PropertyLocation {
+  readonly label: string;
   readonly city?: string;
   readonly country?: string;
   readonly district?: string;
-  readonly label: string;
 }
 
-export interface PropertyImage extends ImageAsset {
-  readonly id: string;
-  readonly classification: DataClassification;
-  readonly objectPosition?: string;
+export interface PropertyFact {
+  readonly label: string;
+  readonly value: string;
 }
 
 export interface Property {
@@ -30,9 +63,12 @@ export interface Property {
   readonly status: PropertyStatus;
   readonly location: PropertyLocation;
   readonly summary: string;
+  readonly registryMeta: string;
   readonly active: boolean;
   readonly publishable: boolean;
-  readonly images: readonly PropertyImage[];
+  readonly registryImage?: ImageAsset;
+  readonly images: readonly ImageAsset[];
+  readonly facts: readonly PropertyFact[];
   readonly classification: DataClassification;
 }
 
@@ -54,9 +90,11 @@ export interface Room {
   readonly summary: string;
   readonly capacity: number | null;
   readonly bedCount: number | null;
+  readonly availabilityLabel: string;
+  readonly rateId: string;
   readonly active: boolean;
   readonly publishable: boolean;
-  readonly image: PropertyImage;
+  readonly image: ImageAsset;
   readonly classification: DataClassification;
 }
 
@@ -64,7 +102,8 @@ export interface Rate {
   readonly id: string;
   readonly roomId: string;
   readonly amount: number;
-  readonly currency: string;
+  readonly currency: "EUR" | string;
+  readonly unitLabel: string;
   readonly validFrom?: string;
   readonly validUntil?: string;
   readonly classification: DataClassification;
@@ -72,7 +111,7 @@ export interface Rate {
 
 export type AvailabilityStatus = "available" | "blocked" | "limited" | "unavailable";
 
-export interface RoomAvailability {
+export interface AvailabilityEntry {
   readonly roomId: string;
   readonly date: string;
   readonly status: AvailabilityStatus;

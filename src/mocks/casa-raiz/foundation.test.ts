@@ -1,25 +1,19 @@
 import { describe, expect, test } from "vitest";
 
 import { casaRaizAdminContent } from "@/mocks/casa-raiz/admin";
-import { casaRaizAvailability } from "@/mocks/casa-raiz/availability";
-import { casaRaizGuests } from "@/mocks/casa-raiz/guests";
 import { casaRaizMedia } from "@/mocks/casa-raiz/media";
 import { casaRaizProperties, foundingProperty } from "@/mocks/casa-raiz/properties";
-import { casaRaizReservations } from "@/mocks/casa-raiz/reservations";
-import { casaRaizBeds, casaRaizRates, casaRaizRooms } from "@/mocks/casa-raiz/rooms";
-import { casaRaizStayRequests } from "@/mocks/casa-raiz/stay-requests";
-import { casaRaizTeam } from "@/mocks/casa-raiz/team";
-import { stitchMedia } from "@/mocks/media";
+import { casaRaizRates, casaRaizRooms } from "@/mocks/casa-raiz/rooms";
 
 describe("Casa Raíz Pen foundation", () => {
-  test("keeps permanent, unique registry numbers and only 001 active", () => {
+  test("keeps permanent registry numbers and only 001 publishable", () => {
     const numbers = casaRaizProperties.map((property) => property.registryNumber);
 
     expect(numbers).toEqual(["001", "002", "003", "004"]);
     expect(new Set(numbers).size).toBe(numbers.length);
+    expect(numbers.every((number) => /^\d{3}$/.test(number))).toBe(true);
     expect(foundingProperty).toMatchObject({
       active: true,
-      classification: "provisional",
       publishable: true,
       registryNumber: "001",
       status: "open",
@@ -34,66 +28,58 @@ describe("Casa Raíz Pen foundation", () => {
     ).toBe(true);
   });
 
-  test("marks room inventory and operational collections as DEMO or empty", () => {
+  test("centralizes DEMO rooms and rates", () => {
+    expect(casaRaizRooms).toHaveLength(3);
+    expect(casaRaizRates).toHaveLength(3);
+    expect(casaRaizRooms.every((room) => room.classification === "demo")).toBe(true);
+    expect(casaRaizRates.every((rate) => rate.classification === "demo")).toBe(true);
     expect(
-      casaRaizRooms.every(
-        (room) =>
-          room.classification === "demo" && room.capacity === null && room.bedCount === null,
-      ),
+      casaRaizRooms.every((room) => casaRaizRates.some((rate) => rate.id === room.rateId)),
     ).toBe(true);
-    expect(casaRaizAvailability).toHaveLength(0);
-    expect(casaRaizBeds).toHaveLength(0);
-    expect(casaRaizGuests).toHaveLength(0);
-    expect(casaRaizRates).toHaveLength(0);
-    expect(casaRaizReservations).toHaveLength(0);
-    expect(casaRaizStayRequests).toHaveLength(0);
-    expect(casaRaizTeam).toHaveLength(0);
   });
 
-  test("contains the approved administrative navigation without enabling phase 2 views", () => {
+  test("uses unique local media with complete metadata", () => {
+    const media = Object.values(casaRaizMedia);
+    const paths = media.map((image) => image.src);
+
+    expect(new Set(paths).size).toBe(paths.length);
+    expect(
+      media.every(
+        (image) =>
+          image.classification === "demo" &&
+          image.src.startsWith("/images/casa-raiz/") &&
+          image.alt.length > 0 &&
+          image.width > 0 &&
+          image.height > 0,
+      ),
+    ).toBe(true);
+    expect(JSON.stringify(media)).not.toMatch(/https?:\/\//i);
+  });
+
+  test("matches the approved Pen administration groups", () => {
     expect(casaRaizAdminContent.navigation.map((group) => group.label)).toEqual([
       "Operación",
       "Alojamiento",
       "Contenido",
       "Administración",
     ]);
-    const itemLabels: string[] = [];
-    const enabledItems: string[] = [];
-    for (const group of casaRaizAdminContent.navigation) {
-      for (const item of group.items) {
-        itemLabels.push(item.label);
-        if (item.enabled) enabledItems.push(item.label);
-      }
-    }
-
-    expect(itemLabels).toEqual([
-        "Hoy",
-        "Disponibilidad",
-        "Reservas",
-        "Solicitudes",
-        "Limpieza",
-        "Mantenimiento",
-        "Habitaciones y camas",
-        "Tarifas y temporadas",
-        "Fotografías",
-        "Ficha de la casa",
-        "Propiedades",
-        "Huéspedes",
-        "Equipo",
-        "Ajustes",
-      ]);
-    expect(enabledItems).toEqual(["Hoy"]);
-  });
-
-  test("uses centralized local assets without temporary providers", () => {
     expect(
-      Object.values(casaRaizMedia).every(
-        (image) => image.classification === "demo" && image.src.startsWith("/images/casa-raiz/"),
-      ),
-    ).toBe(true);
-
-    const serializedMedia = JSON.stringify({ casaRaizMedia, stitchMedia });
-    expect(serializedMedia).not.toMatch(/googleusercontent\.com|lh3\.googleusercontent\.com/i);
-    expect(serializedMedia).not.toMatch(/claude|stitch\.google/i);
+      casaRaizAdminContent.navigation.flatMap((group) => group.items.map((item) => item.label)),
+    ).toEqual([
+      "Hoy",
+      "Disponibilidad",
+      "Reservas",
+      "Solicitudes",
+      "Limpieza",
+      "Mantenimiento",
+      "Habitaciones y camas",
+      "Tarifas y temporadas",
+      "Fotografías",
+      "Ficha de la casa",
+      "Propiedades",
+      "Huéspedes",
+      "Equipo",
+      "Ajustes",
+    ]);
   });
 });

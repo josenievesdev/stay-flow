@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
-import { CasaRaizAdminShell } from "@/components/casa-raiz/admin/shared/admin-shell";
+import { AdminShell } from "@/components/casa-raiz/admin/admin-shell";
 
 export default function AdminLayout({ children }: { readonly children: ReactNode }) {
-  return <CasaRaizAdminShell>{children}</CasaRaizAdminShell>;
+  return <AdminShell>{children}</AdminShell>;
 }

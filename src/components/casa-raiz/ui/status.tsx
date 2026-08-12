@@ -2,22 +2,25 @@ import type { HTMLAttributes } from "react";
 
 import type { PropertyStatus } from "@/types/casa-raiz";
 
-export type CasaRaizStatusTone = "danger" | "info" | "neutral" | "success" | "warning";
+export type StatusTone = "danger" | "info" | "neutral" | "success" | "warning";
 
 interface StatusBadgeProps extends HTMLAttributes<HTMLSpanElement> {
-  readonly tone?: CasaRaizStatusTone;
+  readonly dot?: boolean;
+  readonly tone?: StatusTone;
 }
 
 export function StatusBadge({
+  children,
   className = "",
+  dot = false,
   tone = "neutral",
   ...props
 }: StatusBadgeProps) {
   return (
-    <span
-      className={`cr-status-badge cr-status-badge--${tone} ${className}`.trim()}
-      {...props}
-    />
+    <span className={`cr-status-badge cr-status-badge--${tone} ${className}`.trim()} {...props}>
+      {dot ? <i aria-hidden="true" /> : null}
+      {children}
+    </span>
   );
 }
 
@@ -29,7 +32,7 @@ export const propertyStatusLabels: Record<PropertyStatus, string> = {
   open: "Abierta",
 };
 
-const propertyStatusTones: Record<PropertyStatus, CasaRaizStatusTone> = {
+const propertyStatusTones: Record<PropertyStatus, StatusTone> = {
   detected: "neutral",
   in_study: "info",
   negotiating: "warning",
@@ -43,8 +46,12 @@ interface PropertyStatusProps extends Omit<StatusBadgeProps, "tone"> {
 
 export function PropertyStatus({ status, ...props }: PropertyStatusProps) {
   return (
-    <StatusBadge tone={propertyStatusTones[status]} {...props}>
+    <StatusBadge dot tone={propertyStatusTones[status]} {...props}>
       {propertyStatusLabels[status]}
     </StatusBadge>
   );
+}
+
+export function StatusPill(props: StatusBadgeProps) {
+  return <StatusBadge dot {...props} />;
 }

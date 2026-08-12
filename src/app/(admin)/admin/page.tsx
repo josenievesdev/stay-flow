@@ -1,36 +1,44 @@
 import type { Metadata } from "next";
 
-import { ButtonLink } from "@/components/casa-raiz/ui/button";
-import { EmptyState } from "@/components/casa-raiz/ui/layout";
-import { SectionLabel } from "@/components/casa-raiz/ui/typography";
+import { StatusPill } from "@/components/casa-raiz/ui/status";
+import { casaRaizAdminContent } from "@/mocks/casa-raiz/admin";
 
 export const metadata: Metadata = {
-  title: "Panel administrativo",
-  description: "Dashboard operativo provisional de Casa Raíz.",
+  title: "Hoy · Consola",
+  description: "Foundation administrativa de Casa Raíz basada en Pen.",
 };
 
 export default function AdminDashboardPage() {
+  const { demoNotice, selectedProperty, todayLabel } = casaRaizAdminContent;
+
   return (
-    <main className="cr-admin-page" id="main-content">
-      <div className="cr-admin-page__inner">
-        <header className="cr-admin-page__header">
-          <SectionLabel>Operación</SectionLabel>
+    <main className="cr-admin-page" id="main-content" tabIndex={-1}>
+      <header className="cr-admin-page__heading">
+        <div>
+          <p>{todayLabel}</p>
           <h1>Hoy</h1>
-          <p>
-            La estructura de navegación y selección de propiedad ya pertenece a Pen. Los datos
-            operativos y las vistas A1–A5 se incorporarán en la fase siguiente.
-          </p>
-        </header>
-        <EmptyState
-          action={
-            <ButtonLink href="/" variant="secondary">
-              Volver a la colección
-            </ButtonLink>
-          }
-          description="No se muestran llegadas, ocupación ni solicitudes inventadas. Esta foundation valida únicamente el shell administrativo."
-          title="La operación comienza en Fase 2"
-        />
-      </div>
+        </div>
+        <StatusPill tone="success">Foundation Pen</StatusPill>
+      </header>
+      <section className="cr-admin-foundation" aria-labelledby="cr-admin-foundation-title">
+        <p>El Registro · {selectedProperty.registryNumber}</p>
+        <h2 id="cr-admin-foundation-title">La consola está lista para recibir operación real.</h2>
+        <p>{demoNotice}</p>
+        <dl>
+          <div>
+            <dt>Propiedad</dt>
+            <dd>{selectedProperty.name}</dd>
+          </div>
+          <div>
+            <dt>Estado</dt>
+            <dd>Foundation activa</dd>
+          </div>
+          <div>
+            <dt>Datos operativos</dt>
+            <dd>Pendientes</dd>
+          </div>
+        </dl>
+      </section>
     </main>
   );
 }
